@@ -39,6 +39,9 @@ struct Bndbox {
 bool valid_box(const Bndbox& box) noexcept;
 double rotated_bev_iou(const Bndbox& a, const Bndbox& b);
 
+// Canonical order removes atomic decoder append order before stable-score NMS.
+void canonicalize_boxes(std::vector<Bndbox>& boxes);
+
 // Output replaces prior contents. Invalid arguments/candidates throw invalid_argument.
 // Default preserves legacy cross-class suppression until the model contract is known.
 int nms_cpu(std::vector<Bndbox> bndboxes, const float nms_thresh,

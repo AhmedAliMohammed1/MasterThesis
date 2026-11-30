@@ -1,0 +1,470 @@
+{
+  "status": "investigation_complete_verified_with_explicit_scope_limits",
+  "report": "docs/DETECTION_REPEATABILITY_20261128.md",
+  "evidence_directory": ".recovery/verification/repeatability-20261128",
+  "engine_sha256": "422de0884b89c665f4133ef86dab4f8d8eceb3d4c3d502a1861410d7f7a24f23",
+  "source_bag_sha256": "cce4279ec7255ea5ab6e3c125e68c28cfee7b7f99578d4cfe0298217fa7e1495",
+  "source_sha256": {
+    "tools/investigate_detection_repeatability.py": "0f7003d93466e27fa0ce80d3bac4d027b2e9861cf9e597d024afc48cd97c8066",
+    "tools/analyze_voxel_repeats.py": "8d46a055e5d071a61184bd687b4f7b95b844218a9085829fb0f56935c58bfee0",
+    "tools/find_detection_repeatability_cases.py": "a60a2fbf04c1070283cedeb78af413b11ea9413cc235f5933c6d6506da2d9c13",
+    "tools/voxel_repeatability_probe.cpp": "013eec24bf2797db08051411f3a77f165dae779bab0200533e15df4e14f4f504",
+    "tests/test_detection_repeatability.py": "ba2a03bd9bcd902501c6bd8dc26bed9b6a22c4dc786b015a2320ac8fdd40975c",
+    "docker/reference/runner.cpp": "f8e8e40ac712b4ef17e446613215605d54efa0c373d4918367f214bf7306bcac",
+    "docker/reference/nms_driver.cpp": "dcbd8bbf95bf1e1d819ec4bf8bf89f4cb5468412d29b568a01d04a1f2ff37983",
+    "src/postprocess.cpp": "297c73c7378e14afe845355dd473acb6d50ac16befc2d2b2b758f2abc38b6050",
+    "config/model_contract.json": "ba3e90de6ce91a8697d6dfeec66f4809842bde698b90c89b6f01f47ca64607db"
+  },
+  "rebuilt_binary_sha256": {
+    "/tmp/pp-repeatability/raw-probe": "4472025fa00720f172aaeea89f723739d51ab8412ad47af1b6ea5ce673655408",
+    "/tmp/pp-repeatability/nms-probe": "37085f6f110578e6456fb633a1ef6c714418e7a2d306a4b422a4db9b2076d767"
+  },
+  "sdk_library_sha256": {
+    ".recovery/sdk/tensorrt-10.16.1/usr/lib/x86_64-linux-gnu/libnvinfer.so.10.16.1": "fedcaeac5bdc44bc95eaf34ad9c7bda03384fc2d4fa9707865074676ef4dac33",
+    ".recovery/sdk/tensorrt-10.16.1/usr/lib/x86_64-linux-gnu/libnvinfer_plugin.so.10.16.1": "238096cf67e2c7ca4e3d7488c3870f120dbbb7a5a620face858e4bcc379b9b7b"
+  },
+  "experiments": {
+    "representative": {
+      "source_indices": [
+        0,
+        397,
+        794,
+        1192,
+        1589,
+        1987,
+        2384,
+        2782
+      ],
+      "selection": "Evenly spaced source scan indices including first/last; no selection by output",
+      "inferences": 240,
+      "variants": {
+        "original": {
+          "raw": {
+            "frames_with_count_variation": 8,
+            "frames_with_bit_variation_ignoring_order": 8,
+            "max_count_span": 15
+          },
+          "nms": {
+            "frames_with_count_variation": 8,
+            "frames_with_bit_variation_ignoring_order": 8,
+            "max_count_span": 5
+          },
+          "published": {
+            "frames_with_count_variation": 0,
+            "frames_with_bit_variation_ignoring_order": 0,
+            "max_count_span": 0
+          }
+        },
+        "capped": {
+          "raw": {
+            "frames_with_count_variation": 0,
+            "frames_with_bit_variation_ignoring_order": 8,
+            "max_count_span": 0
+          },
+          "nms": {
+            "frames_with_count_variation": 0,
+            "frames_with_bit_variation_ignoring_order": 8,
+            "max_count_span": 0
+          },
+          "published": {
+            "frames_with_count_variation": 0,
+            "frames_with_bit_variation_ignoring_order": 0,
+            "max_count_span": 0
+          }
+        },
+        "single": {
+          "raw": {
+            "frames_with_count_variation": 0,
+            "frames_with_bit_variation_ignoring_order": 0,
+            "max_count_span": 0
+          },
+          "nms": {
+            "frames_with_count_variation": 0,
+            "frames_with_bit_variation_ignoring_order": 0,
+            "max_count_span": 0
+          },
+          "published": {
+            "frames_with_count_variation": 0,
+            "frames_with_bit_variation_ignoring_order": 0,
+            "max_count_span": 0
+          }
+        }
+      },
+      "fixed_raw_nms_rerun_equal": true,
+      "recipe_sha256": "850e3b393c2281c2a8949aac6dfb1d3aa52669099adac1a5af5fceb85604a5ab",
+      "report_sha256": "6d979e8dbb6fa6ef51b3ec2e60814ad7cf93a4f7db2392ebd88c3c15cf7311db"
+    },
+    "nonempty": {
+      "source_indices": [
+        10,
+        16,
+        25
+      ],
+      "selection": "First three scans with nonempty production-NMS output at confidence >=0.5, screened in recording order. Output-selected diagnostic, not representative sampling.",
+      "inferences": 90,
+      "variants": {
+        "original": {
+          "raw": {
+            "frames_with_count_variation": 3,
+            "frames_with_bit_variation_ignoring_order": 3,
+            "max_count_span": 13
+          },
+          "nms": {
+            "frames_with_count_variation": 3,
+            "frames_with_bit_variation_ignoring_order": 3,
+            "max_count_span": 5
+          },
+          "published": {
+            "frames_with_count_variation": 0,
+            "frames_with_bit_variation_ignoring_order": 3,
+            "max_count_span": 0
+          }
+        },
+        "capped": {
+          "raw": {
+            "frames_with_count_variation": 0,
+            "frames_with_bit_variation_ignoring_order": 3,
+            "max_count_span": 0
+          },
+          "nms": {
+            "frames_with_count_variation": 0,
+            "frames_with_bit_variation_ignoring_order": 3,
+            "max_count_span": 0
+          },
+          "published": {
+            "frames_with_count_variation": 0,
+            "frames_with_bit_variation_ignoring_order": 3,
+            "max_count_span": 0
+          }
+        },
+        "single": {
+          "raw": {
+            "frames_with_count_variation": 0,
+            "frames_with_bit_variation_ignoring_order": 0,
+            "max_count_span": 0
+          },
+          "nms": {
+            "frames_with_count_variation": 0,
+            "frames_with_bit_variation_ignoring_order": 0,
+            "max_count_span": 0
+          },
+          "published": {
+            "frames_with_count_variation": 0,
+            "frames_with_bit_variation_ignoring_order": 0,
+            "max_count_span": 0
+          }
+        }
+      },
+      "fixed_raw_nms_rerun_equal": true,
+      "recipe_sha256": "7e00d7de977618f6d7beab489c82631fd29be4bf00ed61d411a643a34c47dfd0",
+      "report_sha256": "6de81e243b6413e2f350dbde9871610d7fe86166abf83f32d122da8415662395"
+    },
+    "near_threshold": {
+      "source_indices": [
+        915,
+        999,
+        1347
+      ],
+      "selection": "First three scans with any post-NMS score within threshold_margin of 0.5; screened in recording order. Output-selected diagnostic, not representative sampling.",
+      "inferences": 90,
+      "variants": {
+        "original": {
+          "raw": {
+            "frames_with_count_variation": 3,
+            "frames_with_bit_variation_ignoring_order": 3,
+            "max_count_span": 14
+          },
+          "nms": {
+            "frames_with_count_variation": 3,
+            "frames_with_bit_variation_ignoring_order": 3,
+            "max_count_span": 4
+          },
+          "published": {
+            "frames_with_count_variation": 3,
+            "frames_with_bit_variation_ignoring_order": 3,
+            "max_count_span": 1
+          }
+        },
+        "capped": {
+          "raw": {
+            "frames_with_count_variation": 0,
+            "frames_with_bit_variation_ignoring_order": 3,
+            "max_count_span": 0
+          },
+          "nms": {
+            "frames_with_count_variation": 0,
+            "frames_with_bit_variation_ignoring_order": 3,
+            "max_count_span": 0
+          },
+          "published": {
+            "frames_with_count_variation": 0,
+            "frames_with_bit_variation_ignoring_order": 0,
+            "max_count_span": 0
+          }
+        },
+        "single": {
+          "raw": {
+            "frames_with_count_variation": 0,
+            "frames_with_bit_variation_ignoring_order": 0,
+            "max_count_span": 0
+          },
+          "nms": {
+            "frames_with_count_variation": 0,
+            "frames_with_bit_variation_ignoring_order": 0,
+            "max_count_span": 0
+          },
+          "published": {
+            "frames_with_count_variation": 0,
+            "frames_with_bit_variation_ignoring_order": 0,
+            "max_count_span": 0
+          }
+        }
+      },
+      "fixed_raw_nms_rerun_equal": true,
+      "recipe_sha256": "a968240f884eafe57a1c8ed4eb3769c1de947e33d92a80e46878b6bf7e1bf575",
+      "report_sha256": "0c20903f4413d277fd89b0550d9bf76177edf33cc865f5faafcc015765465f20"
+    }
+  },
+  "findings": [
+    "Same-input GPU candidates vary before CPU NMS.",
+    "Installed isolated voxelizer varies selected XYZI in crowded pillars and mean-relative XYZ with identical selected values.",
+    "CPU/GPU cell boundaries differ for several points; CPU capping is not a complete determinism fix.",
+    "Fixed-input scores cross confidence 0.5 and change published counts in all three targeted near-threshold cases."
+  ],
+  "production_change": false,
+  "accuracy_improvement_established": false,
+  "limitations": [
+    "Exact original 95vs93 difference cannot be attributed per-scan: those historical runs retained cloud identities and output headers, not candidate values.",
+    "Targeted cases selected using output scores; no general flicker-rate or labeled accuracy claim.",
+    "All capped/single published outputs empty in near-threshold cases; stability does not establish better detection.",
+    "Isolated voxel network is a separate engine, not a production intermediate-layer trace.",
+    "No Docker deployment or deterministic replacement implemented.",
+    "Original temporary binary hashes were not captured before loss; rebuilt binary hashes apply to resumed near-threshold inference."
+  ],
+  "next_implementation": "Experimental deterministic voxelization: fixed cell convention, stable original-index point/pillar selection, fixed-order mean accumulation; validate feature/coordinate/count contracts, repeated full inference, latency and labeled accuracy before defaults change.",
+  "tests": {
+    "diagnostic_unit_tests": 4,
+    "result": "passed"
+  },
+  "independent_verification": {
+    "model": "gpt-6-astra",
+    "status": "passed_with_explicit_scope_limits",
+    "separate_gpu_inferences": 90,
+    "original_cases_crossing_threshold": 3,
+    "report": ".recovery/verification/repeatability-20261128/independent-borderline/independent-report.json",
+    "independent_exact_recomputation": ".recovery/verification/repeatability-20261128/independent-checks.json",
+    "boundary_forensics": ".recovery/verification/repeatability-20261128/independent-boundary-forensics.json",
+    "separate_replay_frames": [
+      {
+        "source_index": 915,
+        "variant": "original",
+        "published_counts": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          1,
+          0,
+          1,
+          1
+        ],
+        "nms_max_score_range": [
+          0.4992831349372864,
+          0.5008532404899597
+        ]
+      },
+      {
+        "source_index": 915,
+        "variant": "capped",
+        "published_counts": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "nms_max_score_range": [
+          0.4977104961872101,
+          0.49771085381507874
+        ]
+      },
+      {
+        "source_index": 915,
+        "variant": "single",
+        "published_counts": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "nms_max_score_range": [
+          0.17472876608371735,
+          0.17472876608371735
+        ]
+      },
+      {
+        "source_index": 999,
+        "variant": "original",
+        "published_counts": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          0,
+          1,
+          1,
+          1,
+          0
+        ],
+        "nms_max_score_range": [
+          0.4999331831932068,
+          0.5008202195167542
+        ]
+      },
+      {
+        "source_index": 999,
+        "variant": "capped",
+        "published_counts": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "nms_max_score_range": [
+          0.49891385436058044,
+          0.4989142119884491
+        ]
+      },
+      {
+        "source_index": 999,
+        "variant": "single",
+        "published_counts": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "nms_max_score_range": [
+          0.13869163393974304,
+          0.13869163393974304
+        ]
+      },
+      {
+        "source_index": 1347,
+        "variant": "original",
+        "published_counts": [
+          0,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          0
+        ],
+        "nms_max_score_range": [
+          0.49992501735687256,
+          0.5004871487617493
+        ]
+      },
+      {
+        "source_index": 1347,
+        "variant": "capped",
+        "published_counts": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "nms_max_score_range": [
+          0.499851256608963,
+          0.49985161423683167
+        ]
+      },
+      {
+        "source_index": 1347,
+        "variant": "single",
+        "published_counts": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "nms_max_score_range": [
+          0.1773177683353424,
+          0.1773177683353424
+        ]
+      }
+    ],
+    "review_report": ".recovery/verification/repeatability-20261128/independent-review.json",
+    "remaining_actionable_findings": []
+  },
+  "voxel_experiment": {
+    "executions": 240,
+    "comparisons": 216,
+    "variants": {
+      "original": {
+        "frames_with_changed_point_selection": 8,
+        "frames_with_feature_changes_despite_same_selection": 8,
+        "max_pillars_with_changed_selection": 579,
+        "max_pillars_with_features_changed_despite_same_selection": 877,
+        "coordinate_mismatches": 0
+      },
+      "capped": {
+        "frames_with_changed_point_selection": 3,
+        "frames_with_feature_changes_despite_same_selection": 8,
+        "max_pillars_with_changed_selection": 3,
+        "max_pillars_with_features_changed_despite_same_selection": 1417,
+        "coordinate_mismatches": 0
+      },
+      "single": {
+        "frames_with_changed_point_selection": 0,
+        "frames_with_feature_changes_despite_same_selection": 0,
+        "max_pillars_with_changed_selection": 0,
+        "max_pillars_with_features_changed_despite_same_selection": 0,
+        "coordinate_mismatches": 0
+      }
+    },
+    "report_sha256": "eee47f7759bc1dbae9b536cb7989df7da347b8d3ef21193dcc605fb3504325d9"
+  }
+}

@@ -137,12 +137,12 @@ def run(args):
         for v in f['inputs'].values():
             if sha(out/v['path'])!=v['sha256']:raise ValueError('Prepared input changed')
     image=subprocess.check_output(['docker','image','inspect',args.image,'--format','{{.Id}}'],text=True).strip()
-    source_files=['src/pointpillar.cpp','src/postprocess.cpp','include/pp_infer/pointpillar.h','include/pp_infer/postprocess.h','include/pp_infer/cuda_resources.hpp','include/pp_infer/model_contract.hpp','include/pp_infer/output_contract.hpp','docker/reference/production_runner.cpp']
+    source_files=['src/deterministic_voxel.cpp','src/deterministic_voxel.cu','src/deterministic_voxel_kernels.hpp','include/pp_infer/deterministic_voxel.hpp','src/pointpillar.cpp','src/postprocess.cpp','include/pp_infer/pointpillar.h','include/pp_infer/postprocess.h','include/pp_infer/cuda_resources.hpp','include/pp_infer/model_contract.hpp','include/pp_infer/output_contract.hpp','docker/reference/production_runner.cpp']
     runtime={'source_commit':subprocess.check_output(['git','rev-parse','HEAD'],text=True).strip(),'source_sha256':{p:sha(ROOT/p) for p in source_files},'image_id':image,
       'gpu':subprocess.check_output(['nvidia-smi','--query-gpu=name,uuid,driver_version','--format=csv,noheader'],text=True).strip(),
-      'engine':ENGINE,'parameters':{'nms_iou':.01,'top_n':4096,'class_count':3,'score_gate_for_export':0},'recipe_sha256':sha(out/'recipe.json')}
+      'engine':ENGINE,'parameters':{'nms_iou':.01,'top_n':4096,'class_count':3,'score_gate_for_export':0,'voxelization_mode':'deterministic'},'recipe_sha256':sha(out/'recipe.json')}
     base=['docker','run','--rm','--pull=never','--network','none','--entrypoint','/bin/bash','--mount','type=bind,src='+str(ROOT)+',dst=/repo,readonly','--mount','type=bind,src='+str(out)+',dst=/out']
-    compile_command='g++ -std=c++17 -O2 -I/repo/include -I/usr/local/cuda/include /repo/docker/reference/production_runner.cpp /repo/src/pointpillar.cpp /repo/src/postprocess.cpp -L/opt/tensorrt/lib -L/opt/cuda/lib -l:libnvinfer.so.10 -l:libnvinfer_plugin.so.10 -l:libcudart.so.12 -o /out/production-runner'
+    compile_command='/usr/local/cuda-12.9/bin/nvcc -std=c++17 -O2 -arch=sm_89 --fmad=false -I/repo/include -I/usr/local/cuda-12.9/include /repo/docker/reference/production_runner.cpp /repo/src/pointpillar.cpp /repo/src/postprocess.cpp /repo/src/deterministic_voxel.cpp /repo/src/deterministic_voxel.cu -L/opt/tensorrt/lib -L/opt/cuda/lib -l:libnvinfer.so.10 -l:libnvinfer_plugin.so.10 -l:libcudart.so.12 -o /out/production-runner'
     with (out/'compile.log').open('w') as log:subprocess.run(base+[image,'-lc',compile_command],stdout=log,stderr=subprocess.STDOUT,check=True)
     runtime['runner_sha256']=sha(out/'production-runner')
     engine_command='sha256sum /engines/'+ENGINE

@@ -49,7 +49,7 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
     ln -s libnvinfer.so.10 /usr/lib/x86_64-linux-gnu/libnvinfer.so && \
     ln -s libnvinfer_plugin.so.10 /usr/lib/x86_64-linux-gnu/libnvinfer_plugin.so && \
     rm -rf /var/lib/apt/lists/*
-ENV TENSORRT_ROOT=/usr CUDAToolkit_ROOT=/usr/local/cuda-12.9
+ENV TENSORRT_ROOT=/usr CUDAToolkit_ROOT=/usr/local/cuda-12.9 CUDACXX=/usr/local/cuda-12.9/bin/nvcc
 ENV LD_LIBRARY_PATH=/usr/lib/x86_64-linux-gnu:/usr/local/cuda-12.9/lib64:/usr/local/nvidia/lib:/usr/local/nvidia/lib64
 
 FROM base AS model
@@ -61,7 +61,7 @@ RUN mkdir -p /opt/models && \
 
 FROM sdk AS build
 RUN apt-get update && apt-get install -y --no-install-recommends \
-      build-essential cmake git python3-colcon-common-extensions && rm -rf /var/lib/apt/lists/*
+      build-essential cmake git python3-colcon-common-extensions cuda-cccl-12-9=12.9.27-1 && rm -rf /var/lib/apt/lists/*
 COPY --from=source /source/ /workspace/src/pp_infer/
 WORKDIR /workspace
 ARG SOURCE_REVISION=local-checkout

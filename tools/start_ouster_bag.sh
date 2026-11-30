@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Replay primary experiment MCAPs or historical MOSEP bags without rewriting them.
+# Replay primary MCAPs, historical MOSEP bags or the prepared CODa pilot.
 set -euo pipefail
 project_root="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")/.." && pwd)"
 source "$project_root/tools/docker_foreground.sh"
@@ -8,10 +8,11 @@ pp_ouster_profile bag
 case "${1:-}" in
   -h|--help)
     cat <<'EOF'
-Usage: sudo bash tools/start_ouster_bag.sh [raw01|ouster1|dry|rain30|rain100]
+Usage: sudo bash tools/start_ouster_bag.sh [raw01|ouster1|coda|dry|rain30|rain100]
 
 Play a primary experiment MCAP unchanged, using a read-only Docker mount.
 raw01 (default) and ouster1 are the primary recordings; MOSEP choices are historical.
+coda plays the prepared labeled XYZI pilot directly, with ground truth.
 Starts only playback; start the adapter/detector and RViz separately.
 Ctrl+C stops playback and removes its container. No download or build occurs.
 
@@ -19,11 +20,14 @@ Defaults:
   PP_IMAGE              pp-infer:jazzy-trt10 (same as start_ouster.sh bag)
   PP_OUSTER_CONTAINER   pointpillars-ouster-bag
   PP_ROSBAGS_DIR        <checkout>/../rosbags (primary recording root)
+  PP_CODA_DIR           <checkout>/../CODa (prepared replay in replay/)
+  POINT_CLOUD_TOPIC     /point_cloud (CODa direct XYZI output only)
   PP_OUSTER_FRESH_DIR   <checkout>/.recovery/rosbags/ouster_mosep_fresh_20261107/original
                        (historical MOSEP choices only)
   ROS_DOMAIN_ID         99
   RMW_IMPLEMENTATION    rmw_fastrtps_cpp
   OUSTER_POINT_CLOUD_TOPIC /ouster1/points (adapter input)
+  PP_BAG_QOS            reliable (or recorded to preserve recorded publisher QoS)
   PP_BAG_RATE           0.5
   PP_BAG_LOOP           1 (set 0 to play once)
   PP_BAG_DELAY          3 seconds (0 starts without a delay)
@@ -31,6 +35,7 @@ Defaults:
 Examples:
   sudo bash tools/start_ouster_bag.sh
   sudo bash tools/start_ouster_bag.sh ouster1
+  sudo bash tools/start_ouster_bag.sh coda
   sudo env PP_BAG_LOOP=0 PP_BAG_RATE=1 bash tools/start_ouster_bag.sh
 
 Match the adapter's ROS domain, middleware and raw input topic. An existing
@@ -53,6 +58,14 @@ case "$selection" in
     [[ -f "$bag/$filename" ]] || { echo "Missing primary MCAP: $bag/$filename" >&2; exit 1; }
     storage_args=(--storage mcap)
     ;;
+  coda)
+    data_root=${PP_CODA_DIR:-"$(dirname -- "$project_root")/CODa"}
+    bag="$data_root/replay"
+    [[ -f "$bag/metadata.yaml" ]] || {
+      echo "Missing prepared CODa replay: $bag/metadata.yaml. See docs/CODA_INTEGRATION.md." >&2; exit 1;
+    }
+    source_topic=/point_cloud
+    ;;
   dry|rain30|rain100)
     case "$selection" in
       dry) sequence=digitrans_40kmh_dry ;;
@@ -67,15 +80,29 @@ case "$selection" in
     [[ ${#files[@]} -gt 0 ]] || { echo "No MCAP source file in $bag" >&2; exit 1; }
     source_topic=/sensing/lidar/points
     ;;
-  *) echo 'Choose raw01, ouster1, dry, rain30 or rain100; use --help.' >&2; exit 2 ;;
+  *) echo 'Choose raw01, ouster1, coda, dry, rain30 or rain100; use --help.' >&2; exit 2 ;;
 esac
 bag=$(cd -- "$bag" && pwd)
 [[ $bag != *,* ]] || { echo 'The bag path must not contain commas (Docker mount syntax).' >&2; exit 2; }
+bag_qos=${PP_BAG_QOS:-reliable}
+[[ $bag_qos == reliable || $bag_qos == recorded ]] || { echo 'PP_BAG_QOS must be reliable or recorded' >&2; exit 2; }
+qos_args=()
+qos_mount=()
+if [[ $bag_qos == reliable ]]; then
+  qos_file="$project_root/docker/bag_reliable_qos.yaml"
+  [[ -f $qos_file && $qos_file != *,* ]] || { echo 'Missing or invalid path to docker/bag_reliable_qos.yaml' >&2; exit 1; }
+  qos_mount=(--mount "type=bind,source=$qos_file,target=/bag-qos.yaml,readonly")
+  qos_args=(--qos-profile-overrides-path /bag-qos.yaml --wait-for-all-acked 30000)
+fi
 rate=${PP_BAG_RATE:-0.5}
 delay=${PP_BAG_DELAY:-3}
 loop=${PP_BAG_LOOP:-1}
 domain=${ROS_DOMAIN_ID:-99}
 topic=${OUSTER_POINT_CLOUD_TOPIC:-/ouster1/points}
+if [[ $selection == coda ]]; then
+  topic=${POINT_CLOUD_TOPIC:-/point_cloud}
+  echo "CODa publishes stored XYZI directly; use start_ouster.sh coda (no reflectivity adapter)."
+fi
 [[ $rate =~ ^[0-9]+([.][0-9]+)?$ && ${rate//[.0]/} != '' ]] || {
   echo 'PP_BAG_RATE must be a positive decimal number.' >&2; exit 2;
 }
@@ -104,19 +131,22 @@ loop_args=()
 [[ $loop == 0 ]] || loop_args=(--loop)
 remap_args=()
 [[ $topic == "$source_topic" ]] || remap_args=(--remap "$source_topic:=$topic")
+play_topics=("$source_topic")
+[[ $selection != coda ]] || play_topics+=(/coda/ground_truth)
 bag_uri=/bag
 if [[ $selection == raw01 || $selection == ouster1 ]]; then
   bag="$bag/$filename"
   bag_uri=/bag.mcap
 fi
-printf 'Original Ouster bag: %s\nOutput: %s; domain: %s; rate: %s; loop: %s. Ctrl+C stops playback.\n' \
+printf 'Ouster playback bag: %s\nOutput: %s; domain: %s; rate: %s; loop: %s. Ctrl+C stops playback.\n' \
   "$bag" "$topic" "$domain" "$rate" "$loop"
 pp_run_container --pull=never --rm --init --name "$container" \
   --label "pp_infer.demo=ouster-$selection" --network host --ipc host \
   -e "ROS_DOMAIN_ID=$domain" \
   -e "RMW_IMPLEMENTATION=${RMW_IMPLEMENTATION:-rmw_fastrtps_cpp}" \
   -e "FASTDDS_BUILTIN_TRANSPORTS=${FASTDDS_BUILTIN_TRANSPORTS:-UDPv4}" \
+  "${qos_mount[@]}" \
   --mount "type=bind,source=$bag,target=$bag_uri,readonly" \
-  "$image" ros2 bag play "$bag_uri" "${storage_args[@]}" --topics "$source_topic" \
+  "$image" ros2 bag play "$bag_uri" "${storage_args[@]}" --topics "${play_topics[@]}" \
   --rate "$rate" "${loop_args[@]}" "${delay_args[@]}" --disable-keyboard-controls \
-  "${remap_args[@]}"
+  "${qos_args[@]}" "${remap_args[@]}"

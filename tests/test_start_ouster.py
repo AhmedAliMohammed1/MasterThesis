@@ -39,21 +39,13 @@ if args[0] not in ('info', 'run'):
                         'RMW_IMPLEMENTATION', 'POINT_CLOUD_TOPIC', 'DETECTIONS_TOPIC',
                         'OUSTER_POINT_CLOUD_TOPIC', 'PP_OUSTER_INTENSITY_SOURCE',
                         'PP_OUSTER_INTENSITY_DIVISOR', 'PP_OUSTER_INTENSITY_CLIP_MAX', 'PP_CONFIDENCE_THRESHOLD',
-                        'PP_GPU_INDEX', 'PP_WORKSPACE_MIB', 'PP_PROCESSING_MODE'):
+                        'PP_GPU_INDEX', 'PP_WORKSPACE_MIB', 'PP_PROCESSING_MODE', 'PP_VOXELIZATION_MODE', 'PP_OUSTER_OUTPUT_HISTORY', 'PP_OUSTER_INPUT_HISTORY', 'PP_OUSTER_INPUT_RELIABILITY', 'PP_OUSTER_INPUT_QUEUE_DEPTH'):
                 env.pop(key, None)
             env.update(PATH=str(directory) + ':' + env['PATH'], TEST_DOCKER_CALLS=str(capture), **settings)
             result = subprocess.run(['bash', str(LAUNCHER), *args], env=env,
                                     capture_output=True, text=True, timeout=8)
             calls = [json.loads(line) for line in capture.read_text().splitlines()] if capture.exists() else []
             return result, calls
-
-    def test_processing_mode(self):
-        result, calls = self.launch(('bag',), PP_PROCESSING_MODE='latest')
-        self.assertEqual(result.returncode, 0, result.stderr)
-        self.assertIn('PP_PROCESSING_MODE=latest', calls[-1])
-        result, calls = self.launch(PP_PROCESSING_MODE='invalid')
-        self.assertEqual(result.returncode, 2)
-        self.assertEqual(calls, [])
 
     def test_default_runs_one_stack_and_checks_saved_adapter(self):
         result, calls = self.launch()
@@ -74,6 +66,57 @@ if args[0] not in ('info', 'run'):
         self.assertIn(str(SUPERVISOR), mount)  # Checkout path contains spaces.
         self.assertTrue(mount.endswith(',readonly'))
         self.assertNotIn('build', [call[0] for call in calls])
+
+    def test_coda_runs_detector_without_reflectivity_adapter(self):
+        result, calls = self.launch(('coda',))
+        self.assertEqual(result.returncode, 0, result.stderr)
+        runs = [call for call in calls if call[0] == 'run']
+        self.assertEqual(len(runs), 1)
+        self.assertIn('POINT_CLOUD_TOPIC=/point_cloud', runs[0])
+        self.assertIn('ROS_DOMAIN_ID=99', runs[0])
+        self.assertIn('RMW_IMPLEMENTATION=rmw_fastrtps_cpp', runs[0])
+        self.assertNotIn('bash', runs[0])
+        result, calls = self.launch(('coda', 'signal'))
+        self.assertEqual(result.returncode, 2)
+        self.assertEqual(calls, [])
+
+    def test_input_delivery_profiles(self):
+        for args, reliability, depth in [((), 'best_effort', '5'), (('bag',), 'reliable', '10')]:
+            result, calls = self.launch(args)
+            self.assertEqual(result.returncode, 0, result.stderr)
+            self.assertIn('PP_OUSTER_INPUT_RELIABILITY=' + reliability, calls[-1])
+            self.assertIn('PP_OUSTER_INPUT_QUEUE_DEPTH=' + depth, calls[-1])
+            self.assertIn('PP_OUSTER_OUTPUT_HISTORY=' + ('keep_all' if args else 'keep_last'), calls[-1])
+            self.assertIn('PP_OUSTER_INPUT_HISTORY=' + ('keep_all' if args else 'keep_last'), calls[-1])
+        result, calls = self.launch(('bag',), PP_OUSTER_INPUT_RELIABILITY='best_effort', PP_OUSTER_INPUT_QUEUE_DEPTH='3')
+        self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertIn('PP_OUSTER_INPUT_RELIABILITY=best_effort', calls[-1])
+        self.assertIn('PP_OUSTER_INPUT_QUEUE_DEPTH=3', calls[-1])
+        for settings in ({'PP_OUSTER_INPUT_HISTORY': 'auto'}, {'PP_OUSTER_OUTPUT_HISTORY': 'invalid'}, {'PP_OUSTER_INPUT_RELIABILITY': 'auto'}, {'PP_OUSTER_INPUT_QUEUE_DEPTH': '0'},
+                         {'PP_OUSTER_INPUT_QUEUE_DEPTH': '101'}, {'PP_OUSTER_INPUT_QUEUE_DEPTH': '01'}):
+            result, calls = self.launch(**settings)
+            self.assertEqual(result.returncode, 2)
+            self.assertEqual(calls, [])
+
+    def test_voxelization_backend(self):
+        for backend in ('deterministic', 'nvidia'):
+            result, calls = self.launch(('bag',), PP_VOXELIZATION_MODE=backend)
+            self.assertEqual(result.returncode, 0, result.stderr)
+            self.assertIn('PP_VOXELIZATION_MODE=' + backend, calls[-1])
+        result, calls = self.launch(PP_VOXELIZATION_MODE='invalid')
+        self.assertEqual(result.returncode, 2)
+        self.assertEqual(calls, [])
+
+    def test_processing_mode(self):
+        result, calls = self.launch(('bag',), PP_PROCESSING_MODE='latest')
+        self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertIn('PP_PROCESSING_MODE=latest', calls[-1])
+        result, calls = self.launch(('coda',), PP_PROCESSING_MODE='latest')
+        self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertIn('PP_PROCESSING_MODE=latest', calls[-1])
+        result, calls = self.launch(PP_PROCESSING_MODE='invalid')
+        self.assertEqual(result.returncode, 2)
+        self.assertEqual(calls, [])
 
     def test_signal_and_custom_settings(self):
         result, calls = self.launch(('signal',), OUSTER_POINT_CLOUD_TOPIC='/ouster2/points',
@@ -152,6 +195,8 @@ def stop(sig, frame):
 signal.signal(signal.SIGTERM, stop)
 signal.signal(signal.SIGINT, stop)
 event(tag + ':ready')
+if tag == 'adapter':
+    event(tag + ':args:' + repr(sys.argv[1:]))
 if '--worker' not in sys.argv:
     subprocess.Popen([sys.executable, sys.argv[0], '--worker'])
 while True:
@@ -164,7 +209,8 @@ while True:
             for path in (adapter, detector):
                 path.write_text(script); path.chmod(0o755)
             env = dict(os.environ, STACK_EVENTS=str(events), STACK_TRIGGER=str(trigger),
-                       STACK_STATUS=str(status), STACK_FAIL=failing or '')
+                       STACK_STATUS=str(status), STACK_FAIL=failing or '',
+                       PP_OUSTER_INPUT_RELIABILITY='reliable', PP_OUSTER_INPUT_QUEUE_DEPTH='10')
             process = subprocess.Popen(['bash', str(SUPERVISOR), str(adapter), str(detector)],
                                        env=env, stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True)
             try:
@@ -183,6 +229,9 @@ while True:
                 _, errors = process.communicate(timeout=9)
                 self.assertEqual(process.returncode, 130 if interrupt else (status or 1), errors)
                 lines = events.read_text().splitlines()
+                adapter_args = next(line for line in lines if line.startswith('adapter:args:'))
+                self.assertIn('input_reliability:=reliable', adapter_args)
+                self.assertIn('input_queue_depth:=10', adapter_args)
                 for tag in ('adapter', 'detector', 'adapter_worker', 'detector_worker'):
                     if tag != failing:
                         self.assertIn(tag + ':stop', lines)

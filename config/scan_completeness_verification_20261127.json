@@ -1,0 +1,226 @@
+{
+  "scope": "native isolated replay, not the Docker deployment or model-internal voxel selection",
+  "source": {
+    "bag_sha256": "cce4279ec7255ea5ab6e3c125e68c28cfee7b7f99578d4cfe0298217fa7e1495",
+    "source_topic": "/ouster1/points",
+    "probe_sha256": "021185f51007db86a8a9ed2af17eb9272fefe3d9824ebbb918a9cea4588a8515",
+    "converter_source_sha256": "3120ff7faf541c8a5a849efa9f8de4227947807a3f3b50b0194fa5f0693776be",
+    "packer_source_sha256": "6f5d4b3654c0cf0c3451de1647885cead7e6472b0a090f2b73295397a071860c",
+    "intensity_source": "reflectivity",
+    "divisor": 255.0,
+    "clip_max": 0.0
+  },
+  "engine_sha256": "422de0884b89c665f4133ef86dab4f8d8eceb3d4c3d502a1861410d7f7a24f23",
+  "binary_sha256": {
+    "pp_infer": "21a0a1a2f824a4551b73b0d67b8e4fe3cda349bab8334a29f3011bc7aa91f4b0",
+    "ouster_adapter": "f335d56d0ade79ff46d5c448e0d10ec3f4417c9ee374388d8d4036eed9dd4799"
+  },
+  "source_file_sha256": {
+    "src/ouster_adapter_node.cpp": "2e541c7b5d011c9b08944fb136c5bdaf05c12948d08e2abb1b2f1b9aec925450",
+    "docker/bag_reliable_qos.yaml": "fc10a539642822ed9fd9b273c4a4ac906a686b47512d4eca5e3ded63def178db",
+    "docker/ouster_stack.sh": "19f5d17eedd928482f186817f1ec39de101abb84e53e9a548e5a0a80aa5b6e9e",
+    "launch/ouster_adapter_launch.py": "4999656c2a3a42c2ccb013f2df43564d411bc517954c77afff93901d7c87dd8c",
+    "tools/start_ouster.sh": "89cb7e5d0ec11e5013c156f8d231536446c567f2deedea251191adf1d211535d",
+    "tools/start_ouster_bag.sh": "9bfcba13403944ddc95f4d3dec84db74a0eb8a072a61433d781306279b11a538",
+    "tools/audit_ouster_completeness.py": "13bb53a5b7cb4269de07dacabdf1575286f19920c7137350a0bb0f8a56087159",
+    "tests/ros/test_ouster_adapter.cpp": "8a300ec40fc44da86c09c9a65dd5d045ea73f32172dd6d6724b33222a4e27fe1",
+    "tests/test_start_ouster.py": "b84609b4d37f288fc9e8531dce11f4ba8f69e0a322f16d26bb37724b7f06b016",
+    "tests/test_start_ouster_bag.py": "ecfcdf52cc60ae17ae5c7fd206a2fe9ff7157348ba4814b07dc444026c9bb47d",
+    "tests/test_completeness_audit.py": "1a74ec1e506f18f17e19fc43607730d96e9ebda6c3c8d09513970d9f57b6b357",
+    "CMakeLists.txt": "8036ad54b65a7dad1ef986e973a003fb8d046c811c169d4488d14b14058ff1d2"
+  },
+  "settings": {
+    "domain": 118,
+    "input_reliability": "reliable",
+    "input_queue_depth": 10,
+    "input_history": "keep_all",
+    "output_history": "keep_all",
+    "audit_history": "keep_all",
+    "per_frame_ack_wait": false,
+    "player_ack_wait_ms": 30000,
+    "rate": 1.0,
+    "read_ahead": 30,
+    "processing_mode": "all_frames",
+    "FASTDDS_BUILTIN_TRANSPORTS": "UDPv4"
+  },
+  "tests": {
+    "cpp_ros": 10,
+    "launchers": 22,
+    "audit": 4,
+    "deployment": 4,
+    "result": "passed"
+  },
+  "parent_replay": {
+    "status": "passed",
+    "source_scans": 2783,
+    "source_points": 364773376,
+    "packed_points": 341958749,
+    "adapter": {
+      "input_topic": "/audit/raw",
+      "output_topic": "/audit/points",
+      "input_reliability": "reliable",
+      "input_queue_depth": "10",
+      "input_history": "keep_all",
+      "output_history": "keep_all",
+      "input_publishers": "0",
+      "intensity_source": "reflectivity",
+      "intensity_divisor": "255.000000",
+      "intensity_clip_max": "0.000000",
+      "received": "2783",
+      "converted": "2783",
+      "rejected": "0",
+      "schema": "1024x128 point_step=48 x(type=7,offset=0,count=1) y(type=7,offset=4,count=1) z(type=7,offset=8,count=1) t(type=6,offset=16,count=1) ring(type=4,offset=20,count=1) range(type=6,offset=24,count=1) signal(type=4,offset=28,count=1) near_ir(type=4,offset=30,count=1) reflectivity(type=2,offset=32,count=1) flags(type=2,offset=33,count=1)",
+      "pointcloud_topics": ""
+    },
+    "detector": {
+      "frame_status": "ok",
+      "confidence_threshold": "0.5",
+      "post_nms_count": "34",
+      "filtered_count": "34",
+      "published_count": "0",
+      "processed_frames_total": "2783",
+      "published_detections_total": "95",
+      "filtered_detections_total": "91239",
+      "invalid_cloud_frames_total": "0",
+      "inference_error_frames_total": "0"
+    },
+    "cloud_comparison": {
+      "expected": 2783,
+      "observed": 2783,
+      "missing": 0,
+      "unexpected_or_excess": 0,
+      "ordered_equal": true
+    },
+    "box_header_comparison": {
+      "expected": 2783,
+      "observed": 2783,
+      "missing": 0,
+      "unexpected_or_excess": 0,
+      "ordered_equal": true
+    },
+    "diagnostic_header_comparison": {
+      "expected": 2783,
+      "observed": 2783,
+      "missing": 0,
+      "unexpected_or_excess": 0,
+      "ordered_equal": true
+    },
+    "child_exit_codes": {
+      "adapter": 0,
+      "detector": 0,
+      "player": 0
+    },
+    "player_ack_timeout_logged": false,
+    "source_sha256_after": "cce4279ec7255ea5ab6e3c125e68c28cfee7b7f99578d4cfe0298217fa7e1495"
+  },
+  "independent_verification": {
+    "model": "gpt-6-astra",
+    "status": "passed_with_explicit_scope_limits",
+    "remaining_actionable_code_findings": [],
+    "report_artifact": ".recovery/verification/completeness-fix-20261127/independent-review.json",
+    "separate_comparison_helper": ".recovery/verification/completeness-fix-20261127/independent_recompute.py",
+    "reviewed_source_hashes": {
+      "src/ouster_adapter_node.cpp": "2e541c7b5d011c9b08944fb136c5bdaf05c12948d08e2abb1b2f1b9aec925450",
+      "src/ouster_adapter.cpp": "3120ff7faf541c8a5a849efa9f8de4227947807a3f3b50b0194fa5f0693776be",
+      "src/pointcloud_adapter.cpp": "6f5d4b3654c0cf0c3451de1647885cead7e6472b0a090f2b73295397a071860c",
+      "src/pp_inference_node.cpp": "5687e05617d1da1df1133d8f86d7c2c6a9a626408240ae1cd9a56f2450163c24",
+      "tools/audit_ouster_completeness.py": "13bb53a5b7cb4269de07dacabdf1575286f19920c7137350a0bb0f8a56087159",
+      "tools/check_ouster_adapter_bags.py": "43e24bb404c916315d1cd614daf685d8a46d9ea6e36366387b90af894b21622c",
+      "tools/start_ouster.sh": "89cb7e5d0ec11e5013c156f8d231536446c567f2deedea251191adf1d211535d",
+      "tools/start_ouster_bag.sh": "9bfcba13403944ddc95f4d3dec84db74a0eb8a072a61433d781306279b11a538",
+      "docker/ouster_stack.sh": "19f5d17eedd928482f186817f1ec39de101abb84e53e9a548e5a0a80aa5b6e9e",
+      "docker/bag_reliable_qos.yaml": "fc10a539642822ed9fd9b273c4a4ac906a686b47512d4eca5e3ded63def178db",
+      "launch/ouster_adapter_launch.py": "4999656c2a3a42c2ccb013f2df43564d411bc517954c77afff93901d7c87dd8c",
+      "tests/ros/test_ouster_adapter.cpp": "8a300ec40fc44da86c09c9a65dd5d045ea73f32172dd6d6724b33222a4e27fe1",
+      "tests/test_completeness_audit.py": "1a74ec1e506f18f17e19fc43607730d96e9ebda6c3c8d09513970d9f57b6b357",
+      "tests/test_start_ouster.py": "b84609b4d37f288fc9e8531dce11f4ba8f69e0a322f16d26bb37724b7f06b016",
+      "tests/test_start_ouster_bag.py": "ecfcdf52cc60ae17ae5c7fd206a2fe9ff7157348ba4814b07dc444026c9bb47d"
+    },
+    "reviewed_sources_unchanged": true
+  },
+  "limitations": [
+    "Docker rebuild/run not verified: sudo password required.",
+    "Native raw01 replay only; no live-sensor or arbitrary-overload guarantee.",
+    "No detection accuracy or model-internal point selection claim.",
+    "Detection messages expose headers rather than payload identities; repeated headers limit unique attribution.",
+    "Aggregate detection outputs differ between passing runs (published 95 vs 93, filtered 91239 vs 91132); inference reproducibility is unverified and cause uninvestigated."
+  ],
+  "evidence_directory": ".recovery/verification/completeness-fix-20261127",
+  "report": "docs/SCAN_COMPLETENESS_FIX_20261127.md",
+  "independent_replay": {
+    "status": "passed",
+    "settings": {
+      "domain": 119,
+      "input_reliability": "reliable",
+      "input_queue_depth": 10,
+      "input_history": "keep_all",
+      "output_history": "keep_all",
+      "audit_history": "keep_all",
+      "per_frame_ack_wait": false,
+      "player_ack_wait_ms": 30000,
+      "rate": 1.0,
+      "read_ahead": 30,
+      "processing_mode": "all_frames",
+      "FASTDDS_BUILTIN_TRANSPORTS": "UDPv4"
+    },
+    "source_scans": 2783,
+    "cloud_comparison": {
+      "expected": 2783,
+      "observed": 2783,
+      "missing": 0,
+      "unexpected_or_excess": 0,
+      "ordered_equal": true
+    },
+    "box_header_comparison": {
+      "expected": 2783,
+      "observed": 2783,
+      "missing": 0,
+      "unexpected_or_excess": 0,
+      "ordered_equal": true
+    },
+    "diagnostic_header_comparison": {
+      "expected": 2783,
+      "observed": 2783,
+      "missing": 0,
+      "unexpected_or_excess": 0,
+      "ordered_equal": true
+    },
+    "adapter": {
+      "input_topic": "/audit/raw",
+      "output_topic": "/audit/points",
+      "input_reliability": "reliable",
+      "input_queue_depth": "10",
+      "input_history": "keep_all",
+      "output_history": "keep_all",
+      "input_publishers": "0",
+      "intensity_source": "reflectivity",
+      "intensity_divisor": "255.000000",
+      "intensity_clip_max": "0.000000",
+      "received": "2783",
+      "converted": "2783",
+      "rejected": "0",
+      "schema": "1024x128 point_step=48 x(type=7,offset=0,count=1) y(type=7,offset=4,count=1) z(type=7,offset=8,count=1) t(type=6,offset=16,count=1) ring(type=4,offset=20,count=1) range(type=6,offset=24,count=1) signal(type=4,offset=28,count=1) near_ir(type=4,offset=30,count=1) reflectivity(type=2,offset=32,count=1) flags(type=2,offset=33,count=1)",
+      "pointcloud_topics": ""
+    },
+    "detector": {
+      "frame_status": "ok",
+      "confidence_threshold": "0.5",
+      "post_nms_count": "29",
+      "filtered_count": "29",
+      "published_count": "0",
+      "processed_frames_total": "2783",
+      "published_detections_total": "93",
+      "filtered_detections_total": "91132",
+      "invalid_cloud_frames_total": "0",
+      "inference_error_frames_total": "0"
+    },
+    "child_exit_codes": {
+      "adapter": 0,
+      "detector": 0,
+      "player": 0
+    },
+    "player_ack_timeout_logged": false,
+    "source_sha256_after": "cce4279ec7255ea5ab6e3c125e68c28cfee7b7f99578d4cfe0298217fa7e1495",
+    "playback_elapsed_seconds": 142.11540422100006
+  }
+}

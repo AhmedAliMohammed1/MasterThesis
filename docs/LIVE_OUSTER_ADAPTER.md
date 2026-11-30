@@ -62,6 +62,10 @@ Divisors are declared encodings, not proof of the model's training convention or
 | --- | --- | --- |
 | `input_topic` / `OUSTER_POINT_CLOUD_TOPIC` | `/ouster1/points` (live and bag) | Raw source |
 | `output_topic` / `POINT_CLOUD_TOPIC` | `/point_cloud` | New XYZI cloud |
+| `output_history` / `PP_OUSTER_OUTPUT_HISTORY` | keep_last live; keep_all bag launcher | Output queue history; final adapter publishes without a per-scan acknowledgement wait |
+| `input_history` / `PP_OUSTER_INPUT_HISTORY` | keep_last live; keep_all bag launcher | Preserve queued unread bag scans; subject to middleware resource limits |
+| `input_reliability` / `PP_OUSTER_INPUT_RELIABILITY` | `best_effort` live; `reliable` bag launcher | Raw subscription policy; reliable requires a reliable publisher |
+| `input_queue_depth` / `PP_OUSTER_INPUT_QUEUE_DEPTH` | 5 live; 10 bag launcher | Keep-last depth, allowed 1..100; ignored with keep_all |
 | `intensity_source` / `PP_OUSTER_INTENSITY_SOURCE` | `reflectivity` | Literal selected field |
 | `intensity_divisor` / `PP_OUSTER_INTENSITY_DIVISOR` | `255.0`; signal launcher chooses `65535.0` | Positive numerical divisor |
 | `intensity_clip_max` / `PP_OUSTER_INTENSITY_CLIP_MAX` | `0.0` (disabled) | Optional cap after division; `1.0` with divisor `100.0` gives clipped reflectivity/100 |
@@ -88,7 +92,7 @@ The output has 16 bytes per point: FLOAT32 `x`, `y`, `z`, `intensity`. It preser
 
 This adapter does not remove finite all-zero invalid returns, crop to the model ROI, subsample oversized clouds or impose the internal 10,000-pillar/32-points-per-pillar limits. A 262,144-point Dur360 cloud exceeds the adapter's default total-point bound; the research preparation used an explicitly recorded compatibility crop/filter. That preparation is not automatically deployed here.
 
-The raw subscription uses sensor-data best-effort QoS. Output requests reliable depth 5, matching the detector's reliable input. This bridges delivery policies; it does not guarantee every scan survives overload. The detector remains synchronous with depth 700.
+The raw subscription is configurable: native/live startup defaults to best effort at depth 5, and `start_ouster.sh bag` defaults to reliable keep-all input (configured depth 10 is ignored by keep-all). The bag player also overrides the original recorded point-cloud topic to reliable using `docker/bag_reliable_qos.yaml`; changing only the subscription cannot match a recorded best-effort publisher. Output is reliable at depth 5 in live mode and keep-all in bag mode; it does not block per scan for acknowledgements. The reliable player waits up to 30 seconds for final acknowledgements before exit. The detector supports `all_frames` (reliable depth 700) and `latest` (best-effort depth 1 and a replaceable pending slot). Reliable delivery can apply backpressure and does not guarantee an end-to-end real-time deadline. [Completeness audit and reproduction](SCAN_COMPLETENESS_FIX_20261127.md).
 
 ## Inspect reception and conversion
 
@@ -99,7 +103,7 @@ sudo docker exec pointpillars /entrypoint.sh ros2 topic echo /ouster_adapter/sta
 sudo env PP_MONITOR_BACKEND=docker bash tools/monitor_detections.sh once
 ```
 
-Use the actual raw topic for bag mode. The adapter publishes diagnostics every two seconds: selected topics/feature/divisor, publisher count, `received`, `converted`, `rejected`, accepted schema and discovered PointCloud2 candidates. An input schema is logged when it changes. No recent clouds produces a warning; the last conversion error produces error status until another valid cloud clears it. A paused bag can legitimately produce a no-recent-cloud warning.
+Use the actual raw topic for bag mode. The adapter publishes diagnostics every two seconds: selected topics/feature/divisor, `input_reliability`, `input_history`, `input_queue_depth`, `output_history`, publisher count, `received`, `converted`, `rejected`, accepted schema and discovered PointCloud2 candidates. An input schema is logged when it changes. No recent clouds produces a warning; the last conversion error produces error status until another valid cloud clears it. A paused bag can legitimately produce a no-recent-cloud warning.
 
 If raw input arrives but conversions fail, inspect the field error. If conversions increase but detector processing does not, inspect the detector log and its domain/topic/limits. [Troubleshooting](LIVE_OUSTER_TROUBLESHOOTING.md).
 

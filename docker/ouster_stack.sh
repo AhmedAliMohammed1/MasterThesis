@@ -28,6 +28,10 @@ trap 'exit 130' INT
 trap 'exit 143' TERM
 [[ -x $adapter && -x $entrypoint ]] || { echo 'Missing adapter or inference entrypoint.' >&2; exit 1; }
 setsid "$adapter" --ros-args \
+  -p "input_history:=${PP_OUSTER_INPUT_HISTORY:-keep_last}" \
+  -p "output_history:=${PP_OUSTER_OUTPUT_HISTORY:-keep_last}" \
+  -p "input_reliability:=${PP_OUSTER_INPUT_RELIABILITY:-best_effort}" \
+  -p "input_queue_depth:=${PP_OUSTER_INPUT_QUEUE_DEPTH:-5}" \
   -p "input_topic:=${OUSTER_POINT_CLOUD_TOPIC:-/ouster1/points}" \
   -p "output_topic:=${POINT_CLOUD_TOPIC:-/point_cloud}" \
   -p "intensity_source:=${PP_OUSTER_INTENSITY_SOURCE:-reflectivity}" \

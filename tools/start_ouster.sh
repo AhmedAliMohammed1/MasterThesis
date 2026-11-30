@@ -7,18 +7,23 @@ source "$project_root/tools/ouster_profile.sh"
 case "${1:-}" in
   -h|--help)
     cat <<'EOF'
-Usage: sudo bash tools/start_ouster.sh [bag] [reflectivity|signal]
+Usage: sudo bash tools/start_ouster.sh [bag|coda] [reflectivity|signal]
 
 Starts the Ouster adapter and detector together using the saved image. The Ouster
 driver must already be running. Ctrl+C stops both; the engine cache is retained.
 No build, image pull, package installation, or driver configuration is performed.
 For the downloaded bag: start_ouster.sh bag, then start_ouster_bag.sh.
+CODa: start_ouster.sh coda runs only the detector on stored XYZI (no adapter).
 Bag mode shares the player's Fast DDS, domain 99 and /ouster1/points.
 Primary recordings: start_ouster_bag.sh raw01 (default) or ouster1.
 
 Defaults:
   OUSTER_POINT_CLOUD_TOPIC     /ouster1/points (raw sensor input)
   POINT_CLOUD_TOPIC            /point_cloud (adapted detector input)
+  PP_OUSTER_INPUT_HISTORY     keep_last live; keep_all bag (subject to middleware resource limits)
+  PP_OUSTER_OUTPUT_HISTORY    keep_last live; keep_all bag
+  PP_OUSTER_INPUT_RELIABILITY  best_effort live; reliable bag
+  PP_OUSTER_INPUT_QUEUE_DEPTH  5 live; 10 bag (1..100)
   PP_OUSTER_INTENSITY_SOURCE   reflectivity (overridden by positional choice)
   PP_OUSTER_INTENSITY_DIVISOR  255.0 for reflectivity, 65535.0 for signal
   PP_OUSTER_INTENSITY_CLIP_MAX 0.0 (disabled); use 1.0 with divisor 100 for clipped reflectivity
@@ -29,6 +34,7 @@ Defaults:
   PP_ENGINE_VOLUME            pp-engines
   DETECTIONS_TOPIC            /bbox
   PP_CONFIDENCE_THRESHOLD     0.4
+  PP_VOXELIZATION_MODE  deterministic (default) or nvidia for comparison
   PP_PROCESSING_MODE          all_frames (set latest for responsive live viewing)
   PP_GPU_INDEX                0
   PP_WORKSPACE_MIB            512
@@ -45,9 +51,25 @@ The intensity divisor must be a positive decimal number; conversion is experimen
 EOF
     exit 0 ;;
 esac
+if [[ ${1:-} == coda ]]; then
+  shift
+  [[ $# -eq 0 ]] || { echo "CODa takes no channel argument; stored intensity is preserved." >&2; exit 2; }
+  pp_ouster_profile bag
+  exec bash "$project_root/tools/start.sh"
+fi
 profile=live
 if [[ ${1:-} == bag ]]; then profile=bag; shift; fi
 pp_ouster_profile "$profile"
+if [[ $profile == bag ]]; then default_reliability=reliable; default_depth=10; default_history=keep_all
+else default_reliability=best_effort; default_depth=5; default_history=keep_last; fi
+input_history=${PP_OUSTER_INPUT_HISTORY:-$default_history}
+[[ $input_history == keep_all || $input_history == keep_last ]] || { echo 'PP_OUSTER_INPUT_HISTORY must be keep_all or keep_last' >&2; exit 2; }
+output_history=${PP_OUSTER_OUTPUT_HISTORY:-$default_history}
+[[ $output_history == keep_all || $output_history == keep_last ]] || { echo 'PP_OUSTER_OUTPUT_HISTORY must be keep_all or keep_last' >&2; exit 2; }
+reliability=${PP_OUSTER_INPUT_RELIABILITY:-$default_reliability}
+input_depth=${PP_OUSTER_INPUT_QUEUE_DEPTH:-$default_depth}
+[[ $reliability == reliable || $reliability == best_effort ]] || { echo 'PP_OUSTER_INPUT_RELIABILITY must be reliable or best_effort' >&2; exit 2; }
+[[ $input_depth =~ ^[1-9][0-9]?$|^100$ ]] || { echo 'PP_OUSTER_INPUT_QUEUE_DEPTH must be 1..100' >&2; exit 2; }
 [[ $# -le 1 ]] || { echo 'Use --help; expected at most one source choice.' >&2; exit 2; }
 source_channel=${1:-${PP_OUSTER_INTENSITY_SOURCE:-reflectivity}}
 case "$source_channel" in
@@ -77,6 +99,8 @@ domain=${ROS_DOMAIN_ID:-0}
 [[ $domain =~ ^[0-9]{1,3}$ && $((10#$domain)) -le 232 ]] || {
   echo 'ROS_DOMAIN_ID must be 0..232.' >&2; exit 2;
 }
+voxel_mode=${PP_VOXELIZATION_MODE:-deterministic}
+[[ $voxel_mode == deterministic || $voxel_mode == nvidia ]] || { echo "PP_VOXELIZATION_MODE must be deterministic or nvidia" >&2; exit 2; }
 mode=${PP_PROCESSING_MODE:-all_frames}
 [[ $mode == latest || $mode == all_frames ]] || { echo 'PP_PROCESSING_MODE must be latest or all_frames' >&2; exit 2; }
 image=${PP_IMAGE:-pp-infer:jazzy-trt10}
@@ -117,10 +141,15 @@ pp_run_container --pull=never --rm --init --stop-timeout 10 --name "$container" 
   -e "RMW_IMPLEMENTATION=${RMW_IMPLEMENTATION:-rmw_zenoh_cpp}" \
   -e "OUSTER_POINT_CLOUD_TOPIC=$raw_topic" \
   -e "POINT_CLOUD_TOPIC=$adapted_topic" \
+  -e "PP_OUSTER_INPUT_HISTORY=$input_history" \
+  -e "PP_OUSTER_OUTPUT_HISTORY=$output_history" \
+  -e "PP_OUSTER_INPUT_RELIABILITY=$reliability" \
+  -e "PP_OUSTER_INPUT_QUEUE_DEPTH=$input_depth" \
   -e "PP_OUSTER_INTENSITY_SOURCE=$source_channel" \
   -e "PP_OUSTER_INTENSITY_DIVISOR=$divisor" \
   -e "PP_OUSTER_INTENSITY_CLIP_MAX=$clip_max" \
   -e "DETECTIONS_TOPIC=${DETECTIONS_TOPIC:-/bbox}" \
+  -e "PP_VOXELIZATION_MODE=${PP_VOXELIZATION_MODE:-deterministic}" \
   -e "PP_CONFIDENCE_THRESHOLD=${PP_CONFIDENCE_THRESHOLD:-0.4}" \
   -e "PP_PROCESSING_MODE=$mode" \
   -e "PP_GPU_INDEX=${PP_GPU_INDEX:-0}" \

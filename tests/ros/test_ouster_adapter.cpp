@@ -132,15 +132,20 @@ void data_tests() {
   require(pp_infer::ouster_to_xyzi(empty, "signal", {4, 208, 1}).data.empty(), "Empty cloud failed");
   std::cout << "PASS Ouster conversions, detector packing, preservation and rejection controls\n";
 }
-void transport_tests() {
+void transport_tests(bool reliable = false) {
   rclcpp::NodeOptions options;
-  options.parameter_overrides({rclcpp::Parameter("input_topic", "/ouster_adapter_test/raw"),
+  options.parameter_overrides({rclcpp::Parameter("input_history", reliable ? "keep_all" : "keep_last"),
+                              rclcpp::Parameter("output_history", reliable ? "keep_all" : "keep_last"),
+                              rclcpp::Parameter("input_reliability", reliable ? "reliable" : "best_effort"),
+                              rclcpp::Parameter("input_queue_depth", 10),
+                              rclcpp::Parameter("input_topic", "/ouster_adapter_test/raw"),
                               rclcpp::Parameter("output_topic", "/ouster_adapter_test/xyzi"),
                               rclcpp::Parameter("intensity_divisor", 100.0),
                               rclcpp::Parameter("intensity_clip_max", 1.0)});
   auto adapter = pp_infer::make_ouster_adapter(options);
   auto probe = std::make_shared<rclcpp::Node>("ouster_probe");
-  auto pub = probe->create_publisher<Cloud>("/ouster_adapter_test/raw", rclcpp::SensorDataQoS());
+  auto pub = probe->create_publisher<Cloud>("/ouster_adapter_test/raw",
+    reliable ? rclcpp::QoS(10).reliable() : rclcpp::SensorDataQoS());
   Cloud output;
   int outputs = 0;
   auto sub = probe->create_subscription<Cloud>("/ouster_adapter_test/xyzi", rclcpp::QoS(5).reliable(),
@@ -161,6 +166,12 @@ void transport_tests() {
     require(predicate(), "ROS transport timed out");
   };
   until([&] { return pub->get_subscription_count() == 1 && sub->get_publisher_count() == 1; });
+  const auto endpoints = probe->get_subscriptions_info_by_topic("/ouster_adapter_test/raw");
+  require(endpoints.size() == 1, "Unexpected raw subscription endpoints");
+  require(endpoints[0].qos_profile().reliability() == (reliable ? rclcpp::ReliabilityPolicy::Reliable : rclcpp::ReliabilityPolicy::BestEffort),
+          "Adapter reliability does not match configuration");
+  // Fast DDS does not expose remote history depth through endpoint discovery.
+  require(adapter->get_parameter("input_queue_depth").as_int() == 10, "Adapter input depth differs");
   pub->publish(fixture());
   until([&] { return outputs == 1; });
   require(output.header == fixture().header && value(output, 3, 3) == 1, "Transport output mismatch");
@@ -174,6 +185,32 @@ void transport_tests() {
           "Conversion parameter changed at runtime");
   require(!adapter->set_parameter(rclcpp::Parameter("intensity_clip_max", 0.0)).successful,
           "Clipping parameter changed at runtime");
+  require(!adapter->set_parameter(rclcpp::Parameter("output_history", "keep_last")).successful,
+          "Output history changed without restart");
+  require(!adapter->set_parameter(rclcpp::Parameter("input_reliability", "best_effort")).successful,
+          "Input reliability changed without restart");
+  require(!adapter->set_parameter(rclcpp::Parameter("input_queue_depth", 5)).successful,
+          "Input queue depth changed without restart");
+  if (reliable) {
+    // A best-effort live sensor must not silently match a reliable-only input.
+    auto incompatible = probe->create_publisher<Cloud>("/ouster_adapter_test/raw", rclcpp::SensorDataQoS());
+    const auto deadline = std::chrono::steady_clock::now() + std::chrono::milliseconds(300);
+    while (std::chrono::steady_clock::now() < deadline) { executor.spin_some(); std::this_thread::sleep_for(std::chrono::milliseconds(5)); }
+    require(incompatible->get_subscription_count() == 0, "Best-effort publisher incorrectly matched reliable input");
+  }
+  options.parameter_overrides({rclcpp::Parameter("output_history", "invalid")});
+  rejects([&] { pp_infer::make_ouster_adapter(options); });
+  options.parameter_overrides({rclcpp::Parameter("input_history", "invalid")});
+  rejects([&] { pp_infer::make_ouster_adapter(options); });
+  require(!adapter->set_parameter(rclcpp::Parameter("input_history", "keep_last")).successful, "History changed without restart");
+  for (const auto& value : {"auto", ""}) {
+    options.parameter_overrides({rclcpp::Parameter("input_reliability", value)});
+    rejects([&] { pp_infer::make_ouster_adapter(options); });
+  }
+  for (int depth : {0, -1, 101}) {
+    options.parameter_overrides({rclcpp::Parameter("input_queue_depth", depth)});
+    rejects([&] { pp_infer::make_ouster_adapter(options); });
+  }
   options.parameter_overrides({rclcpp::Parameter("intensity_clip_max", -1.0)});
   rejects([&] { pp_infer::make_ouster_adapter(options); });
   options.parameter_overrides({rclcpp::Parameter("input_topic", "/same"),
@@ -187,14 +224,15 @@ void transport_tests() {
                               rclcpp::Parameter("output_topic", "/after_remap")});
   options.arguments({"--ros-args", "-r", "/before_remap:=/after_remap"});
   rejects([&] { pp_infer::make_ouster_adapter(options); });
-  std::cout << "PASS best-effort input -> adapter -> reliable output, diagnostics and recovery\n";
+  std::cout << "PASS " << (reliable ? "reliable" : "best-effort") << " input -> adapter -> reliable output, diagnostics and recovery\n";
 }
 }  // namespace
 int main(int argc, char** argv) {
-  const bool transport = argc > 1 && std::string(argv[1]) == "--transport-only";
+  const bool reliable = argc > 1 && std::string(argv[1]) == "--reliable-transport";
+  const bool transport = reliable || (argc > 1 && std::string(argv[1]) == "--transport-only");
   if (transport) rclcpp::init(argc, argv);
   int result = 0;
-  try { if (transport) transport_tests(); else data_tests(); }
+  try { if (transport) transport_tests(reliable); else data_tests(); }
   catch (const std::exception& error) { std::cerr << "FAIL " << error.what() << '\n'; result = 1; }
   if (transport) rclcpp::shutdown();
   return result;

@@ -19,6 +19,7 @@
 #include "pp_infer/cuda_resources.hpp"
 #include "pp_infer/model_contract.hpp"
 #include "pp_infer/output_contract.hpp"
+#include "pp_infer/deterministic_voxel.hpp"
 #include <NvInfer.h>
 #include <NvInferPlugin.h>
 #include <array>
@@ -59,6 +60,8 @@ std::vector<char> read_engine(const std::string& path) {
 struct PointPillar::Impl {
   // Declaration order retains logger/runtime/engine/profiler until context dies.
   Logger logger;
+  std::unique_ptr<pp_infer::DeterministicVoxelRegistration> voxel_registration;
+  bool deterministic{};
   std::unique_ptr<nvinfer1::IRuntime> runtime;
   std::unique_ptr<nvinfer1::ICudaEngine> engine;
   Profiler profiler;
@@ -69,13 +72,18 @@ struct PointPillar::Impl {
   std::size_t points{}, boxes{};
   bool faulted{};
 
-  explicit Impl(const std::string& path) {
+  explicit Impl(const std::string& path, const std::string& mode) {
+    if (mode != "deterministic" && mode != "nvidia") throw std::invalid_argument("voxelization_mode must be deterministic or nvidia");
+    deterministic = mode == "deterministic";
     if (!initLibNvInferPlugins(&logger, "")) throw std::runtime_error("Plugin initialization failed");
     runtime.reset(nvinfer1::createInferRuntime(logger));
     if (!runtime) throw std::runtime_error("TensorRT runtime creation failed");
+    if (deterministic) voxel_registration = std::make_unique<pp_infer::DeterministicVoxelRegistration>(*runtime);
     const auto bytes = read_engine(path);
     engine.reset(runtime->deserializeCudaEngine(bytes.data(), bytes.size()));
     if (!engine) throw std::runtime_error("Engine deserialization failed; verify TensorRT version and PointPillars plugins");
+    if (deterministic && voxel_registration->deserializations() != 1)
+      throw std::runtime_error("Require exactly one compatible deterministic voxel plugin; refusing fallback");
     if (engine->getNbIOTensors() != 4 || engine->getNbOptimizationProfiles() != 1)
       throw std::runtime_error("Require four named I/O tensors and one batch-one profile");
     for (std::size_t i = 0; i < names.size(); ++i) {
@@ -121,7 +129,7 @@ struct PointPillar::Impl {
   ~Impl() { cudaStreamSynchronize(stream.get()); }
 };
 
-PointPillar::PointPillar(const std::string& path) : impl_(std::make_unique<Impl>(path)) {}
+PointPillar::PointPillar(const std::string& path, const std::string& mode) : impl_(std::make_unique<Impl>(path, mode)) {}
 PointPillar::~PointPillar() = default;
 std::size_t PointPillar::getPointCapacity() const { return impl_->points; }
 std::vector<Bndbox> PointPillar::infer(const float* xyzi, std::size_t count,
@@ -165,6 +173,7 @@ std::vector<Bndbox> PointPillar::infer(const float* xyzi, std::size_t count,
   }
   const auto gpu_done = Clock::now();
   auto raw = pp_infer::decode_boxes(state.host_boxes.data(), static_cast<std::size_t>(detected), classes);
+  if (state.deterministic) canonicalize_boxes(raw);
   std::vector<Bndbox> result;
   const auto decode_done = Clock::now();
   nms_cpu(std::move(raw), threshold, result, top_n);

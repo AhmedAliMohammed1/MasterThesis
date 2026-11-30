@@ -5,9 +5,10 @@ project_dir=$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")/.." && pwd)
 case "${1:-}" in
   -h|--help)
     cat <<'EOF'
-Usage: bash tools/visualize.sh [bag] [RViz arguments]
+Usage: bash tools/visualize.sh [bag|coda] [RViz arguments]
 
   No profile  Standard KITTI viewer (domain 0, velodyne configuration).
+  coda        CODa replay viewer (Fast DDS, domain 99, coda_os1 frame).
   bag         Ouster replay viewer (Fast DDS, domain 99, ouster1_lidar configuration).
 
 Run as your desktop user while the detector and player are running separately.
@@ -15,11 +16,16 @@ ROS_DOMAIN_ID, RMW_IMPLEMENTATION and RVIZ_CONFIG overrides are preserved.
 Additional arguments are passed to RViz, for example: bag -f another_frame.
 EOF
     exit 0 ;;
-  bag)
+  bag|coda)
+    viewer_profile=$1
     shift
     source "$project_dir/tools/ouster_profile.sh"
     pp_ouster_profile bag
-    export RVIZ_CONFIG=${RVIZ_CONFIG:-"$project_dir/rviz/ouster.rviz"}
+    if [[ $viewer_profile == coda ]]; then
+      export RVIZ_CONFIG=${RVIZ_CONFIG:-"$project_dir/rviz/coda.rviz"}
+    else
+      export RVIZ_CONFIG=${RVIZ_CONFIG:-"$project_dir/rviz/ouster.rviz"}
+    fi
     ;;
 esac
 if [[ ! -f /opt/ros/jazzy/setup.bash || ! -x /opt/ros/jazzy/bin/rviz2 ]]; then

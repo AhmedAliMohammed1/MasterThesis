@@ -21,7 +21,7 @@ RUN mkdir upstream && \
       '7b67603d679510bcc02fd8fc63f84292dde5edb3017cdfd53625cd83c093d066  upstream/postprocess.cpp' \
       'd9e80c9e9aedc2d1e9d7f1818e5c137232980f3443329dfac5b08decc8f60481  upstream/postprocess.h' \
       'cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30  upstream/LICENSE' | sha256sum --check
-RUN apt-get update && apt-get install -y --no-install-recommends cuda-nvcc-12-9=12.9.86-1 && rm -rf /var/lib/apt/lists/*
+RUN apt-get update && apt-get install -y --no-install-recommends cuda-nvcc-12-9=12.9.86-1 cuda-cccl-12-9=12.9.27-1 && rm -rf /var/lib/apt/lists/*
 COPY runner.cpp nms_driver.cpp ./
 RUN g++ -std=c++17 -O2 -I/usr/include/x86_64-linux-gnu -I/usr/local/cuda-12.9/include \
       runner.cpp -L/usr/local/cuda-12.9/lib64 -L/opt/tensorrt/lib -lnvinfer -lnvinfer_plugin -lcudart -o /usr/local/bin/pp-reference && \

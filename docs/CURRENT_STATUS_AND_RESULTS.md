@@ -1,6 +1,18 @@
 # Project status and measured results
 
-## Latest verification — 21 November 2026
+## Deterministic runtime — 30 November 2026
+
+The default GPU voxelizer now uses stable original-index point selection and
+fixed-order means, with canonical candidate ordering before NMS. The native
+Release runtime passed 420 repeated-input bitwise checks; positive cases retained
+detections and previously borderline cases became consistently below the same
+threshold. These are repeatability results, not accuracy gains. Final full-replay
+and independent verification details are in the [fix report](DETERMINISTIC_VOXELIZATION_FIX_20261130.md).
+Rebuild the Docker image before using the new default; `PP_VOXELIZATION_MODE=nvidia`
+retains the original backend for comparisons. Earlier dated accuracy studies
+below remain historical evidence.
+
+## Accuracy verification — 21 November 2026
 
 The [latest report](OUSTER_VERIFICATION_AND_PERSON_DIAGNOSIS_20261121.md) records 6,137 audited source clouds, 30 actual C++ adapter checks, eight native tests, twelve evaluator tests and 2,268 successful measured GPU inferences. No tested preprocessing variant recovered a Pedestrian match in the reused 16-scan test subset. At gate 0.3, baseline /255 and clipped /100 both yield five Vehicle BEV matches; /100 adds false pedestrian boxes. Height quantiles with /255 yield seven Vehicle BEV matches and zero Vehicle 3D matches. A training-fitted output-z diagnostic gives two of 60 Vehicle 3D matches, not a universal correction.
 
@@ -47,7 +59,7 @@ flowchart TD
     I --> R
 ```
 
-The detector callback remains synchronous with a reliable queue depth of 700. The Ouster adapter accepts best-effort sensor input and publishes reliable output. The current launcher explicitly starts the adapter; it does not discover arbitrary schemas and automatically switch between passthrough and conversion. An already compatible XYZI source can feed the detector directly.
+The default `all_frames` detector processes scans sequentially with reliable depth 700; optional `latest` mode replaces waiting scans to bound delay. Live Ouster input defaults to best effort, while the bag launcher now requests reliable keep-all input and the player publishes reliably with keep-all history. Bag-mode adapter output uses reliable keep-all history without per-scan waits, and the player drains its final publications. See the [27 November scan-completeness investigation](SCAN_COMPLETENESS_FIX_20261127.md) for measured scope and deployment steps. The current launcher explicitly starts the adapter; it does not discover arbitrary schemas and automatically switch between passthrough and conversion. An already compatible XYZI source can feed the detector directly.
 
 The tested stack is Ubuntu 24.04, ROS 2 Jazzy, TensorRT 10.16.1.11, container CUDA 12.9 and an RTX 4060 Laptop GPU. These are project versions, not claims about the latest available releases. Model classes are Vehicle, Pedestrian and Cyclist; ROS output uses numeric class IDs. The ONNX is downloaded and checksum-verified during image preparation. Startup builds or reuses a target-GPU engine in `pp-engines`; the node loads it once and reuses its buffers.
 

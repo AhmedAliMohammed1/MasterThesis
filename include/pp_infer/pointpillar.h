@@ -30,7 +30,7 @@ struct InferenceTimings {
 // One caller owns this context. Engine generation is an offline operation.
 class PointPillar {
  public:
-  explicit PointPillar(const std::string& engine_file);
+  explicit PointPillar(const std::string& engine_file, const std::string& voxelization_mode = "deterministic");
   ~PointPillar();
   PointPillar(const PointPillar&) = delete;
   PointPillar& operator=(const PointPillar&) = delete;

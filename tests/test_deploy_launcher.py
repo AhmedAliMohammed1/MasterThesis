@@ -49,7 +49,7 @@ elif a[0] not in ('info','run'):sys.exit('Unexpected mutation')
 
     def run_deploy(self, args=(), **extra):
         env = {k: v for k, v in os.environ.items() if not k.startswith('PP_')}
-        env.update(PATH=str(self.bin) + ':' + env['PATH'], PP_BUILD_ONLY='1',
+        env.update(PATH=str(self.bin) + ':' + env['PATH'], PP_BUILD_ONLY=extra.pop('PP_BUILD_ONLY', '1'),
                    DEPLOY_CALLS=str(self.capture), DEPLOY_STATE=str(self.state), **extra)
         result = subprocess.run(['bash', str(self.root / 'tools/deploy.sh'), *args], env=env,
                                 capture_output=True, text=True, timeout=10)
@@ -100,3 +100,11 @@ elif a[0] not in ('info','run'):sys.exit('Unexpected mutation')
         result, calls = self.run_deploy()
         self.assertEqual(result.returncode, 0, result.stderr)
         self.assertEqual(sum(c[0] == 'build' for c in calls), 1)
+
+    def test_voxel_backend_is_forwarded_and_validated(self):
+        result, calls = self.run_deploy(PP_VOXELIZATION_MODE='nvidia', PP_BUILD_ONLY='0')
+        self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertIn('PP_VOXELIZATION_MODE=nvidia', next(c for c in calls if c[0] == 'run'))
+        result, calls = self.run_deploy(PP_VOXELIZATION_MODE='invalid')
+        self.assertEqual(result.returncode, 2)
+        self.assertEqual(calls, [])

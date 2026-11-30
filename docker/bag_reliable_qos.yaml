@@ -1,0 +1,16 @@
+# rosbag2 overrides use original recorded topic names, before --remap.
+/ouster1/points:
+  reliability: reliable
+  durability: volatile
+  history: keep_all
+  depth: 10
+/sensing/lidar/points:
+  reliability: reliable
+  durability: volatile
+  history: keep_all
+  depth: 10
+/point_cloud:
+  reliability: reliable
+  durability: volatile
+  history: keep_all
+  depth: 10

@@ -22,6 +22,7 @@ Settings (same defaults as deploy.sh):
   POINT_CLOUD_TOPIC        /point_cloud
   DETECTIONS_TOPIC         /bbox
   PP_CONFIDENCE_THRESHOLD  0.4
+  PP_VOXELIZATION_MODE  deterministic (default) or nvidia for comparison
   PP_PROCESSING_MODE       all_frames (or latest for live viewing)
   PP_GPU_INDEX             0
   PP_WORKSPACE_MIB         512
@@ -33,6 +34,8 @@ EOF
 esac
 [[ $# -eq 0 ]] || { echo 'Unexpected arguments; use --help. Configure startup through environment variables.' >&2; exit 2; }
 
+voxel_mode=${PP_VOXELIZATION_MODE:-deterministic}
+[[ $voxel_mode == deterministic || $voxel_mode == nvidia ]] || { echo "PP_VOXELIZATION_MODE must be deterministic or nvidia" >&2; exit 2; }
 processing_mode=${PP_PROCESSING_MODE:-all_frames}
 [[ $processing_mode == latest || $processing_mode == all_frames ]] || { echo 'PP_PROCESSING_MODE must be latest or all_frames' >&2; exit 2; }
 image="${PP_IMAGE:-pp-infer:jazzy-trt10}"
@@ -55,6 +58,7 @@ pp_run_container --pull=never --rm --init --name "$container" \
   -e "POINT_CLOUD_TOPIC=${POINT_CLOUD_TOPIC:-/point_cloud}" \
   -e "DETECTIONS_TOPIC=${DETECTIONS_TOPIC:-/bbox}" \
   -e "PP_PROCESSING_MODE=${PP_PROCESSING_MODE:-all_frames}" \
+  -e "PP_VOXELIZATION_MODE=${PP_VOXELIZATION_MODE:-deterministic}" \
   -e "PP_CONFIDENCE_THRESHOLD=${PP_CONFIDENCE_THRESHOLD:-0.4}" \
   -e "PP_GPU_INDEX=${PP_GPU_INDEX:-0}" \
   -e "PP_WORKSPACE_MIB=${PP_WORKSPACE_MIB:-512}" \

@@ -79,6 +79,10 @@ recordings have literal `signal` and `reflectivity` fields in sampled clouds.
 Reflectivity/255 remains the default. Historical MOSEP recordings remain available
 through `dry`, `rain30` and `rain100`. [Complete replay instructions](docs/STARTUP_AND_REPLAY.md).
 
+For the downloaded labeled CODa pilot, use `start_ouster.sh coda`,
+`start_ouster_bag.sh coda`, and `visualize.sh coda` in separate terminals.
+[CODa setup, preprocessing and test results](docs/CODA_INTEGRATION.md).
+
 One Ctrl+C stops each foreground launcher; allow up to eight seconds for cleanup. The image and `pp-engines` cache persist. Existing named containers are preserved and reported, rather than replaced.
 
 ## Visualize points and boxes in RViz

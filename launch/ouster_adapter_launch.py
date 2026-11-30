@@ -8,6 +8,10 @@ from launch_ros.parameter_descriptions import ParameterValue
 
 def generate_launch_description():
     defaults = {
+        'output_history': 'keep_last',
+        'input_history': 'keep_last',
+        'input_reliability': 'best_effort',
+        'input_queue_depth': '5',
         'input_topic': '/ouster1/points',
         'output_topic': '/point_cloud',
         'intensity_source': 'reflectivity',
@@ -17,7 +21,9 @@ def generate_launch_description():
     arguments = [DeclareLaunchArgument(name, default_value=value)
                  for name, value in defaults.items()]
     parameters = {name: ParameterValue(LaunchConfiguration(name), value_type=str)
-                  for name in defaults if name not in ('intensity_divisor', 'intensity_clip_max')}
+                  for name in defaults if name not in ('intensity_divisor', 'intensity_clip_max', 'input_queue_depth')}
+    parameters['input_queue_depth'] = ParameterValue(
+        LaunchConfiguration('input_queue_depth'), value_type=int)
     parameters['intensity_divisor'] = ParameterValue(
         LaunchConfiguration('intensity_divisor'), value_type=float)
     parameters['intensity_clip_max'] = ParameterValue(

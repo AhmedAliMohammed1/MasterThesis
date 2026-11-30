@@ -1,5 +1,11 @@
 # Project documentation
 
+[Scan completeness and recorded-delivery fix — 27 November 2026](SCAN_COMPLETENESS_FIX_20261127.md): source-to-GPU occurrence audit, reliable keep-all delivery, acknowledgement drains and independent verification.
+
+[CODa local replay and model diagnosis](CODA_INTEGRATION.md): downloaded labeled Ouster pilot, direct XYZI replay, full-orientation ground truth and verification.
+
+[Reflectivity divider sweep — 24 November 2026](REFLECTIVITY_DIVIDER_SWEEP_20261124.md): nine scalar values, 864 measured inferences, no qualifying pedestrian 3D matches and no justified divider change.
+
 ## Current candidate result — 24 November 2026
 
 [Independent model comparison](CANDIDATE_MODEL_COMPARISON_20261124.md) records genuine Ouster 3D pedestrian gains, vehicle regressions, complete repeat inventories and independent checks. It also identifies the unresolved exact person, pretraining overlap and primary-bag labels/calibration needed before acceptance.
@@ -105,3 +111,7 @@ the v1.1 ONNX contract from generic/stale publisher examples and mAP from mean c
 
 [Live clipped-reflectivity preview](LIVE_REFLECTIVITY_PREVIEW.md) records the
 requested /100-clipped encoding, score gate0.3, raw01 playback1.0 and actual live checks.
+
+- [Detection repeatability investigation, 28–29 November 2026](DETECTION_REPEATABILITY_20261128.md): fixed-input raw/voxel diagnostics, threshold crossings, reproducibility and independent review.
+
+- [Deterministic voxelization fix, 29–30 November 2026](DETERMINISTIC_VOXELIZATION_FIX_20261130.md): implemented GPU backend, deployment and independent validation.

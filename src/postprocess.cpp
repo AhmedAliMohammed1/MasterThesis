@@ -21,6 +21,9 @@
 #include <array>
 #include <cmath>
 #include <stdexcept>
+#include <cstdint>
+#include <cstring>
+#include <tuple>
 
 namespace {
 struct Point2 { double x; double y; };
@@ -141,4 +144,17 @@ int nms_cpu(std::vector<Bndbox> boxes, const float threshold,
     }
   }
   return 0;
+}
+
+void canonicalize_boxes(std::vector<Bndbox>& boxes) {
+  for (const auto& box : boxes) if (!valid_box(box)) throw std::invalid_argument("Invalid canonical candidate");
+  auto bits = [](float v) { std::uint32_t n; std::memcpy(&n, &v, sizeof(n)); return n; };
+  std::sort(boxes.begin(), boxes.end(), [&](const Bndbox& a, const Bndbox& b) {
+    const auto ka = std::tie(a.id,a.x,a.y,a.z,a.l,a.w,a.h,a.rt,a.score);
+    const auto kb = std::tie(b.id,b.x,b.y,b.z,b.l,b.w,b.h,b.rt,b.score);
+    if (ka != kb) return ka < kb;
+    // Distinguish signed zero even when numerical values compare equal.
+    return std::make_tuple(bits(a.x),bits(a.y),bits(a.z),bits(a.l),bits(a.w),bits(a.h),bits(a.rt),bits(a.score)) <
+           std::make_tuple(bits(b.x),bits(b.y),bits(b.z),bits(b.l),bits(b.w),bits(b.h),bits(b.rt),bits(b.score));
+  });
 }

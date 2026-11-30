@@ -77,7 +77,10 @@ public:
       throw std::invalid_argument("processing_mode must be latest or all_frames");
 
     output = std::make_unique<pp_infer::DetectionOutput>(*this, class_names, processing_mode == "latest" ? 1 : 700);
-    pointpillar = std::make_unique<PointPillar>(engine_path);
+    descriptor.description = "deterministic fixes voxel selection/reductions; nvidia retains the original backend.";
+    voxelization_mode = declare_parameter<std::string>("voxelization_mode", "deterministic", descriptor);
+    pointpillar = std::make_unique<PointPillar>(engine_path, voxelization_mode);
+    RCLCPP_INFO(get_logger(), "Voxelization mode: %s", voxelization_mode.c_str());
 
     performance_ = create_publisher<diagnostic_msgs::msg::DiagnosticArray>(
       "~/performance", rclcpp::QoS(1).reliable().transient_local());
@@ -105,6 +108,7 @@ public:
 private:
   using Clock = std::chrono::steady_clock;
   std::string processing_mode;
+  std::string voxelization_mode;
   pp_infer::LatestFrame<sensor_msgs::msg::PointCloud2::ConstSharedPtr> pending_;
   rclcpp::CallbackGroup::SharedPtr inference_group_;
   rclcpp::Publisher<diagnostic_msgs::msg::DiagnosticArray>::SharedPtr performance_;
@@ -124,6 +128,7 @@ private:
       entry.key = key; entry.value = value; status.values.push_back(entry);
     };
     add("processing_mode", processing_mode);
+    add("voxelization_mode", voxelization_mode);
     add("replaced_pending_frames_total", std::to_string(pending_.replaced()));
     add("queue_wait_ms", std::to_string(std::chrono::duration<double, std::milli>(started - received).count()));
     add("pack_ms", std::to_string(pack_ms));

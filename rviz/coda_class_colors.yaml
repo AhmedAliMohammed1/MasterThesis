@@ -1,0 +1,5 @@
+# Publisher class names for ground truth; predictions retain numeric model IDs.
+Pedestrian: {r: 80, g: 255, b: 100}
+Car: {r: 80, g: 255, b: 100}
+Truck: {r: 80, g: 255, b: 100}
+Bus: {r: 80, g: 255, b: 100}

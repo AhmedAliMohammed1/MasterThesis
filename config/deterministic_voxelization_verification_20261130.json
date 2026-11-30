@@ -1,0 +1,2455 @@
+{
+  "status": "implemented_and_independently_verified_native_release",
+  "recorded_utc": "2026-11-30T19:04:54.880380+00:00",
+  "report": "docs/DETERMINISTIC_VOXELIZATION_FIX_20261130.md",
+  "evidence_directory": ".recovery/verification/deterministic-voxel-20261130",
+  "implementation": {
+    "default_backend": "deterministic",
+    "legacy_backend": "nvidia",
+    "selection": "First32 original-index points per cell; first10000 cells ordered by earliest original point.",
+    "cell_arithmetic": "Separate round-to-nearest float32 subtraction/division, floor and grid bounds.",
+    "mean_arithmetic": "Fixed original-point order, explicit float32 round-to-nearest addition/division.",
+    "registration": "Runtime-local VoxelGeneratorPlugin v1 compatible64-byte ABI, exactlyone replacement required.",
+    "workspace_guard": "Required workspace must not exceed four legacy256-aligned buffers, checked before launch.",
+    "postprocess": "Canonical candidate order before stable-score legacy NMS.",
+    "engine_file_modified": false,
+    "confidence_threshold_modified": false
+  },
+  "build": {
+    "type": "Release",
+    "path": "/tmp/pp-deterministic",
+    "cuda_architecture": "89",
+    "cuda_host_compiler": "/usr/bin/g++-12",
+    "native_cuda": "12.0.140",
+    "docker_cuda_compiler": "12.9.86",
+    "docker_cccl": "12.9.27"
+  },
+  "gpu": "NVIDIA GeForce RTX 4060 Laptop GPU, 595.99.02, GPU-4219859e-3a54-d063-1435-a290cd5d28f3",
+  "source_file_sha256": {
+    "CMakeLists.txt": "543f26fe1c9308987c19692bdbb37aeffad3fea8b113fac76a6cd96929e7e16f",
+    "Dockerfile": "ca2924731576d35170579caf2d4d9c57df1b446e11cffac274d0aed43cb55707",
+    "docker/entrypoint.sh": "0ea32cd252b42bda697125f324c09a12933647583bd8805cf42543179a01a9cf",
+    "docker/node.yaml": "eb9afc018f50e16bdcd319f8a82687ced2b2161de02033351c0c0f4896f3729c",
+    "docker/reference/Dockerfile.trt10": "9bf6d35beb006c243551eb4c5d69996f843d2a2e36d598d1605bd13f33abcf2c",
+    "include/pp_infer/deterministic_voxel.hpp": "3f5a9bf5fd0f9fcf0bcb57db97158f5fb289cd3d9ecd871bcb718b0089e20e6c",
+    "include/pp_infer/pointpillar.h": "37651d97b0f43763c7f63a4e7a84d611cfca621f8ce0c4b3276e32eb431d983c",
+    "include/pp_infer/postprocess.h": "8e6bfdc75bca31f0a09cb0af1ba2ef504e5122f94d18769938f0c2fccc6be945",
+    "src/deterministic_voxel.cpp": "883ad3e5b97a236baebc3638e47449a0ed2b629c792a464284e2755b3bf260d1",
+    "src/deterministic_voxel.cu": "bea94642385834e1f540c451f5238de3bd766aa0bc7aaf98a5bb1975248c070a",
+    "src/deterministic_voxel_kernels.hpp": "6ad7d4d3ab613bee88198029632f4bb36ba5750bc1274910f7ef40595fd9ecee",
+    "src/pointpillar.cpp": "c60911b140907923470dc7b6460ca019cf955ffded71e62c56f480112f28fddc",
+    "src/postprocess.cpp": "b3aaefb7f812b1999f0c07d66c2ae11568b003cbb0909552648afd30b6c56a6f",
+    "src/pp_inference_node.cpp": "6ddaec06085b28d31f690aed31ef9255beae0756fa68d8aa190e17b45fc508f4",
+    "tests/runtime/test_deterministic_voxel.cpp": "0ab6f07ab145dc7430f5711084216aa2438796a952b65590be27012e7a96dd90",
+    "tests/runtime/repeatability_probe.cpp": "7219b4de6e5dfeabd74008543d95a1acf9773498c22e87249a7c470b92763c0b",
+    "tests/core/test_postprocess.cpp": "bb7a62e7b0834f37c8549f1bf853999bab96330b6ed00e13743380b52d1f3b9f",
+    "tests/test_start_ouster.py": "94462b7ac465879a625ce4e9be39def126bdf0b572a3b4d0ed6f85b4245d976f",
+    "tests/test_deploy_launcher.py": "e0e94c5123177faa3366c0991350be6cac91efeeb7a21764ae163a01e03db88a",
+    "tests/test_completeness_audit.py": "042b5b734a7c166a1d33adfb851133fe4c563b59cdc6cff54f5b9eb2622eb8f5",
+    "tools/deploy.sh": "2780834c9b7d3d72f40843f3f8d3db113c42452f5698e5de2766465b18d36c2a",
+    "tools/start.sh": "a06fb44a78ba48ef26f78a52987fc69999d5bf1f6f4ce4c81985baeb23570422",
+    "tools/start_ouster.sh": "fcb36a0af4e289803ffc3a678d787e7c42b3f924f9512bd9f47adbe0bfa2a623",
+    "tools/run_ouster_ab.py": "026fd0987f707fcc4117fc360e2618a8b3e3cc7e4d54832244b4e4acaa6e6d45",
+    "tools/audit_ouster_completeness.py": "a41f7f351c5c7479f7213845451800fed216d326730830d67efa6bc0f5cae20c",
+    "tools/check_deterministic_runtime.py": "bbc2fcec58ddd548823554849234991313ba8255aea2cb3ebd78c918d13740ef"
+  },
+  "binary_sha256": {
+    "pp_infer": "e4e83fcfdb3b90982600e922e51b17708d29395003f6ad45e49572880df97f67",
+    "ouster_adapter": "255f6c43e8cab05c84df94be11de99a25d6fd472f811dea845e8f4f816a7a946",
+    "ouster_adapter_probe": "0542c30125a318ffe3f3d61d77f46bb247b1b447e444862a25c0ed0114613968",
+    "runtime_repeat": "8367665a801c85d9c4316af576e09429dcc5c7823f14a0075e4f62ce04764f7d",
+    "test_deterministic_voxel": "d0094f5a1b2cf82112b3541c4f288a513f20c9d7047c06e3ede1337e9540502b"
+  },
+  "engine_sha256": "422de0884b89c665f4133ef86dab4f8d8eceb3d4c3d502a1861410d7f7a24f23",
+  "tests": {
+    "cpp_ros_ctests": 10,
+    "launchers": 23,
+    "deployment": 5,
+    "audit": 5,
+    "diagnostic": 4,
+    "result": "passed",
+    "gpu_fixture": "passed",
+    "cuda129_memcheck": "0errors"
+  },
+  "memory_checker": {
+    "package": "cuda-sanitizer-12-9_12.9.79-1_amd64.deb",
+    "package_sha256": "3b2fdf2c3caf82cddc4c4c0f93b3877a5671de04ab7778f9e7d517e497a05218",
+    "installation": "Extracted into/tmp only; no host installation.",
+    "host_2022_checker": "Failed before instrumentation; unsuccessful logs retained."
+  },
+  "repeatability": {
+    "representative-deterministic": {
+      "inferences": 240,
+      "all_ordered_outputs_bit_identical": true,
+      "timings_ms": {
+        "gpu_ms": {
+          "median": 7.095377,
+          "p95": 8.21647925
+        },
+        "decode_ms": {
+          "median": 0.010104,
+          "p95": 0.0122966
+        },
+        "nms_ms": {
+          "median": 0.1223055,
+          "p95": 0.16266825
+        }
+      },
+      "frames": [
+        {
+          "source_index": 0,
+          "variant": "original",
+          "ordered_output_bits_identical": true,
+          "post_nms_counts": [
+            34,
+            34,
+            34,
+            34,
+            34,
+            34,
+            34,
+            34,
+            34,
+            34
+          ],
+          "published_counts": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "maximum_scores": [
+            0.3611041009426117,
+            0.3611041009426117,
+            0.3611041009426117,
+            0.3611041009426117,
+            0.3611041009426117,
+            0.3611041009426117,
+            0.3611041009426117,
+            0.3611041009426117,
+            0.3611041009426117,
+            0.3611041009426117
+          ]
+        },
+        {
+          "source_index": 0,
+          "variant": "capped",
+          "ordered_output_bits_identical": true,
+          "post_nms_counts": [
+            34,
+            34,
+            34,
+            34,
+            34,
+            34,
+            34,
+            34,
+            34,
+            34
+          ],
+          "published_counts": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "maximum_scores": [
+            0.3611041009426117,
+            0.3611041009426117,
+            0.3611041009426117,
+            0.3611041009426117,
+            0.3611041009426117,
+            0.3611041009426117,
+            0.3611041009426117,
+            0.3611041009426117,
+            0.3611041009426117,
+            0.3611041009426117
+          ]
+        },
+        {
+          "source_index": 0,
+          "variant": "single",
+          "ordered_output_bits_identical": true,
+          "post_nms_counts": [
+            5,
+            5,
+            5,
+            5,
+            5,
+            5,
+            5,
+            5,
+            5,
+            5
+          ],
+          "published_counts": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "maximum_scores": [
+            0.1787378489971161,
+            0.1787378489971161,
+            0.1787378489971161,
+            0.1787378489971161,
+            0.1787378489971161,
+            0.1787378489971161,
+            0.1787378489971161,
+            0.1787378489971161,
+            0.1787378489971161,
+            0.1787378489971161
+          ]
+        },
+        {
+          "source_index": 397,
+          "variant": "original",
+          "ordered_output_bits_identical": true,
+          "post_nms_counts": [
+            34,
+            34,
+            34,
+            34,
+            34,
+            34,
+            34,
+            34,
+            34,
+            34
+          ],
+          "published_counts": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "maximum_scores": [
+            0.3962993919849396,
+            0.3962993919849396,
+            0.3962993919849396,
+            0.3962993919849396,
+            0.3962993919849396,
+            0.3962993919849396,
+            0.3962993919849396,
+            0.3962993919849396,
+            0.3962993919849396,
+            0.3962993919849396
+          ]
+        },
+        {
+          "source_index": 397,
+          "variant": "capped",
+          "ordered_output_bits_identical": true,
+          "post_nms_counts": [
+            34,
+            34,
+            34,
+            34,
+            34,
+            34,
+            34,
+            34,
+            34,
+            34
+          ],
+          "published_counts": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "maximum_scores": [
+            0.3962993919849396,
+            0.3962993919849396,
+            0.3962993919849396,
+            0.3962993919849396,
+            0.3962993919849396,
+            0.3962993919849396,
+            0.3962993919849396,
+            0.3962993919849396,
+            0.3962993919849396,
+            0.3962993919849396
+          ]
+        },
+        {
+          "source_index": 397,
+          "variant": "single",
+          "ordered_output_bits_identical": true,
+          "post_nms_counts": [
+            6,
+            6,
+            6,
+            6,
+            6,
+            6,
+            6,
+            6,
+            6,
+            6
+          ],
+          "published_counts": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "maximum_scores": [
+            0.17403388023376465,
+            0.17403388023376465,
+            0.17403388023376465,
+            0.17403388023376465,
+            0.17403388023376465,
+            0.17403388023376465,
+            0.17403388023376465,
+            0.17403388023376465,
+            0.17403388023376465,
+            0.17403388023376465
+          ]
+        },
+        {
+          "source_index": 794,
+          "variant": "original",
+          "ordered_output_bits_identical": true,
+          "post_nms_counts": [
+            32,
+            32,
+            32,
+            32,
+            32,
+            32,
+            32,
+            32,
+            32,
+            32
+          ],
+          "published_counts": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "maximum_scores": [
+            0.3338390290737152,
+            0.3338390290737152,
+            0.3338390290737152,
+            0.3338390290737152,
+            0.3338390290737152,
+            0.3338390290737152,
+            0.3338390290737152,
+            0.3338390290737152,
+            0.3338390290737152,
+            0.3338390290737152
+          ]
+        },
+        {
+          "source_index": 794,
+          "variant": "capped",
+          "ordered_output_bits_identical": true,
+          "post_nms_counts": [
+            32,
+            32,
+            32,
+            32,
+            32,
+            32,
+            32,
+            32,
+            32,
+            32
+          ],
+          "published_counts": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "maximum_scores": [
+            0.3338390290737152,
+            0.3338390290737152,
+            0.3338390290737152,
+            0.3338390290737152,
+            0.3338390290737152,
+            0.3338390290737152,
+            0.3338390290737152,
+            0.3338390290737152,
+            0.3338390290737152,
+            0.3338390290737152
+          ]
+        },
+        {
+          "source_index": 794,
+          "variant": "single",
+          "ordered_output_bits_identical": true,
+          "post_nms_counts": [
+            6,
+            6,
+            6,
+            6,
+            6,
+            6,
+            6,
+            6,
+            6,
+            6
+          ],
+          "published_counts": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "maximum_scores": [
+            0.20953895151615143,
+            0.20953895151615143,
+            0.20953895151615143,
+            0.20953895151615143,
+            0.20953895151615143,
+            0.20953895151615143,
+            0.20953895151615143,
+            0.20953895151615143,
+            0.20953895151615143,
+            0.20953895151615143
+          ]
+        },
+        {
+          "source_index": 1192,
+          "variant": "original",
+          "ordered_output_bits_identical": true,
+          "post_nms_counts": [
+            31,
+            31,
+            31,
+            31,
+            31,
+            31,
+            31,
+            31,
+            31,
+            31
+          ],
+          "published_counts": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "maximum_scores": [
+            0.39051124453544617,
+            0.39051124453544617,
+            0.39051124453544617,
+            0.39051124453544617,
+            0.39051124453544617,
+            0.39051124453544617,
+            0.39051124453544617,
+            0.39051124453544617,
+            0.39051124453544617,
+            0.39051124453544617
+          ]
+        },
+        {
+          "source_index": 1192,
+          "variant": "capped",
+          "ordered_output_bits_identical": true,
+          "post_nms_counts": [
+            31,
+            31,
+            31,
+            31,
+            31,
+            31,
+            31,
+            31,
+            31,
+            31
+          ],
+          "published_counts": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "maximum_scores": [
+            0.39051124453544617,
+            0.39051124453544617,
+            0.39051124453544617,
+            0.39051124453544617,
+            0.39051124453544617,
+            0.39051124453544617,
+            0.39051124453544617,
+            0.39051124453544617,
+            0.39051124453544617,
+            0.39051124453544617
+          ]
+        },
+        {
+          "source_index": 1192,
+          "variant": "single",
+          "ordered_output_bits_identical": true,
+          "post_nms_counts": [
+            5,
+            5,
+            5,
+            5,
+            5,
+            5,
+            5,
+            5,
+            5,
+            5
+          ],
+          "published_counts": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "maximum_scores": [
+            0.19918696582317352,
+            0.19918696582317352,
+            0.19918696582317352,
+            0.19918696582317352,
+            0.19918696582317352,
+            0.19918696582317352,
+            0.19918696582317352,
+            0.19918696582317352,
+            0.19918696582317352,
+            0.19918696582317352
+          ]
+        },
+        {
+          "source_index": 1589,
+          "variant": "original",
+          "ordered_output_bits_identical": true,
+          "post_nms_counts": [
+            29,
+            29,
+            29,
+            29,
+            29,
+            29,
+            29,
+            29,
+            29,
+            29
+          ],
+          "published_counts": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "maximum_scores": [
+            0.49400871992111206,
+            0.49400871992111206,
+            0.49400871992111206,
+            0.49400871992111206,
+            0.49400871992111206,
+            0.49400871992111206,
+            0.49400871992111206,
+            0.49400871992111206,
+            0.49400871992111206,
+            0.49400871992111206
+          ]
+        },
+        {
+          "source_index": 1589,
+          "variant": "capped",
+          "ordered_output_bits_identical": true,
+          "post_nms_counts": [
+            29,
+            29,
+            29,
+            29,
+            29,
+            29,
+            29,
+            29,
+            29,
+            29
+          ],
+          "published_counts": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "maximum_scores": [
+            0.49400871992111206,
+            0.49400871992111206,
+            0.49400871992111206,
+            0.49400871992111206,
+            0.49400871992111206,
+            0.49400871992111206,
+            0.49400871992111206,
+            0.49400871992111206,
+            0.49400871992111206,
+            0.49400871992111206
+          ]
+        },
+        {
+          "source_index": 1589,
+          "variant": "single",
+          "ordered_output_bits_identical": true,
+          "post_nms_counts": [
+            6,
+            6,
+            6,
+            6,
+            6,
+            6,
+            6,
+            6,
+            6,
+            6
+          ],
+          "published_counts": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "maximum_scores": [
+            0.17847810685634613,
+            0.17847810685634613,
+            0.17847810685634613,
+            0.17847810685634613,
+            0.17847810685634613,
+            0.17847810685634613,
+            0.17847810685634613,
+            0.17847810685634613,
+            0.17847810685634613,
+            0.17847810685634613
+          ]
+        },
+        {
+          "source_index": 1987,
+          "variant": "original",
+          "ordered_output_bits_identical": true,
+          "post_nms_counts": [
+            37,
+            37,
+            37,
+            37,
+            37,
+            37,
+            37,
+            37,
+            37,
+            37
+          ],
+          "published_counts": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "maximum_scores": [
+            0.4276764392852783,
+            0.4276764392852783,
+            0.4276764392852783,
+            0.4276764392852783,
+            0.4276764392852783,
+            0.4276764392852783,
+            0.4276764392852783,
+            0.4276764392852783,
+            0.4276764392852783,
+            0.4276764392852783
+          ]
+        },
+        {
+          "source_index": 1987,
+          "variant": "capped",
+          "ordered_output_bits_identical": true,
+          "post_nms_counts": [
+            37,
+            37,
+            37,
+            37,
+            37,
+            37,
+            37,
+            37,
+            37,
+            37
+          ],
+          "published_counts": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "maximum_scores": [
+            0.4276764392852783,
+            0.4276764392852783,
+            0.4276764392852783,
+            0.4276764392852783,
+            0.4276764392852783,
+            0.4276764392852783,
+            0.4276764392852783,
+            0.4276764392852783,
+            0.4276764392852783,
+            0.4276764392852783
+          ]
+        },
+        {
+          "source_index": 1987,
+          "variant": "single",
+          "ordered_output_bits_identical": true,
+          "post_nms_counts": [
+            11,
+            11,
+            11,
+            11,
+            11,
+            11,
+            11,
+            11,
+            11,
+            11
+          ],
+          "published_counts": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "maximum_scores": [
+            0.18102245032787323,
+            0.18102245032787323,
+            0.18102245032787323,
+            0.18102245032787323,
+            0.18102245032787323,
+            0.18102245032787323,
+            0.18102245032787323,
+            0.18102245032787323,
+            0.18102245032787323,
+            0.18102245032787323
+          ]
+        },
+        {
+          "source_index": 2384,
+          "variant": "original",
+          "ordered_output_bits_identical": true,
+          "post_nms_counts": [
+            30,
+            30,
+            30,
+            30,
+            30,
+            30,
+            30,
+            30,
+            30,
+            30
+          ],
+          "published_counts": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "maximum_scores": [
+            0.4655880928039551,
+            0.4655880928039551,
+            0.4655880928039551,
+            0.4655880928039551,
+            0.4655880928039551,
+            0.4655880928039551,
+            0.4655880928039551,
+            0.4655880928039551,
+            0.4655880928039551,
+            0.4655880928039551
+          ]
+        },
+        {
+          "source_index": 2384,
+          "variant": "capped",
+          "ordered_output_bits_identical": true,
+          "post_nms_counts": [
+            30,
+            30,
+            30,
+            30,
+            30,
+            30,
+            30,
+            30,
+            30,
+            30
+          ],
+          "published_counts": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "maximum_scores": [
+            0.4655880928039551,
+            0.4655880928039551,
+            0.4655880928039551,
+            0.4655880928039551,
+            0.4655880928039551,
+            0.4655880928039551,
+            0.4655880928039551,
+            0.4655880928039551,
+            0.4655880928039551,
+            0.4655880928039551
+          ]
+        },
+        {
+          "source_index": 2384,
+          "variant": "single",
+          "ordered_output_bits_identical": true,
+          "post_nms_counts": [
+            6,
+            6,
+            6,
+            6,
+            6,
+            6,
+            6,
+            6,
+            6,
+            6
+          ],
+          "published_counts": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "maximum_scores": [
+            0.1742458939552307,
+            0.1742458939552307,
+            0.1742458939552307,
+            0.1742458939552307,
+            0.1742458939552307,
+            0.1742458939552307,
+            0.1742458939552307,
+            0.1742458939552307,
+            0.1742458939552307,
+            0.1742458939552307
+          ]
+        },
+        {
+          "source_index": 2782,
+          "variant": "original",
+          "ordered_output_bits_identical": true,
+          "post_nms_counts": [
+            33,
+            33,
+            33,
+            33,
+            33,
+            33,
+            33,
+            33,
+            33,
+            33
+          ],
+          "published_counts": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "maximum_scores": [
+            0.4448894262313843,
+            0.4448894262313843,
+            0.4448894262313843,
+            0.4448894262313843,
+            0.4448894262313843,
+            0.4448894262313843,
+            0.4448894262313843,
+            0.4448894262313843,
+            0.4448894262313843,
+            0.4448894262313843
+          ]
+        },
+        {
+          "source_index": 2782,
+          "variant": "capped",
+          "ordered_output_bits_identical": true,
+          "post_nms_counts": [
+            33,
+            33,
+            33,
+            33,
+            33,
+            33,
+            33,
+            33,
+            33,
+            33
+          ],
+          "published_counts": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "maximum_scores": [
+            0.4448894262313843,
+            0.4448894262313843,
+            0.4448894262313843,
+            0.4448894262313843,
+            0.4448894262313843,
+            0.4448894262313843,
+            0.4448894262313843,
+            0.4448894262313843,
+            0.4448894262313843,
+            0.4448894262313843
+          ]
+        },
+        {
+          "source_index": 2782,
+          "variant": "single",
+          "ordered_output_bits_identical": true,
+          "post_nms_counts": [
+            9,
+            9,
+            9,
+            9,
+            9,
+            9,
+            9,
+            9,
+            9,
+            9
+          ],
+          "published_counts": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "maximum_scores": [
+            0.1686978042125702,
+            0.1686978042125702,
+            0.1686978042125702,
+            0.1686978042125702,
+            0.1686978042125702,
+            0.1686978042125702,
+            0.1686978042125702,
+            0.1686978042125702,
+            0.1686978042125702,
+            0.1686978042125702
+          ]
+        }
+      ]
+    },
+    "nonempty-deterministic": {
+      "inferences": 90,
+      "all_ordered_outputs_bit_identical": true,
+      "timings_ms": {
+        "gpu_ms": {
+          "median": 7.0938035,
+          "p95": 7.6252313
+        },
+        "decode_ms": {
+          "median": 0.01049,
+          "p95": 0.0124389
+        },
+        "nms_ms": {
+          "median": 0.1268845,
+          "p95": 0.1505952
+        }
+      },
+      "frames": [
+        {
+          "source_index": 10,
+          "variant": "original",
+          "ordered_output_bits_identical": true,
+          "post_nms_counts": [
+            32,
+            32,
+            32,
+            32,
+            32,
+            32,
+            32,
+            32,
+            32,
+            32
+          ],
+          "published_counts": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "maximum_scores": [
+            0.5028420686721802,
+            0.5028420686721802,
+            0.5028420686721802,
+            0.5028420686721802,
+            0.5028420686721802,
+            0.5028420686721802,
+            0.5028420686721802,
+            0.5028420686721802,
+            0.5028420686721802,
+            0.5028420686721802
+          ]
+        },
+        {
+          "source_index": 10,
+          "variant": "capped",
+          "ordered_output_bits_identical": true,
+          "post_nms_counts": [
+            32,
+            32,
+            32,
+            32,
+            32,
+            32,
+            32,
+            32,
+            32,
+            32
+          ],
+          "published_counts": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "maximum_scores": [
+            0.5028420686721802,
+            0.5028420686721802,
+            0.5028420686721802,
+            0.5028420686721802,
+            0.5028420686721802,
+            0.5028420686721802,
+            0.5028420686721802,
+            0.5028420686721802,
+            0.5028420686721802,
+            0.5028420686721802
+          ]
+        },
+        {
+          "source_index": 10,
+          "variant": "single",
+          "ordered_output_bits_identical": true,
+          "post_nms_counts": [
+            6,
+            6,
+            6,
+            6,
+            6,
+            6,
+            6,
+            6,
+            6,
+            6
+          ],
+          "published_counts": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "maximum_scores": [
+            0.17894038558006287,
+            0.17894038558006287,
+            0.17894038558006287,
+            0.17894038558006287,
+            0.17894038558006287,
+            0.17894038558006287,
+            0.17894038558006287,
+            0.17894038558006287,
+            0.17894038558006287,
+            0.17894038558006287
+          ]
+        },
+        {
+          "source_index": 16,
+          "variant": "original",
+          "ordered_output_bits_identical": true,
+          "post_nms_counts": [
+            29,
+            29,
+            29,
+            29,
+            29,
+            29,
+            29,
+            29,
+            29,
+            29
+          ],
+          "published_counts": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "maximum_scores": [
+            0.5367257595062256,
+            0.5367257595062256,
+            0.5367257595062256,
+            0.5367257595062256,
+            0.5367257595062256,
+            0.5367257595062256,
+            0.5367257595062256,
+            0.5367257595062256,
+            0.5367257595062256,
+            0.5367257595062256
+          ]
+        },
+        {
+          "source_index": 16,
+          "variant": "capped",
+          "ordered_output_bits_identical": true,
+          "post_nms_counts": [
+            29,
+            29,
+            29,
+            29,
+            29,
+            29,
+            29,
+            29,
+            29,
+            29
+          ],
+          "published_counts": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "maximum_scores": [
+            0.5367257595062256,
+            0.5367257595062256,
+            0.5367257595062256,
+            0.5367257595062256,
+            0.5367257595062256,
+            0.5367257595062256,
+            0.5367257595062256,
+            0.5367257595062256,
+            0.5367257595062256,
+            0.5367257595062256
+          ]
+        },
+        {
+          "source_index": 16,
+          "variant": "single",
+          "ordered_output_bits_identical": true,
+          "post_nms_counts": [
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4
+          ],
+          "published_counts": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "maximum_scores": [
+            0.1754225343465805,
+            0.1754225343465805,
+            0.1754225343465805,
+            0.1754225343465805,
+            0.1754225343465805,
+            0.1754225343465805,
+            0.1754225343465805,
+            0.1754225343465805,
+            0.1754225343465805,
+            0.1754225343465805
+          ]
+        },
+        {
+          "source_index": 25,
+          "variant": "original",
+          "ordered_output_bits_identical": true,
+          "post_nms_counts": [
+            32,
+            32,
+            32,
+            32,
+            32,
+            32,
+            32,
+            32,
+            32,
+            32
+          ],
+          "published_counts": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "maximum_scores": [
+            0.5113224387168884,
+            0.5113224387168884,
+            0.5113224387168884,
+            0.5113224387168884,
+            0.5113224387168884,
+            0.5113224387168884,
+            0.5113224387168884,
+            0.5113224387168884,
+            0.5113224387168884,
+            0.5113224387168884
+          ]
+        },
+        {
+          "source_index": 25,
+          "variant": "capped",
+          "ordered_output_bits_identical": true,
+          "post_nms_counts": [
+            32,
+            32,
+            32,
+            32,
+            32,
+            32,
+            32,
+            32,
+            32,
+            32
+          ],
+          "published_counts": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "maximum_scores": [
+            0.5113224387168884,
+            0.5113224387168884,
+            0.5113224387168884,
+            0.5113224387168884,
+            0.5113224387168884,
+            0.5113224387168884,
+            0.5113224387168884,
+            0.5113224387168884,
+            0.5113224387168884,
+            0.5113224387168884
+          ]
+        },
+        {
+          "source_index": 25,
+          "variant": "single",
+          "ordered_output_bits_identical": true,
+          "post_nms_counts": [
+            8,
+            8,
+            8,
+            8,
+            8,
+            8,
+            8,
+            8,
+            8,
+            8
+          ],
+          "published_counts": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "maximum_scores": [
+            0.17916616797447205,
+            0.17916616797447205,
+            0.17916616797447205,
+            0.17916616797447205,
+            0.17916616797447205,
+            0.17916616797447205,
+            0.17916616797447205,
+            0.17916616797447205,
+            0.17916616797447205,
+            0.17916616797447205
+          ]
+        }
+      ]
+    },
+    "borderline-deterministic": {
+      "inferences": 90,
+      "all_ordered_outputs_bit_identical": true,
+      "timings_ms": {
+        "gpu_ms": {
+          "median": 6.9367695000000005,
+          "p95": 7.372495649999999
+        },
+        "decode_ms": {
+          "median": 0.009807,
+          "p95": 0.0122686
+        },
+        "nms_ms": {
+          "median": 0.11598149999999999,
+          "p95": 0.1430418
+        }
+      },
+      "frames": [
+        {
+          "source_index": 915,
+          "variant": "original",
+          "ordered_output_bits_identical": true,
+          "post_nms_counts": [
+            32,
+            32,
+            32,
+            32,
+            32,
+            32,
+            32,
+            32,
+            32,
+            32
+          ],
+          "published_counts": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "maximum_scores": [
+            0.49771061539649963,
+            0.49771061539649963,
+            0.49771061539649963,
+            0.49771061539649963,
+            0.49771061539649963,
+            0.49771061539649963,
+            0.49771061539649963,
+            0.49771061539649963,
+            0.49771061539649963,
+            0.49771061539649963
+          ]
+        },
+        {
+          "source_index": 915,
+          "variant": "capped",
+          "ordered_output_bits_identical": true,
+          "post_nms_counts": [
+            32,
+            32,
+            32,
+            32,
+            32,
+            32,
+            32,
+            32,
+            32,
+            32
+          ],
+          "published_counts": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "maximum_scores": [
+            0.49771061539649963,
+            0.49771061539649963,
+            0.49771061539649963,
+            0.49771061539649963,
+            0.49771061539649963,
+            0.49771061539649963,
+            0.49771061539649963,
+            0.49771061539649963,
+            0.49771061539649963,
+            0.49771061539649963
+          ]
+        },
+        {
+          "source_index": 915,
+          "variant": "single",
+          "ordered_output_bits_identical": true,
+          "post_nms_counts": [
+            7,
+            7,
+            7,
+            7,
+            7,
+            7,
+            7,
+            7,
+            7,
+            7
+          ],
+          "published_counts": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "maximum_scores": [
+            0.17472879588603973,
+            0.17472879588603973,
+            0.17472879588603973,
+            0.17472879588603973,
+            0.17472879588603973,
+            0.17472879588603973,
+            0.17472879588603973,
+            0.17472879588603973,
+            0.17472879588603973,
+            0.17472879588603973
+          ]
+        },
+        {
+          "source_index": 999,
+          "variant": "original",
+          "ordered_output_bits_identical": true,
+          "post_nms_counts": [
+            31,
+            31,
+            31,
+            31,
+            31,
+            31,
+            31,
+            31,
+            31,
+            31
+          ],
+          "published_counts": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "maximum_scores": [
+            0.4989141523838043,
+            0.4989141523838043,
+            0.4989141523838043,
+            0.4989141523838043,
+            0.4989141523838043,
+            0.4989141523838043,
+            0.4989141523838043,
+            0.4989141523838043,
+            0.4989141523838043,
+            0.4989141523838043
+          ]
+        },
+        {
+          "source_index": 999,
+          "variant": "capped",
+          "ordered_output_bits_identical": true,
+          "post_nms_counts": [
+            31,
+            31,
+            31,
+            31,
+            31,
+            31,
+            31,
+            31,
+            31,
+            31
+          ],
+          "published_counts": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "maximum_scores": [
+            0.4989141523838043,
+            0.4989141523838043,
+            0.4989141523838043,
+            0.4989141523838043,
+            0.4989141523838043,
+            0.4989141523838043,
+            0.4989141523838043,
+            0.4989141523838043,
+            0.4989141523838043,
+            0.4989141523838043
+          ]
+        },
+        {
+          "source_index": 999,
+          "variant": "single",
+          "ordered_output_bits_identical": true,
+          "post_nms_counts": [
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4
+          ],
+          "published_counts": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "maximum_scores": [
+            0.13869227468967438,
+            0.13869227468967438,
+            0.13869227468967438,
+            0.13869227468967438,
+            0.13869227468967438,
+            0.13869227468967438,
+            0.13869227468967438,
+            0.13869227468967438,
+            0.13869227468967438,
+            0.13869227468967438
+          ]
+        },
+        {
+          "source_index": 1347,
+          "variant": "original",
+          "ordered_output_bits_identical": true,
+          "post_nms_counts": [
+            31,
+            31,
+            31,
+            31,
+            31,
+            31,
+            31,
+            31,
+            31,
+            31
+          ],
+          "published_counts": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "maximum_scores": [
+            0.4998514950275421,
+            0.4998514950275421,
+            0.4998514950275421,
+            0.4998514950275421,
+            0.4998514950275421,
+            0.4998514950275421,
+            0.4998514950275421,
+            0.4998514950275421,
+            0.4998514950275421,
+            0.4998514950275421
+          ]
+        },
+        {
+          "source_index": 1347,
+          "variant": "capped",
+          "ordered_output_bits_identical": true,
+          "post_nms_counts": [
+            31,
+            31,
+            31,
+            31,
+            31,
+            31,
+            31,
+            31,
+            31,
+            31
+          ],
+          "published_counts": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "maximum_scores": [
+            0.4998514950275421,
+            0.4998514950275421,
+            0.4998514950275421,
+            0.4998514950275421,
+            0.4998514950275421,
+            0.4998514950275421,
+            0.4998514950275421,
+            0.4998514950275421,
+            0.4998514950275421,
+            0.4998514950275421
+          ]
+        },
+        {
+          "source_index": 1347,
+          "variant": "single",
+          "ordered_output_bits_identical": true,
+          "post_nms_counts": [
+            5,
+            5,
+            5,
+            5,
+            5,
+            5,
+            5,
+            5,
+            5,
+            5
+          ],
+          "published_counts": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "maximum_scores": [
+            0.1773177832365036,
+            0.1773177832365036,
+            0.1773177832365036,
+            0.1773177832365036,
+            0.1773177832365036,
+            0.1773177832365036,
+            0.1773177832365036,
+            0.1773177832365036,
+            0.1773177832365036,
+            0.1773177832365036
+          ]
+        }
+      ]
+    },
+    "borderline-nvidia": {
+      "inferences": 90,
+      "all_ordered_outputs_bit_identical": false,
+      "timings_ms": {
+        "gpu_ms": {
+          "median": 7.9105785,
+          "p95": 8.36894895
+        },
+        "decode_ms": {
+          "median": 0.00348,
+          "p95": 0.0047634999999999995
+        },
+        "nms_ms": {
+          "median": 0.124449,
+          "p95": 0.15660725
+        }
+      },
+      "frames": [
+        {
+          "source_index": 915,
+          "variant": "original",
+          "ordered_output_bits_identical": false,
+          "post_nms_counts": [
+            33,
+            30,
+            32,
+            31,
+            32,
+            30,
+            32,
+            30,
+            32,
+            33
+          ],
+          "published_counts": [
+            0,
+            0,
+            1,
+            1,
+            1,
+            1,
+            0,
+            1,
+            1,
+            0
+          ],
+          "maximum_scores": [
+            0.499774307012558,
+            0.49986615777015686,
+            0.5006714463233948,
+            0.5010024309158325,
+            0.5008751153945923,
+            0.5001362562179565,
+            0.4985857605934143,
+            0.5000075697898865,
+            0.5003409385681152,
+            0.4994698464870453
+          ]
+        },
+        {
+          "source_index": 915,
+          "variant": "capped",
+          "ordered_output_bits_identical": false,
+          "post_nms_counts": [
+            32,
+            32,
+            32,
+            32,
+            32,
+            32,
+            32,
+            32,
+            32,
+            32
+          ],
+          "published_counts": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "maximum_scores": [
+            0.49771061539649963,
+            0.4977107346057892,
+            0.4977107346057892,
+            0.49771061539649963,
+            0.4977107346057892,
+            0.49771061539649963,
+            0.4977104961872101,
+            0.49771061539649963,
+            0.4977104961872101,
+            0.49771061539649963
+          ]
+        },
+        {
+          "source_index": 915,
+          "variant": "single",
+          "ordered_output_bits_identical": true,
+          "post_nms_counts": [
+            7,
+            7,
+            7,
+            7,
+            7,
+            7,
+            7,
+            7,
+            7,
+            7
+          ],
+          "published_counts": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "maximum_scores": [
+            0.17472876608371735,
+            0.17472876608371735,
+            0.17472876608371735,
+            0.17472876608371735,
+            0.17472876608371735,
+            0.17472876608371735,
+            0.17472876608371735,
+            0.17472876608371735,
+            0.17472876608371735,
+            0.17472876608371735
+          ]
+        },
+        {
+          "source_index": 999,
+          "variant": "original",
+          "ordered_output_bits_identical": false,
+          "post_nms_counts": [
+            34,
+            34,
+            33,
+            33,
+            33,
+            32,
+            35,
+            33,
+            33,
+            32
+          ],
+          "published_counts": [
+            1,
+            1,
+            1,
+            1,
+            0,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "maximum_scores": [
+            0.5002492070198059,
+            0.5003449320793152,
+            0.500905454158783,
+            0.5001238584518433,
+            0.49999451637268066,
+            0.5008426904678345,
+            0.5008533000946045,
+            0.5006215572357178,
+            0.5006276369094849,
+            0.5006325244903564
+          ]
+        },
+        {
+          "source_index": 999,
+          "variant": "capped",
+          "ordered_output_bits_identical": false,
+          "post_nms_counts": [
+            31,
+            31,
+            31,
+            31,
+            31,
+            31,
+            31,
+            31,
+            31,
+            31
+          ],
+          "published_counts": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "maximum_scores": [
+            0.49891409277915955,
+            0.4989142119884491,
+            0.49891397356987,
+            0.4989141523838043,
+            0.49891409277915955,
+            0.49891409277915955,
+            0.49891397356987,
+            0.49891397356987,
+            0.49891397356987,
+            0.49891385436058044
+          ]
+        },
+        {
+          "source_index": 999,
+          "variant": "single",
+          "ordered_output_bits_identical": true,
+          "post_nms_counts": [
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4
+          ],
+          "published_counts": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "maximum_scores": [
+            0.13869163393974304,
+            0.13869163393974304,
+            0.13869163393974304,
+            0.13869163393974304,
+            0.13869163393974304,
+            0.13869163393974304,
+            0.13869163393974304,
+            0.13869163393974304,
+            0.13869163393974304,
+            0.13869163393974304
+          ]
+        },
+        {
+          "source_index": 1347,
+          "variant": "original",
+          "ordered_output_bits_identical": false,
+          "post_nms_counts": [
+            32,
+            31,
+            32,
+            32,
+            33,
+            31,
+            31,
+            31,
+            33,
+            31
+          ],
+          "published_counts": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            0,
+            1,
+            1,
+            1,
+            1
+          ],
+          "maximum_scores": [
+            0.5002602338790894,
+            0.500499427318573,
+            0.500435471534729,
+            0.5004596710205078,
+            0.5004761219024658,
+            0.49999094009399414,
+            0.5003020763397217,
+            0.5004563927650452,
+            0.5004097819328308,
+            0.5003983378410339
+          ]
+        },
+        {
+          "source_index": 1347,
+          "variant": "capped",
+          "ordered_output_bits_identical": false,
+          "post_nms_counts": [
+            31,
+            31,
+            31,
+            31,
+            31,
+            31,
+            31,
+            31,
+            31,
+            31
+          ],
+          "published_counts": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "maximum_scores": [
+            0.4998513162136078,
+            0.49985143542289734,
+            0.49985137581825256,
+            0.49985143542289734,
+            0.4998514950275421,
+            0.49985161423683167,
+            0.49985143542289734,
+            0.49985143542289734,
+            0.4998514950275421,
+            0.4998513162136078
+          ]
+        },
+        {
+          "source_index": 1347,
+          "variant": "single",
+          "ordered_output_bits_identical": true,
+          "post_nms_counts": [
+            5,
+            5,
+            5,
+            5,
+            5,
+            5,
+            5,
+            5,
+            5,
+            5
+          ],
+          "published_counts": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "maximum_scores": [
+            0.1773177683353424,
+            0.1773177683353424,
+            0.1773177683353424,
+            0.1773177683353424,
+            0.1773177683353424,
+            0.1773177683353424,
+            0.1773177683353424,
+            0.1773177683353424,
+            0.1773177683353424,
+            0.1773177683353424
+          ]
+        }
+      ]
+    }
+  },
+  "independent_verification": {
+    "model": "gpt-6-astra",
+    "status": "passed_with_explicit_scope_limits",
+    "review_report": ".recovery/verification/deterministic-voxel-20261130/independent-review.json",
+    "own_gpu_repetitions": 90,
+    "own_memcheck_errors": 0,
+    "full_recording_scans": 2783,
+    "all_observed_sequences_equal_parent": true,
+    "remaining_actionable_findings": []
+  },
+  "limitations": [
+    "Native validation only. Docker rebuild/start not performed: sudo unavailable in this environment.",
+    "Accuracy/precision/recall not established; stable crowded-pillar selection changes predictions.",
+    "Three borderline cases stabilize below confidence0.5; positive cases10/16/25 retainonebox.",
+    "No cross-hardware/SDK/driver bitwise guarantee.",
+    "Timing clocks/load uncontrolled; not a Docker speedup guarantee.",
+    "Full-recording signatures cover published Detection3DArray fields, including empty arrays; suppressed/all-score candidate bits were checked only on the repeated sample sets."
+  ],
+  "source_manifest_sha256": "8d452bee30d7c1a4b3675768f037d90d40f34e2a5490f206a8572893397db83e",
+  "full_recording_parent": {
+    "status": "passed",
+    "source": {
+      "bag_sha256": "cce4279ec7255ea5ab6e3c125e68c28cfee7b7f99578d4cfe0298217fa7e1495",
+      "source_topic": "/ouster1/points",
+      "probe_sha256": "0542c30125a318ffe3f3d61d77f46bb247b1b447e444862a25c0ed0114613968",
+      "converter_source_sha256": "3120ff7faf541c8a5a849efa9f8de4227947807a3f3b50b0194fa5f0693776be",
+      "packer_source_sha256": "6f5d4b3654c0cf0c3451de1647885cead7e6472b0a090f2b73295397a071860c",
+      "intensity_source": "reflectivity",
+      "divisor": 255.0,
+      "clip_max": 0.0
+    },
+    "source_scans": 2783,
+    "settings": {
+      "domain": 118,
+      "input_reliability": "reliable",
+      "input_queue_depth": 10,
+      "input_history": "keep_all",
+      "output_history": "keep_all",
+      "audit_history": "keep_all",
+      "per_frame_ack_wait": false,
+      "player_ack_wait_ms": 30000,
+      "rate": 1.0,
+      "read_ahead": 30,
+      "processing_mode": "all_frames",
+      "voxelization_mode": "deterministic",
+      "FASTDDS_BUILTIN_TRANSPORTS": "UDPv4"
+    },
+    "binary_sha256": {
+      "pp_infer": "e4e83fcfdb3b90982600e922e51b17708d29395003f6ad45e49572880df97f67",
+      "ouster_adapter": "255f6c43e8cab05c84df94be11de99a25d6fd472f811dea845e8f4f816a7a946"
+    },
+    "engine_sha256": "422de0884b89c665f4133ef86dab4f8d8eceb3d4c3d502a1861410d7f7a24f23",
+    "adapter": {
+      "input_topic": "/audit/raw",
+      "output_topic": "/audit/points",
+      "input_reliability": "reliable",
+      "input_queue_depth": "10",
+      "input_history": "keep_all",
+      "output_history": "keep_all",
+      "input_publishers": "0",
+      "intensity_source": "reflectivity",
+      "intensity_divisor": "255.000000",
+      "intensity_clip_max": "0.000000",
+      "received": "2783",
+      "converted": "2783",
+      "rejected": "0",
+      "schema": "1024x128 point_step=48 x(type=7,offset=0,count=1) y(type=7,offset=4,count=1) z(type=7,offset=8,count=1) t(type=6,offset=16,count=1) ring(type=4,offset=20,count=1) range(type=6,offset=24,count=1) signal(type=4,offset=28,count=1) near_ir(type=4,offset=30,count=1) reflectivity(type=2,offset=32,count=1) flags(type=2,offset=33,count=1)",
+      "pointcloud_topics": ""
+    },
+    "detector": {
+      "frame_status": "ok",
+      "confidence_threshold": "0.5",
+      "post_nms_count": "33",
+      "filtered_count": "33",
+      "published_count": "0",
+      "processed_frames_total": "2783",
+      "published_detections_total": "91",
+      "filtered_detections_total": "89696",
+      "invalid_cloud_frames_total": "0",
+      "inference_error_frames_total": "0"
+    },
+    "ordered_detection_payload_sha256": "1f2fa2501f30b229480bcf10b6c1733c3365e2967a903ddb6f2905150dd50f08",
+    "cloud_comparison": {
+      "expected": 2783,
+      "observed": 2783,
+      "missing": 0,
+      "unexpected_or_excess": 0,
+      "ordered_equal": true
+    },
+    "box_header_comparison": {
+      "expected": 2783,
+      "observed": 2783,
+      "missing": 0,
+      "unexpected_or_excess": 0,
+      "ordered_equal": true
+    },
+    "diagnostic_header_comparison": {
+      "expected": 2783,
+      "observed": 2783,
+      "missing": 0,
+      "unexpected_or_excess": 0,
+      "ordered_equal": true
+    },
+    "frame_failures": [],
+    "observed_voxelization_modes": [
+      "deterministic"
+    ],
+    "source_sha256_after": "cce4279ec7255ea5ab6e3c125e68c28cfee7b7f99578d4cfe0298217fa7e1495",
+    "child_exit_codes": {
+      "adapter": 0,
+      "detector": 0,
+      "player": 0
+    },
+    "playback_elapsed_seconds": 142.04466708500001
+  },
+  "prior_unoptimized_payload_signature_equal": true,
+  "full_recording_independent": {
+    "status": "passed",
+    "source_scans": 2783,
+    "settings": {
+      "domain": 119,
+      "input_reliability": "reliable",
+      "input_queue_depth": 10,
+      "input_history": "keep_all",
+      "output_history": "keep_all",
+      "audit_history": "keep_all",
+      "per_frame_ack_wait": false,
+      "player_ack_wait_ms": 30000,
+      "rate": 1.0,
+      "read_ahead": 30,
+      "processing_mode": "all_frames",
+      "voxelization_mode": "deterministic",
+      "FASTDDS_BUILTIN_TRANSPORTS": "UDPv4"
+    },
+    "binary_sha256": {
+      "pp_infer": "e4e83fcfdb3b90982600e922e51b17708d29395003f6ad45e49572880df97f67",
+      "ouster_adapter": "255f6c43e8cab05c84df94be11de99a25d6fd472f811dea845e8f4f816a7a946"
+    },
+    "engine_sha256": "422de0884b89c665f4133ef86dab4f8d8eceb3d4c3d502a1861410d7f7a24f23",
+    "adapter": {
+      "input_topic": "/audit/raw",
+      "output_topic": "/audit/points",
+      "input_reliability": "reliable",
+      "input_queue_depth": "10",
+      "input_history": "keep_all",
+      "output_history": "keep_all",
+      "input_publishers": "0",
+      "intensity_source": "reflectivity",
+      "intensity_divisor": "255.000000",
+      "intensity_clip_max": "0.000000",
+      "received": "2783",
+      "converted": "2783",
+      "rejected": "0",
+      "schema": "1024x128 point_step=48 x(type=7,offset=0,count=1) y(type=7,offset=4,count=1) z(type=7,offset=8,count=1) t(type=6,offset=16,count=1) ring(type=4,offset=20,count=1) range(type=6,offset=24,count=1) signal(type=4,offset=28,count=1) near_ir(type=4,offset=30,count=1) reflectivity(type=2,offset=32,count=1) flags(type=2,offset=33,count=1)",
+      "pointcloud_topics": ""
+    },
+    "detector": {
+      "frame_status": "ok",
+      "confidence_threshold": "0.5",
+      "post_nms_count": "33",
+      "filtered_count": "33",
+      "published_count": "0",
+      "processed_frames_total": "2783",
+      "published_detections_total": "91",
+      "filtered_detections_total": "89696",
+      "invalid_cloud_frames_total": "0",
+      "inference_error_frames_total": "0"
+    },
+    "ordered_detection_payload_sha256": "1f2fa2501f30b229480bcf10b6c1733c3365e2967a903ddb6f2905150dd50f08",
+    "cloud_comparison": {
+      "expected": 2783,
+      "observed": 2783,
+      "missing": 0,
+      "unexpected_or_excess": 0,
+      "ordered_equal": true
+    },
+    "box_header_comparison": {
+      "expected": 2783,
+      "observed": 2783,
+      "missing": 0,
+      "unexpected_or_excess": 0,
+      "ordered_equal": true
+    },
+    "diagnostic_header_comparison": {
+      "expected": 2783,
+      "observed": 2783,
+      "missing": 0,
+      "unexpected_or_excess": 0,
+      "ordered_equal": true
+    },
+    "frame_failures": [],
+    "observed_voxelization_modes": [
+      "deterministic"
+    ],
+    "source_sha256_after": "cce4279ec7255ea5ab6e3c125e68c28cfee7b7f99578d4cfe0298217fa7e1495",
+    "child_exit_codes": {
+      "adapter": 0,
+      "detector": 0,
+      "player": 0
+    },
+    "playback_elapsed_seconds": 141.99535063400003
+  }
+}

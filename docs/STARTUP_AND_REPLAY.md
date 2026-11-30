@@ -1,6 +1,6 @@
 # Start the project and replay Ouster data
 
-Reviewed 8 November 2026. This guide starts with a working host NVIDIA driver, Docker and NVIDIA Container Toolkit. For a live sensor, its ROS driver must already work. Run commands from the project root. The current checkout is `/media/ae/New Volume1/MasterThesis`; quote that path because it contains a space.
+Reviewed 8 November 2026. This guide starts with a working host NVIDIA driver, Docker and NVIDIA Container Toolkit. For a live sensor, its ROS driver must already work. Run commands from the project root. The current checkout is `/media/ae/New Volume/MasterThesis`; quote that path because it contains a space.
 
 **Current research choice:** use reflectivity/255 for development. It gave better vehicle localization from above than signal/65,535 on the annotated diagnostic subset, but both had zero qualifying 3D matches. [Results and proposal](OUSTER_CHANNEL_DECISION.md).
 
@@ -13,6 +13,11 @@ sudo env PP_BUILD_ONLY=1 bash tools/deploy.sh
 This checks the host GPU and Docker, then prepares or reuses `pp-infer:jazzy-trt10`. `PP_BUILD_ONLY=1` is **optional**: without it, deployment starts the detector only. Stop that detector before starting the combined Ouster launcher. Deployment does not start a driver, adapter, bag player or RViz automatically.
 
 The default build uses local runtime source, including uncommitted changes. Matching runtime inputs reuse the image without invoking a build; documentation-only edits do not trigger one. Source changes reuse independent Docker dependency/model layers when available. First builds or missing caches need downloads. Drivers are never installed by this script. See [build controls](../docker/README.md#what-an-image-build-does).
+
+The rebuilt detector defaults to deterministic GPU voxelization. Use
+`PP_VOXELIZATION_MODE=nvidia` only to compare with the original backend. The
+confidence threshold is unchanged; this fixes repeatability, not proven accuracy.
+See the [implementation and verification](DETERMINISTIC_VOXELIZATION_FIX_20261130.md).
 
 ## 2. Choose live sensor or recorded bag
 
@@ -64,7 +69,7 @@ ouster1/ouster1_raw_02_0-001.mcap
 
 The original MCAP file is mounted read-only and opened directly with `--storage mcap`;
 `metadata.yaml` is not required. Playback selects `/ouster1/points`, defaults to
-half speed, loops, and waits three seconds. It does not download or rewrite data.
+half speed, loops, and waits three seconds. The player publishes the selected point-cloud topic reliably using the read-only `docker/bag_reliable_qos.yaml` override; the bag adapter requests reliable keep-all input and publishes reliable keep-all output without per-scan blocking waits. The player drains final acknowledgements for up to 30 seconds before exit. Rebuild the image after adapter source changes, then restart both the adapter/detector and player. It does not download or rewrite data. See the [scan-completeness fix](SCAN_COMPLETENESS_FIX_20261127.md).
 For another location or a single full-speed pass:
 
 ```bash

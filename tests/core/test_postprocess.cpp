@@ -73,6 +73,17 @@ int main() {
       nms_cpu(candidates, 0.1F, out, 10);
       require(out.size() == 1, "Legacy default must stay class-agnostic");
     }},
+    {"canonical NMS ignores decoder append permutations", [] {
+      std::vector<Bndbox> input{box(0),box(.1F),box(10),box(20)}, expected;
+      canonicalize_boxes(input);nms_cpu(input,.1F,expected,2);
+      std::mt19937 rng(13);
+      for(int i=0;i<100;++i) {
+        std::shuffle(input.begin(),input.end(),rng);canonicalize_boxes(input);
+        std::vector<Bndbox> output;nms_cpu(input,.1F,output,2);
+        require(output.size()==expected.size(),"Permutation changed suppression");
+        for(std::size_t j=0;j<output.size();++j) require(output[j].x==expected[j].x,"Permutation changed chosen tie");
+      }
+    }},
     {"equal scores are stable", [] {
       std::vector<Bndbox> out;
       nms_cpu({box(10), box(20), box(30)}, 0.1F, out, 2);
