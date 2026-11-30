@@ -49,3 +49,28 @@ The requested trial was completed. It is **not promoted to the live pipeline**: 
 `tools/try_z_offset.py` reproduces the comparison from frozen input recipes, an engine and the existing `runtime_repeat` diagnostic. It requires a new output directory, preserves source files and records shifted/original-frame boxes. The diagnostic executable is built from `tests/runtime/repeatability_probe.cpp`. Machine-readable measurements and provenance: [trial record](../config/z_offset_trial_20261130.json). Raw inputs/output files and console logs remain in `.recovery/verification/z-offset-trial-20261130/`.
 
 Validation: three translation controls passed (literal sign and unchanged non-Z features; exact zero-offset baseline without aliasing; invalid/nonfinite/overflow rejection), plus Python compilation, documentation links/fences and diff whitespace checks.
+
+## RViz comparison
+
+`tools/view_z_offset_trial.py` publishes the saved finite source cloud and both recorded box sets on `/z_offset_trial/*`, without invoking inference or modifying production topics. Both sets of boxes use the original coordinate frame. Baseline boxes are green; translated-input boxes mapped back are magenta. A label shows the source scan index and makes clear that these are saved diagnostic predictions, not ground truth. The eleven saved frames cycle every four seconds; some frames have no baseline box above 0.4.
+
+A dedicated `rviz/z_offset_trial.rviz` has separate switchable marker displays and the original intensity-coloured cloud. The running comparison uses domain 99 and the buffered host viewer transport. Actual ROS topic discovery, status-marker receipt and RViz startup/subscription logs were checked. Python compilation passed. The existing live detector and player continue unchanged.
+
+To reproduce using a ROS Jazzy Python environment with numpy, start this publisher in one terminal (the local frozen trial inputs must exist):
+
+```bash
+source /opt/ros/jazzy/setup.bash
+ROS_DOMAIN_ID=99 RMW_IMPLEMENTATION=rmw_fastrtps_cpp \
+  FASTDDS_BUILTIN_TRANSPORTS=UDPv4 \
+  FASTRTPS_DEFAULT_PROFILES_FILE="$PWD/docker/fastdds_viewer_udp.xml" \
+  python3 tools/view_z_offset_trial.py \
+    --report .recovery/verification/z-offset-trial-20261130/comparison/report.json
+```
+
+Then open the comparison in another desktop terminal:
+
+```bash
+RVIZ_CONFIG="$PWD/rviz/z_offset_trial.rviz" bash tools/visualize.sh bag
+```
+
+The current session instead starts the publisher inside the existing detector container and opens the viewer as user service `pp-z-offset-comparison`; this avoids adding Python dependencies to the host. Temporary publisher/input copies are under `/tmp/z-offset-view` in that container. Closing the comparison window does not alter live inference.
