@@ -117,3 +117,5 @@ requested /100-clipped encoding, score gate0.3, raw01 playback1.0 and actual liv
 - [Deterministic voxelization fix, 29–30 November 2026](DETERMINISTIC_VOXELIZATION_FIX_20261130.md): implemented GPU backend, deployment and independent validation.
 
 - [Playback memory, cadence and input compatibility, 30 November](PLAYBACK_MEMORY_AND_INPUT_AUDIT_20261130.md): actual Docker diagnosis, bounded prefetch, large-cloud shared-memory transport, and paired live XYZI checks.
+
+The later [RViz UDP delivery correction](VIEWER_UDP_LAG_FIX_20261130.md) addresses the host viewer path that the earlier detector-output checks did not cover. `bash tools/visualize.sh bag` now requests larger per-socket buffers; restart RViz to load the profile. The user confirmed smooth motion in the corrected viewer.

@@ -162,3 +162,5 @@ Repeat only the `play_next` call for further scans; use `/rosbag2_player/resume`
 For selected point XYZ, use **Panels → Add New Panel → rviz_common / Selection**, choose the Select tool, and expand a selected point's Position. Views/Pitch/Focal Point are camera settings. A rectangular selection may include background returns. See [the exact-person diagnosis](OUSTER_VERIFICATION_AND_PERSON_DIAGNOSIS_20261121.md).
 
 The [30 November playback memory and input audit](PLAYBACK_MEMORY_AND_INPUT_AUDIT_20261130.md) records the bounded prefetch and large-cloud shared-memory profile. Fast DDS Ouster bag launchers enable it by default; set `PP_LARGE_CLOUD_SHM=0` to disable it. Both containers must restart to load the mounted profile; these launcher/XML changes need no image rebuild.
+
+The later [RViz UDP delivery correction](VIEWER_UDP_LAG_FIX_20261130.md) addresses the host viewer path that the earlier detector-output checks did not cover. `bash tools/visualize.sh bag` now requests larger per-socket buffers; restart RViz to load the profile. The user confirmed smooth motion in the corrected viewer.

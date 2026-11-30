@@ -13,6 +13,9 @@ Usage: bash tools/visualize.sh [bag|coda] [RViz arguments]
 
 Run as your desktop user while the detector and player are running separately.
 ROS_DOMAIN_ID, RMW_IMPLEMENTATION and RVIZ_CONFIG overrides are preserved.
+PP_VIEWER_UDP_BUFFER=1 enables the buffered Fast DDS UDP profile in bag mode.
+Set it to 0 to preserve the original transport profile. An explicitly supplied
+FASTRTPS_DEFAULT_PROFILES_FILE is preserved. No system socket settings change.
 Additional arguments are passed to RViz, for example: bag -f another_frame.
 EOF
     exit 0 ;;
@@ -83,6 +86,8 @@ if ! ros2 pkg prefix vision_msgs_rviz_plugins >/dev/null 2>&1; then
     exit 1
   fi
 fi
+source "$project_dir/tools/viewer_transport.sh"
+pp_configure_viewer_transport
 # Avoid shared-memory ownership conflicts between root containers and host users.
 # Applies to Fast DDS; preserve an explicit transport choice from the caller.
 export FASTDDS_BUILTIN_TRANSPORTS=${FASTDDS_BUILTIN_TRANSPORTS:-UDPv4}

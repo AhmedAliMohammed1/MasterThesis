@@ -187,3 +187,5 @@ does not establish new inference or accuracy results.
 ## Playback correction and input audit — 30 November 2026
 
 The [actual Docker playback audit](PLAYBACK_MEMORY_AND_INPUT_AUDIT_20261130.md) found excessive default rosbag prefetch and large-cloud transport stalls. Bounded prefetch and a large shared-memory profile restored a complete 2,783-scan pass to 20.025 Hz with a 62.2 ms maximum detection interval. Paired live XYZI conversion checks passed; physical calibration, training-domain compatibility and accepted accuracy remain unresolved. These are launcher/profile changes, requiring restart but no image rebuild.
+
+The later [RViz UDP delivery correction](VIEWER_UDP_LAG_FIX_20261130.md) addresses the host viewer path that the earlier detector-output checks did not cover. `bash tools/visualize.sh bag` now requests larger per-socket buffers; restart RViz to load the profile. The user confirmed smooth motion in the corrected viewer.

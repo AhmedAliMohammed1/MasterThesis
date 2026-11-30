@@ -88,3 +88,7 @@ Machine-readable results: [audit record](../config/playback_memory_input_audit_2
 ![Raw01 XZ/YZ projections and Z distribution; not ground truth](figures/2026-11-30/raw01-ground-projections.png)
 
 After the detached restart, a further 29-second output sample measured **20.024 Hz** with a **60 ms** maximum interval. Player memory was **282.7 MiB** and detector memory **467.6 MiB** in the accompanying snapshot. Earlier sustained output retained roughly 20 Hz with a largest measured **218 ms** interval across a loop transition before the session interruption; that interrupted run is not claimed as a completed 330-second test.
+
+## Later recurrence: host viewer path
+
+The [subsequent RViz delivery investigation](VIEWER_UDP_LAG_FIX_20261130.md) found the container memory correction still held after about 15 minutes, while the host point-cloud path lagged. Detector output cadence alone had not verified the existing RViz receiver. The follow-up fixes viewer socket buffering and records actual socket checks plus user visual confirmation.
