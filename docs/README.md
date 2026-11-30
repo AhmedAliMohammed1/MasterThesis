@@ -119,3 +119,5 @@ requested /100-clipped encoding, score gate0.3, raw01 playback1.0 and actual liv
 - [Playback memory, cadence and input compatibility, 30 November](PLAYBACK_MEMORY_AND_INPUT_AUDIT_20261130.md): actual Docker diagnosis, bounded prefetch, large-cloud shared-memory transport, and paired live XYZI checks.
 
 The later [RViz UDP delivery correction](VIEWER_UDP_LAG_FIX_20261130.md) addresses the host viewer path that the earlier detector-output checks did not cover. `bash tools/visualize.sh bag` now requests larger per-socket buffers; restart RViz to load the profile. The user confirmed smooth motion in the corrected viewer.
+
+The [literal −1.5 m Z-offset trial](Z_OFFSET_TRIAL_20261130.md) records 66 deterministic inferences using the deployed engine copy. It increases confidence/counts but reduces the in-range point count by 51.76% and changes predicted objects; no accuracy improvement or live transform is accepted. Vehicle identification is provisionally BMW X1, mounted outside above the windshield.
