@@ -28,6 +28,8 @@ Defaults:
   RMW_IMPLEMENTATION    rmw_fastrtps_cpp
   OUSTER_POINT_CLOUD_TOPIC /ouster1/points (adapter input)
   PP_BAG_QOS            reliable (or recorded to preserve recorded publisher QoS)
+  PP_LARGE_CLOUD_SHM    1 for Fast DDS Ouster bags; 0 disables large-cloud SHM profile
+  PP_BAG_READ_AHEAD     20 messages (bounds rosbag prefetch, not DDS histories)
   PP_BAG_RATE           0.5
   PP_BAG_LOOP           1 (set 0 to play once)
   PP_BAG_DELAY          3 seconds (0 starts without a delay)
@@ -94,6 +96,8 @@ if [[ $bag_qos == reliable ]]; then
   qos_mount=(--mount "type=bind,source=$qos_file,target=/bag-qos.yaml,readonly")
   qos_args=(--qos-profile-overrides-path /bag-qos.yaml --wait-for-all-acked 30000)
 fi
+read_ahead=${PP_BAG_READ_AHEAD:-20}
+[[ $read_ahead =~ ^[1-9][0-9]{0,5}$ ]] || { echo 'PP_BAG_READ_AHEAD must be an integer from 1 to 999999.' >&2; exit 2; }
 rate=${PP_BAG_RATE:-0.5}
 delay=${PP_BAG_DELAY:-3}
 loop=${PP_BAG_LOOP:-1}
@@ -112,6 +116,7 @@ fi
 [[ $topic =~ ^/([a-zA-Z_][a-zA-Z0-9_]*)(/[a-zA-Z_][a-zA-Z0-9_]*)*$ ]] || {
   echo 'OUSTER_POINT_CLOUD_TOPIC must be an absolute ROS topic.' >&2; exit 2;
 }
+pp_ouster_transport_args "$([[ $selection == coda ]] && echo 0 || echo 1)"
 image=$PP_IMAGE
 container=${PP_OUSTER_CONTAINER:-pointpillars-ouster-bag}
 command -v docker >/dev/null || { echo 'Docker is required.' >&2; exit 1; }
@@ -140,13 +145,13 @@ if [[ $selection == raw01 || $selection == ouster1 ]]; then
 fi
 printf 'Ouster playback bag: %s\nOutput: %s; domain: %s; rate: %s; loop: %s. Ctrl+C stops playback.\n' \
   "$bag" "$topic" "$domain" "$rate" "$loop"
-pp_run_container --pull=never --rm --init --name "$container" \
+pp_run_container "${transport_args[@]}" --pull=never --rm --init --name "$container" \
   --label "pp_infer.demo=ouster-$selection" --network host --ipc host \
   -e "ROS_DOMAIN_ID=$domain" \
   -e "RMW_IMPLEMENTATION=${RMW_IMPLEMENTATION:-rmw_fastrtps_cpp}" \
-  -e "FASTDDS_BUILTIN_TRANSPORTS=${FASTDDS_BUILTIN_TRANSPORTS:-UDPv4}" \
+  -e "FASTDDS_BUILTIN_TRANSPORTS=${FASTDDS_BUILTIN_TRANSPORTS:-DEFAULT}" \
   "${qos_mount[@]}" \
   --mount "type=bind,source=$bag,target=$bag_uri,readonly" \
   "$image" ros2 bag play "$bag_uri" "${storage_args[@]}" --topics "${play_topics[@]}" \
-  --rate "$rate" "${loop_args[@]}" "${delay_args[@]}" --disable-keyboard-controls \
+  --read-ahead-queue-size "$read_ahead" --rate "$rate" "${loop_args[@]}" "${delay_args[@]}" --disable-keyboard-controls \
   "${qos_args[@]}" "${remap_args[@]}"

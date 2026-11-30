@@ -26,6 +26,7 @@ Defaults:
   PP_OUSTER_INPUT_QUEUE_DEPTH  5 live; 10 bag (1..100)
   PP_OUSTER_INTENSITY_SOURCE   reflectivity (overridden by positional choice)
   PP_OUSTER_INTENSITY_DIVISOR  255.0 for reflectivity, 65535.0 for signal
+  PP_LARGE_CLOUD_SHM    1 for Fast DDS bag mode; 0 disables large-cloud SHM profile
   PP_OUSTER_INTENSITY_CLIP_MAX 0.0 (disabled); use 1.0 with divisor 100 for clipped reflectivity
   RMW_IMPLEMENTATION          rmw_zenoh_cpp (match your Ouster drivers)
   ROS_DOMAIN_ID               0
@@ -103,6 +104,7 @@ voxel_mode=${PP_VOXELIZATION_MODE:-deterministic}
 [[ $voxel_mode == deterministic || $voxel_mode == nvidia ]] || { echo "PP_VOXELIZATION_MODE must be deterministic or nvidia" >&2; exit 2; }
 mode=${PP_PROCESSING_MODE:-all_frames}
 [[ $mode == latest || $mode == all_frames ]] || { echo 'PP_PROCESSING_MODE must be latest or all_frames' >&2; exit 2; }
+pp_ouster_transport_args "$([[ $profile == bag ]] && echo 1 || echo 0)"
 image=${PP_IMAGE:-pp-infer:jazzy-trt10}
 container=${PP_CONTAINER_NAME:-pointpillars}
 volume=${PP_ENGINE_VOLUME:-pp-engines}
@@ -134,7 +136,7 @@ printf 'Profile: %s; domain: %s; middleware: %s\n' "$profile" "$domain" "$RMW_IM
 if [[ $profile == live ]]; then
   echo 'For the downloaded ROS bag use: sudo bash tools/start_ouster.sh bag'
 fi
-pp_run_container --pull=never --rm --init --stop-timeout 10 --name "$container" \
+pp_run_container "${transport_args[@]}" --pull=never --rm --init --stop-timeout 10 --name "$container" \
   --gpus all --network host --ipc host \
   --mount "type=bind,source=$supervisor,target=/ouster-stack.sh,readonly" \
   -e "ROS_DOMAIN_ID=$domain" \

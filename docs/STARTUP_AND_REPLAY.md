@@ -69,7 +69,7 @@ ouster1/ouster1_raw_02_0-001.mcap
 
 The original MCAP file is mounted read-only and opened directly with `--storage mcap`;
 `metadata.yaml` is not required. Playback selects `/ouster1/points`, defaults to
-half speed, loops, and waits three seconds. The player publishes the selected point-cloud topic reliably using the read-only `docker/bag_reliable_qos.yaml` override; the bag adapter requests reliable keep-all input and publishes reliable keep-all output without per-scan blocking waits. The player drains final acknowledgements for up to 30 seconds before exit. Rebuild the image after adapter source changes, then restart both the adapter/detector and player. It does not download or rewrite data. See the [scan-completeness fix](SCAN_COMPLETENESS_FIX_20261127.md).
+half speed, loops, and waits three seconds. The player publishes the selected point-cloud topic reliably using the read-only `docker/bag_reliable_qos.yaml` override; the bag adapter requests reliable keep-all input and publishes reliable keep-all output without per-scan blocking waits. The player drains final acknowledgements for up to 30 seconds before exit. Playback prefetch is bounded to 20 messages by default (`PP_BAG_READ_AHEAD`), rather than the installed player default of 1,000. At about 6 MiB per raw cloud, the old prefetch could hold roughly 6 GiB before DDS histories and other allocations. This bounds rosbag prefetch only; reliable keep-all histories still require monitoring under overload. Rebuild the image after adapter source changes, then restart both the adapter/detector and player. It does not download or rewrite data. See the [scan-completeness fix](SCAN_COMPLETENESS_FIX_20261127.md).
 For another location or a single full-speed pass:
 
 ```bash
@@ -160,3 +160,5 @@ ros2 service call /rosbag2_player/play_next rosbag2_interfaces/srv/PlayNext "{}"
 Repeat only the `play_next` call for further scans; use `/rosbag2_player/resume` with `rosbag2_interfaces/srv/Resume` to continue. Allow queued processing to settle. Source header timestamps can wrap/repeat; use stored bag record time and source hashes for exact evaluation.
 
 For selected point XYZ, use **Panels → Add New Panel → rviz_common / Selection**, choose the Select tool, and expand a selected point's Position. Views/Pitch/Focal Point are camera settings. A rectangular selection may include background returns. See [the exact-person diagnosis](OUSTER_VERIFICATION_AND_PERSON_DIAGNOSIS_20261121.md).
+
+The [30 November playback memory and input audit](PLAYBACK_MEMORY_AND_INPUT_AUDIT_20261130.md) records the bounded prefetch and large-cloud shared-memory profile. Fast DDS Ouster bag launchers enable it by default; set `PP_LARGE_CLOUD_SHM=0` to disable it. Both containers must restart to load the mounted profile; these launcher/XML changes need no image rebuild.

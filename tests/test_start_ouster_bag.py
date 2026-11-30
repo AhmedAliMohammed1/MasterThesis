@@ -43,8 +43,8 @@ if args[0] not in ('info','run'):sys.exit('Unexpected mutation')
 ''')
             docker.chmod(0o755)
             env = dict(os.environ)
-            for key in ('PP_IMAGE', 'PP_OUSTER_CONTAINER', 'PP_BAG_RATE', 'PP_BAG_LOOP',
-                        'PP_BAG_DELAY', 'PP_BAG_QOS', 'PP_ROSBAGS_DIR', 'PP_OUSTER_FRESH_DIR', 'ROS_DOMAIN_ID',
+            for key in ('PP_LARGE_CLOUD_SHM', 'PP_IMAGE', 'PP_OUSTER_CONTAINER', 'PP_BAG_RATE', 'PP_BAG_LOOP',
+                        'PP_BAG_READ_AHEAD', 'PP_BAG_DELAY', 'PP_BAG_QOS', 'PP_ROSBAGS_DIR', 'PP_OUSTER_FRESH_DIR', 'ROS_DOMAIN_ID',
                         'RMW_IMPLEMENTATION', 'OUSTER_POINT_CLOUD_TOPIC', 'PP_CODA_DIR', 'POINT_CLOUD_TOPIC'):
                 env.pop(key, None)
             env.update(PATH=str(root) + ':' + env['PATH'], BAG_TEST_CALLS=str(capture),
@@ -55,6 +55,18 @@ if args[0] not in ('info','run'):sys.exit('Unexpected mutation')
             for path in data.rglob('*.mcap'):
                 self.assertEqual(path.read_bytes(), b'original bytes')
             return result, calls
+
+    def test_large_cloud_transport_profile(self):
+        result, calls = self.launch(())
+        self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertIn('FASTRTPS_DEFAULT_PROFILES_FILE=/pp-fastdds.xml', calls[-1])
+        self.assertTrue(any(v.endswith('target=/pp-fastdds.xml,readonly') for v in calls[-1]))
+        result, calls = self.launch((), PP_LARGE_CLOUD_SHM='0')
+        self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertNotIn('FASTRTPS_DEFAULT_PROFILES_FILE=/pp-fastdds.xml', calls[-1])
+        result, calls = self.launch((), PP_LARGE_CLOUD_SHM='invalid')
+        self.assertEqual(result.returncode, 2)
+        self.assertEqual(calls, [])
 
     def test_default_mounts_primary_raw01_readonly_without_metadata(self):
         result, calls = self.launch()
@@ -73,6 +85,17 @@ if args[0] not in ('info','run'):sys.exit('Unexpected mutation')
         self.assertEqual(run[run.index('--topics') + 1], '/ouster1/points')
         self.assertEqual(run[run.index('--storage') + 1], 'mcap')
         self.assertIn('/bag.mcap', run)
+
+    def test_read_ahead_is_bounded_and_configurable(self):
+        for settings, expected in (({}, '20'), ({'PP_BAG_READ_AHEAD': '5'}, '5')):
+            result, calls = self.launch(**settings)
+            self.assertEqual(result.returncode, 0, result.stderr)
+            run = calls[-1]
+            self.assertEqual(run[run.index('--read-ahead-queue-size') + 1], expected)
+        for value in ('0', '-1', '1.5', 'abc', '1000000'):
+            result, calls = self.launch(PP_BAG_READ_AHEAD=value)
+            self.assertEqual(result.returncode, 2)
+            self.assertEqual(calls, [])
 
     def test_reliable_publisher_override_and_recorded_opt_out(self):
         result, calls = self.launch()

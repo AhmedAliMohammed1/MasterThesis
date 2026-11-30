@@ -1,0 +1,2447 @@
+{
+  "date": "2026-11-30",
+  "scope": "Docker raw01 playback memory/cadence and sampled input compatibility; approximate ground diagnostic",
+  "results": {
+    "full-pass.json": {
+      "expected_scans": 2783,
+      "adapted_scans": 2783,
+      "detection_messages": 2783,
+      "all_adapted_payloads_and_headers_equal": true,
+      "all_detection_headers_equal": true,
+      "max_output_interval_s": 0.06215119899934507,
+      "mean_output_hz": 20.024968378571828,
+      "source_identity": {
+        "bag_sha256": "cce4279ec7255ea5ab6e3c125e68c28cfee7b7f99578d4cfe0298217fa7e1495",
+        "source_topic": "/ouster1/points",
+        "probe_sha256": "021185f51007db86a8a9ed2af17eb9272fefe3d9824ebbb918a9cea4588a8515",
+        "converter_source_sha256": "3120ff7faf541c8a5a849efa9f8de4227947807a3f3b50b0194fa5f0693776be",
+        "packer_source_sha256": "6f5d4b3654c0cf0c3451de1647885cead7e6472b0a090f2b73295397a071860c",
+        "intensity_source": "reflectivity",
+        "divisor": 255.0,
+        "clip_max": 0.0
+      },
+      "elapsed_s": 149.22794808300023,
+      "passed": true
+    },
+    "final-live-input.json": {
+      "passed": true,
+      "samples": [
+        {
+          "header": [
+            1,
+            450855168,
+            "ouster1_lidar"
+          ],
+          "slots": 131072,
+          "finite_xyzi": 123441,
+          "outside_model_range": 363,
+          "xyz_quantiles_0_1_50_99_100_percent": [
+            [
+              -23.74874496459961,
+              -33.751434326171875,
+              -155.86746215820312
+            ],
+            [
+              -12.056872940063476,
+              -6.671538639068603,
+              -1.2214303016662598
+            ],
+            [
+              -0.1455862820148468,
+              0.05330529808998108,
+              0.0491451695561409
+            ],
+            [
+              9.610568618774415,
+              2.434060573577881,
+              2.7185172080993674
+            ],
+            [
+              463.590087890625,
+              43.460086822509766,
+              102.41486358642578
+            ]
+          ],
+          "below_model_z": 347,
+          "above_model_z": 16,
+          "occupied_pillars": 3008,
+          "pillar_limit_exceeded": false,
+          "pillars_over_point_limit": 610,
+          "intensity_min": 0.003921568859368563,
+          "intensity_max": 1.0,
+          "xyzi_capacity_ok": true,
+          "intensity_in_documented_range": true,
+          "xyz_bits_preserved": true,
+          "reflectivity_conversion_exact": true
+        },
+        {
+          "header": [
+            1,
+            750296744,
+            "ouster1_lidar"
+          ],
+          "slots": 131072,
+          "finite_xyzi": 123359,
+          "outside_model_range": 338,
+          "xyz_quantiles_0_1_50_99_100_percent": [
+            [
+              -21.353931427001953,
+              -9.17068862915039,
+              -72.41321563720703
+            ],
+            [
+              -12.077399311065674,
+              -6.660832757949829,
+              -1.2177364826202393
+            ],
+            [
+              -0.14850205183029175,
+              0.05190414562821388,
+              0.048793502151966095
+            ],
+            [
+              9.601463165283203,
+              2.433140740394592,
+              2.720178937911987
+            ],
+            [
+              417.3701171875,
+              35.44317626953125,
+              62.36220932006836
+            ]
+          ],
+          "below_model_z": 326,
+          "above_model_z": 12,
+          "occupied_pillars": 3035,
+          "pillar_limit_exceeded": false,
+          "pillars_over_point_limit": 604,
+          "intensity_min": 0.003921568859368563,
+          "intensity_max": 1.0,
+          "xyzi_capacity_ok": true,
+          "intensity_in_documented_range": true,
+          "xyz_bits_preserved": true,
+          "reflectivity_conversion_exact": true
+        },
+        {
+          "header": [
+            1,
+            850268960,
+            "ouster1_lidar"
+          ],
+          "slots": 131072,
+          "finite_xyzi": 123385,
+          "outside_model_range": 341,
+          "xyz_quantiles_0_1_50_99_100_percent": [
+            [
+              -22.05431365966797,
+              -129.19461059570312,
+              -69.24520111083984
+            ],
+            [
+              -12.049768028259278,
+              -6.685102996826172,
+              -1.21912540435791
+            ],
+            [
+              -0.16081926226615906,
+              0.05227626487612724,
+              0.04886527732014656
+            ],
+            [
+              9.601064758300781,
+              2.434904251098633,
+              2.725341062545777
+            ],
+            [
+              418.005859375,
+              37.58235549926758,
+              73.55226135253906
+            ]
+          ],
+          "below_model_z": 326,
+          "above_model_z": 15,
+          "occupied_pillars": 2993,
+          "pillar_limit_exceeded": false,
+          "pillars_over_point_limit": 607,
+          "intensity_min": 0.003921568859368563,
+          "intensity_max": 1.0,
+          "xyzi_capacity_ok": true,
+          "intensity_in_documented_range": true,
+          "xyz_bits_preserved": true,
+          "reflectivity_conversion_exact": true
+        },
+        {
+          "header": [
+            1,
+            900210064,
+            "ouster1_lidar"
+          ],
+          "slots": 131072,
+          "finite_xyzi": 123507,
+          "outside_model_range": 348,
+          "xyz_quantiles_0_1_50_99_100_percent": [
+            [
+              -21.353052139282227,
+              -11.928750038146973,
+              -146.46749877929688
+            ],
+            [
+              -12.084782180786133,
+              -6.694438209533692,
+              -1.2201520204544067
+            ],
+            [
+              -0.17447446286678314,
+              0.05205370485782623,
+              0.04822196066379547
+            ],
+            [
+              9.60510347366333,
+              2.4358382987976075,
+              2.726468000411989
+            ],
+            [
+              421.8565979003906,
+              50.114601135253906,
+              112.80990600585938
+            ]
+          ],
+          "below_model_z": 325,
+          "above_model_z": 23,
+          "occupied_pillars": 3016,
+          "pillar_limit_exceeded": false,
+          "pillars_over_point_limit": 605,
+          "intensity_min": 0.003921568859368563,
+          "intensity_max": 1.0,
+          "xyzi_capacity_ok": true,
+          "intensity_in_documented_range": true,
+          "xyz_bits_preserved": true,
+          "reflectivity_conversion_exact": true
+        },
+        {
+          "header": [
+            2,
+            91520,
+            "ouster1_lidar"
+          ],
+          "slots": 131072,
+          "finite_xyzi": 123339,
+          "outside_model_range": 335,
+          "xyz_quantiles_0_1_50_99_100_percent": [
+            [
+              -23.796228408813477,
+              -10.680063247680664,
+              -132.68653869628906
+            ],
+            [
+              -12.060301246643066,
+              -6.7100740242004395,
+              -1.2177364826202393
+            ],
+            [
+              -0.17912450432777405,
+              0.0531834177672863,
+              0.049162622541189194
+            ],
+            [
+              9.601921806335449,
+              2.433625388145446,
+              2.7211008071899414
+            ],
+            [
+              412.714111328125,
+              26.897241592407227,
+              14.630237579345703
+            ]
+          ],
+          "below_model_z": 324,
+          "above_model_z": 11,
+          "occupied_pillars": 3019,
+          "pillar_limit_exceeded": false,
+          "pillars_over_point_limit": 605,
+          "intensity_min": 0.003921568859368563,
+          "intensity_max": 1.0,
+          "xyzi_capacity_ok": true,
+          "intensity_in_documented_range": true,
+          "xyz_bits_preserved": true,
+          "reflectivity_conversion_exact": true
+        },
+        {
+          "header": [
+            2,
+            50101144,
+            "ouster1_lidar"
+          ],
+          "slots": 131072,
+          "finite_xyzi": 123306,
+          "outside_model_range": 343,
+          "xyz_quantiles_0_1_50_99_100_percent": [
+            [
+              -21.353052139282227,
+              -9.197473526000977,
+              -112.26590728759766
+            ],
+            [
+              -12.058290481567383,
+              -6.670255494117737,
+              -1.221314138174057
+            ],
+            [
+              -0.17833514511585236,
+              0.05586283467710018,
+              0.049738992005586624
+            ],
+            [
+              9.601608896255492,
+              2.434951519966125,
+              2.7206054210662836
+            ],
+            [
+              430.917724609375,
+              68.95793151855469,
+              91.88729095458984
+            ]
+          ],
+          "below_model_z": 328,
+          "above_model_z": 15,
+          "occupied_pillars": 3018,
+          "pillar_limit_exceeded": false,
+          "pillars_over_point_limit": 606,
+          "intensity_min": 0.003921568859368563,
+          "intensity_max": 1.0,
+          "xyzi_capacity_ok": true,
+          "intensity_in_documented_range": true,
+          "xyz_bits_preserved": true,
+          "reflectivity_conversion_exact": true
+        },
+        {
+          "header": [
+            2,
+            150015872,
+            "ouster1_lidar"
+          ],
+          "slots": 131072,
+          "finite_xyzi": 123259,
+          "outside_model_range": 332,
+          "xyz_quantiles_0_1_50_99_100_percent": [
+            [
+              -21.354812622070312,
+              -9.22083568572998,
+              -159.3849334716797
+            ],
+            [
+              -12.0606036567688,
+              -6.683472785949707,
+              -1.2181683349609376
+            ],
+            [
+              -0.18001170456409454,
+              0.049286775290966034,
+              0.050645314157009125
+            ],
+            [
+              9.594494743347168,
+              2.434051313400268,
+              2.7322678565978977
+            ],
+            [
+              424.2281799316406,
+              49.60301208496094,
+              116.7683334350586
+            ]
+          ],
+          "below_model_z": 312,
+          "above_model_z": 20,
+          "occupied_pillars": 3040,
+          "pillar_limit_exceeded": false,
+          "pillars_over_point_limit": 606,
+          "intensity_min": 0.003921568859368563,
+          "intensity_max": 1.0,
+          "xyzi_capacity_ok": true,
+          "intensity_in_documented_range": true,
+          "xyz_bits_preserved": true,
+          "reflectivity_conversion_exact": true
+        },
+        {
+          "header": [
+            2,
+            250050448,
+            "ouster1_lidar"
+          ],
+          "slots": 131072,
+          "finite_xyzi": 123232,
+          "outside_model_range": 316,
+          "xyz_quantiles_0_1_50_99_100_percent": [
+            [
+              -41.31955337524414,
+              -9.176239967346191,
+              -98.9427490234375
+            ],
+            [
+              -12.040506238937379,
+              -6.616695213317872,
+              -1.217103123664856
+            ],
+            [
+              -0.1784135326743126,
+              0.051601435989141464,
+              0.05019233375787735
+            ],
+            [
+              9.594865083694458,
+              2.4315872216224674,
+              2.716594934463501
+            ],
+            [
+              267.31805419921875,
+              36.001243591308594,
+              41.540626525878906
+            ]
+          ],
+          "below_model_z": 307,
+          "above_model_z": 9,
+          "occupied_pillars": 3011,
+          "pillar_limit_exceeded": false,
+          "pillars_over_point_limit": 603,
+          "intensity_min": 0.003921568859368563,
+          "intensity_max": 1.0,
+          "xyzi_capacity_ok": true,
+          "intensity_in_documented_range": true,
+          "xyz_bits_preserved": true,
+          "reflectivity_conversion_exact": true
+        },
+        {
+          "header": [
+            2,
+            300102760,
+            "ouster1_lidar"
+          ],
+          "slots": 131072,
+          "finite_xyzi": 123242,
+          "outside_model_range": 308,
+          "xyz_quantiles_0_1_50_99_100_percent": [
+            [
+              -21.354812622070312,
+              -9.174613952636719,
+              -80.20243072509766
+            ],
+            [
+              -12.053040056228637,
+              -6.715234913825989,
+              -1.2161438465118408
+            ],
+            [
+              -0.1833827644586563,
+              0.04469366930425167,
+              0.050427068024873734
+            ],
+            [
+              9.590277690887449,
+              2.433182618618011,
+              2.7170402884483327
+            ],
+            [
+              211.587158203125,
+              32.04266357421875,
+              50.78266143798828
+            ]
+          ],
+          "below_model_z": 297,
+          "above_model_z": 11,
+          "occupied_pillars": 3043,
+          "pillar_limit_exceeded": false,
+          "pillars_over_point_limit": 600,
+          "intensity_min": 0.003921568859368563,
+          "intensity_max": 1.0,
+          "xyzi_capacity_ok": true,
+          "intensity_in_documented_range": true,
+          "xyz_bits_preserved": true,
+          "reflectivity_conversion_exact": true
+        },
+        {
+          "header": [
+            2,
+            400106688,
+            "ouster1_lidar"
+          ],
+          "slots": 131072,
+          "finite_xyzi": 123296,
+          "outside_model_range": 318,
+          "xyz_quantiles_0_1_50_99_100_percent": [
+            [
+              -22.077045440673828,
+              -9.23865032196045,
+              -111.49763488769531
+            ],
+            [
+              -12.05868673324585,
+              -6.705331325531006,
+              -1.217806053161621
+            ],
+            [
+              -0.17861294001340866,
+              0.052982643246650696,
+              0.050613876432180405
+            ],
+            [
+              9.591955137252807,
+              2.43391615152359,
+              2.718518662452699
+            ],
+            [
+              340.494140625,
+              25.780227661132812,
+              54.246944427490234
+            ]
+          ],
+          "below_model_z": 313,
+          "above_model_z": 5,
+          "occupied_pillars": 3028,
+          "pillar_limit_exceeded": false,
+          "pillars_over_point_limit": 600,
+          "intensity_min": 0.003921568859368563,
+          "intensity_max": 1.0,
+          "xyzi_capacity_ok": true,
+          "intensity_in_documented_range": true,
+          "xyz_bits_preserved": true,
+          "reflectivity_conversion_exact": true
+        }
+      ],
+      "errors": [],
+      "scope": "Live paired cloud conversion; bounded best-effort observer, not completeness audit",
+      "unverified": [
+        "physical units and axes",
+        "mounting height",
+        "training intensity calibration",
+        "original training-domain compatibility",
+        "internal tensor contents"
+      ]
+    },
+    "units-check.json": {
+      "topics": [
+        [
+          "/ouster1/points",
+          "sensor_msgs/msg/PointCloud2"
+        ]
+      ],
+      "samples": [
+        {
+          "median_xyz_distance_divided_by_raw_range": 0.000999923642023117,
+          "range_mm_vs_xyz_m_absolute_error_quantiles_m": [
+            4.093904763635692e-06,
+            0.0002872845140253766,
+            0.001141876553284704,
+            0.001203230417981871
+          ],
+          "compared_points": 117470
+        },
+        {
+          "median_xyz_distance_divided_by_raw_range": 0.0009999236569373465,
+          "range_mm_vs_xyz_m_absolute_error_quantiles_m": [
+            4.077413573000399e-06,
+            0.00028679929362063206,
+            0.0011418852096768185,
+            0.0012005084967858792
+          ],
+          "compared_points": 117455
+        },
+        {
+          "median_xyz_distance_divided_by_raw_range": 0.0009999235830883493,
+          "range_mm_vs_xyz_m_absolute_error_quantiles_m": [
+            4.150175126227396e-06,
+            0.00028632773725500993,
+            0.0011418609366771193,
+            0.0012064090243768533
+          ],
+          "compared_points": 117494
+        },
+        {
+          "median_xyz_distance_divided_by_raw_range": 0.0009999236371212264,
+          "range_mm_vs_xyz_m_absolute_error_quantiles_m": [
+            3.9189881189116704e-06,
+            0.0002866079719781034,
+            0.0011418800780124804,
+            0.0012003603970569543
+          ],
+          "compared_points": 117431
+        },
+        {
+          "median_xyz_distance_divided_by_raw_range": 0.0009999236770588042,
+          "range_mm_vs_xyz_m_absolute_error_quantiles_m": [
+            1.1210802881578275e-06,
+            0.0002858977363893178,
+            0.0011418879884585564,
+            0.001201746075111032
+          ],
+          "compared_points": 117506
+        },
+        {
+          "median_xyz_distance_divided_by_raw_range": 0.0009999236834113137,
+          "range_mm_vs_xyz_m_absolute_error_quantiles_m": [
+            4.006466026496014e-06,
+            0.0002866037040138991,
+            0.0011418643864994937,
+            0.0012020997843045222
+          ],
+          "compared_points": 117543
+        },
+        {
+          "median_xyz_distance_divided_by_raw_range": 0.0009999236316995807,
+          "range_mm_vs_xyz_m_absolute_error_quantiles_m": [
+            3.9189881189116704e-06,
+            0.00028713282853209954,
+            0.0011418579613186885,
+            0.0012058420469287512
+          ],
+          "compared_points": 117453
+        },
+        {
+          "median_xyz_distance_divided_by_raw_range": 0.0009999236486575456,
+          "range_mm_vs_xyz_m_absolute_error_quantiles_m": [
+            4.0620382684153356e-06,
+            0.00028696339040146235,
+            0.0011418841693451754,
+            0.001200765881755217
+          ],
+          "compared_points": 117429
+        },
+        {
+          "median_xyz_distance_divided_by_raw_range": 0.000999923631147885,
+          "range_mm_vs_xyz_m_absolute_error_quantiles_m": [
+            3.9189881189116704e-06,
+            0.0002860996954066053,
+            0.00114188374792469,
+            0.0012024209492444982
+          ],
+          "compared_points": 117492
+        },
+        {
+          "median_xyz_distance_divided_by_raw_range": 0.0009999238152529593,
+          "range_mm_vs_xyz_m_absolute_error_quantiles_m": [
+            4.1813826694436784e-06,
+            0.0002863865714217706,
+            0.001141904479870046,
+            0.0012071894387872817
+          ],
+          "compared_points": 117597
+        }
+      ],
+      "scope": "Read-only raw source comparison. Range in millimetres follows Ouster documentation; small origin/beam offsets expected. Does not verify orientation or extrinsics."
+    },
+    "ground-estimate.json": {
+      "samples": [
+        {
+          "record_ns": 1794395291878022813,
+          "accepted": false,
+          "search_points": 39642,
+          "inliers": 3149,
+          "inlier_fraction": 0.07943595176832652,
+          "occupied_1m_xy_cells": 74,
+          "plane_normal_up": [
+            -0.021635694848323905,
+            -0.06716376789911782,
+            0.9975073558576015
+          ],
+          "plane_d_m": 0.6797931916353551,
+          "perpendicular_origin_to_plane_m": 0.6797931916353551,
+          "vertical_height_above_plane_at_xy_origin_m": 0.6814919084490426,
+          "plane_tilt_from_xy_degrees": 4.046299488866134,
+          "median_inlier_residual_m": 0.014862212601110425,
+          "finite_min_z_m": -108.9011001586914
+        },
+        {
+          "record_ns": 1794395291921249454,
+          "accepted": false,
+          "search_points": 39712,
+          "inliers": 3446,
+          "inlier_fraction": 0.08677477840451249,
+          "occupied_1m_xy_cells": 76,
+          "plane_normal_up": [
+            -0.06710831089668132,
+            -0.026710564240751244,
+            0.9973880991702955
+          ],
+          "plane_d_m": 0.5800964801302124,
+          "perpendicular_origin_to_plane_m": 0.5800964801302124,
+          "vertical_height_above_plane_at_xy_origin_m": 0.5816156024047023,
+          "plane_tilt_from_xy_degrees": 4.1420042965481745,
+          "median_inlier_residual_m": 0.014017018164483974,
+          "finite_min_z_m": -158.2038116455078
+        },
+        {
+          "record_ns": 1794395291970802631,
+          "accepted": false,
+          "search_points": 39706,
+          "inliers": 3259,
+          "inlier_fraction": 0.08207827532362867,
+          "occupied_1m_xy_cells": 92,
+          "plane_normal_up": [
+            -0.00026535651575241106,
+            -0.027234942940908544,
+            0.9996290249232087
+          ],
+          "plane_d_m": 0.6634589314469974,
+          "perpendicular_origin_to_plane_m": 0.6634589314469974,
+          "vertical_height_above_plane_at_xy_origin_m": 0.6637051495158058,
+          "plane_tilt_from_xy_degrees": 1.5607143513426098,
+          "median_inlier_residual_m": 0.014777963733291655,
+          "finite_min_z_m": -82.96746063232422
+        },
+        {
+          "record_ns": 1794395292020857392,
+          "accepted": false,
+          "search_points": 39614,
+          "inliers": 3390,
+          "inlier_fraction": 0.08557580653304388,
+          "occupied_1m_xy_cells": 68,
+          "plane_normal_up": [
+            -0.08890906974837688,
+            -0.07684488824096758,
+            0.9930710148160155
+          ],
+          "plane_d_m": 0.6019367309223779,
+          "perpendicular_origin_to_plane_m": 0.6019367309223779,
+          "vertical_height_above_plane_at_xy_origin_m": 0.6061366427393893,
+          "plane_tilt_from_xy_degrees": 6.748753008625877,
+          "median_inlier_residual_m": 0.014815189568778475,
+          "finite_min_z_m": -175.64181518554688
+        },
+        {
+          "record_ns": 1794395292071025901,
+          "accepted": false,
+          "search_points": 39657,
+          "inliers": 3171,
+          "inlier_fraction": 0.07996066268250246,
+          "occupied_1m_xy_cells": 73,
+          "plane_normal_up": [
+            -0.059082930412593916,
+            0.021752343476393432,
+            0.9980160534215599
+          ],
+          "plane_d_m": 0.6874874478317701,
+          "perpendicular_origin_to_plane_m": 0.6874874478317701,
+          "vertical_height_above_plane_at_xy_origin_m": 0.688854097561672,
+          "plane_tilt_from_xy_degrees": 3.609727721284936,
+          "median_inlier_residual_m": 0.014407635001761565,
+          "finite_min_z_m": -96.5798568725586
+        },
+        {
+          "record_ns": 1794395292121275518,
+          "accepted": false,
+          "search_points": 39690,
+          "inliers": 3295,
+          "inlier_fraction": 0.08301839254220207,
+          "occupied_1m_xy_cells": 71,
+          "plane_normal_up": [
+            -0.05273806401052665,
+            -0.058523093857951736,
+            0.9968920423444632
+          ],
+          "plane_d_m": 0.6132671915310125,
+          "perpendicular_origin_to_plane_m": 0.6132671915310125,
+          "vertical_height_above_plane_at_xy_origin_m": 0.6151791422557127,
+          "plane_tilt_from_xy_degrees": 4.518431697405462,
+          "median_inlier_residual_m": 0.015445767322010084,
+          "finite_min_z_m": -171.1969451904297
+        },
+        {
+          "record_ns": 1794395292170887552,
+          "accepted": false,
+          "search_points": 39627,
+          "inliers": 3272,
+          "inlier_fraction": 0.0825699649229061,
+          "occupied_1m_xy_cells": 88,
+          "plane_normal_up": [
+            -0.040749937338867157,
+            -0.05749982179919544,
+            0.9975135152467555
+          ],
+          "plane_d_m": 0.5014475529259296,
+          "perpendicular_origin_to_plane_m": 0.5014475529259296,
+          "vertical_height_above_plane_at_xy_origin_m": 0.5026975026016427,
+          "plane_tilt_from_xy_degrees": 4.041295064335838,
+          "median_inlier_residual_m": 0.014816395156324047,
+          "finite_min_z_m": -86.03199005126953
+        },
+        {
+          "record_ns": 1794395292223775186,
+          "accepted": false,
+          "search_points": 39633,
+          "inliers": 3490,
+          "inlier_fraction": 0.08805793152171171,
+          "occupied_1m_xy_cells": 71,
+          "plane_normal_up": [
+            -0.07942984634253528,
+            -0.061525545743295273,
+            0.9949399513191693
+          ],
+          "plane_d_m": 0.6206678378215451,
+          "perpendicular_origin_to_plane_m": 0.6206678378215451,
+          "vertical_height_above_plane_at_xy_origin_m": 0.6238244197537902,
+          "plane_tilt_from_xy_degrees": 5.766313857931593,
+          "median_inlier_residual_m": 0.01472490497565554,
+          "finite_min_z_m": -164.924072265625
+        },
+        {
+          "record_ns": 1794395292272414145,
+          "accepted": false,
+          "search_points": 39686,
+          "inliers": 3135,
+          "inlier_fraction": 0.07899511162626618,
+          "occupied_1m_xy_cells": 85,
+          "plane_normal_up": [
+            0.018576050186940207,
+            -0.03418884485833659,
+            0.9992427399019244
+          ],
+          "plane_d_m": 0.6171625939927767,
+          "perpendicular_origin_to_plane_m": 0.6171625939927767,
+          "vertical_height_above_plane_at_xy_origin_m": 0.617630300774916,
+          "plane_tilt_from_xy_degrees": 2.2299112413970175,
+          "median_inlier_residual_m": 0.014425101419628494,
+          "finite_min_z_m": -122.3034439086914
+        },
+        {
+          "record_ns": 1794395292322856909,
+          "accepted": false,
+          "search_points": 39682,
+          "inliers": 3206,
+          "inlier_fraction": 0.08079229877526334,
+          "occupied_1m_xy_cells": 77,
+          "plane_normal_up": [
+            -0.030851574895773802,
+            -0.025211386366215782,
+            0.9992059679184987
+          ],
+          "plane_d_m": 0.7065986664847792,
+          "perpendicular_origin_to_plane_m": 0.7065986664847792,
+          "vertical_height_above_plane_at_xy_origin_m": 0.7071601743499731,
+          "plane_tilt_from_xy_degrees": 2.2834178738981583,
+          "median_inlier_residual_m": 0.014409467320032288,
+          "finite_min_z_m": -133.69573974609375
+        }
+      ],
+      "assumptions": [
+        "XYZ metres, Z approximately up",
+        "Nearby ground 2\u201315m away, -3 <= Z <= -0.2m",
+        "Plane inliers within 3cm, tilt <=20 degrees"
+      ],
+      "limits": [
+        "Heuristic support acceptance is not semantic ground validation",
+        "Nearby planes can be platforms or roofs",
+        "No forward/yaw or training-frame calibration",
+        "No input transformation applied"
+      ]
+    },
+    "ground-estimate-refined.json": {
+      "samples": [
+        {
+          "record_ns": 1794395291878022813,
+          "accepted": false,
+          "search_points": 39642,
+          "inliers": 3388,
+          "inlier_fraction": 0.08546491095302962,
+          "occupied_1m_xy_cells": 72,
+          "plane_normal_up": [
+            -0.06192883478156345,
+            -0.07521698097202617,
+            0.9952422947182518
+          ],
+          "plane_d_m": 0.5450538600468648,
+          "perpendicular_origin_to_plane_m": 0.5450538600468648,
+          "vertical_height_above_plane_at_xy_origin_m": 0.5476594623635513,
+          "plane_tilt_from_xy_degrees": 5.591247740866378,
+          "median_inlier_residual_m": 0.0148139796983916,
+          "finite_min_z_m": -108.9011001586914
+        },
+        {
+          "record_ns": 1794395291921249454,
+          "accepted": false,
+          "search_points": 39712,
+          "inliers": 3446,
+          "inlier_fraction": 0.08677477840451249,
+          "occupied_1m_xy_cells": 76,
+          "plane_normal_up": [
+            -0.06710831089668132,
+            -0.026710564240751244,
+            0.9973880991702955
+          ],
+          "plane_d_m": 0.5800964801302124,
+          "perpendicular_origin_to_plane_m": 0.5800964801302124,
+          "vertical_height_above_plane_at_xy_origin_m": 0.5816156024047023,
+          "plane_tilt_from_xy_degrees": 4.1420042965481745,
+          "median_inlier_residual_m": 0.014017018164483974,
+          "finite_min_z_m": -158.2038116455078
+        },
+        {
+          "record_ns": 1794395291970802631,
+          "accepted": false,
+          "search_points": 39706,
+          "inliers": 3488,
+          "inlier_fraction": 0.08784566564247218,
+          "occupied_1m_xy_cells": 79,
+          "plane_normal_up": [
+            -0.06244739132258061,
+            -0.029244664183579516,
+            0.9976197035613292
+          ],
+          "plane_d_m": 0.5781783611626092,
+          "perpendicular_origin_to_plane_m": 0.5781783611626092,
+          "vertical_height_above_plane_at_xy_origin_m": 0.5795578807220956,
+          "plane_tilt_from_xy_degrees": 3.9540243279729776,
+          "median_inlier_residual_m": 0.014960324321775686,
+          "finite_min_z_m": -82.96746063232422
+        },
+        {
+          "record_ns": 1794395292020857392,
+          "accepted": false,
+          "search_points": 39614,
+          "inliers": 3511,
+          "inlier_fraction": 0.08863028222345636,
+          "occupied_1m_xy_cells": 68,
+          "plane_normal_up": [
+            -0.0832995382058012,
+            -0.0714229731448427,
+            0.9939617426449829
+          ],
+          "plane_d_m": 0.6219565253934176,
+          "perpendicular_origin_to_plane_m": 0.6219565253934176,
+          "vertical_height_above_plane_at_xy_origin_m": 0.6257348735962005,
+          "plane_tilt_from_xy_degrees": 6.299588969772709,
+          "median_inlier_residual_m": 0.014871331309382674,
+          "finite_min_z_m": -175.64181518554688
+        },
+        {
+          "record_ns": 1794395292071025901,
+          "accepted": false,
+          "search_points": 39657,
+          "inliers": 3420,
+          "inlier_fraction": 0.08623950374461004,
+          "occupied_1m_xy_cells": 77,
+          "plane_normal_up": [
+            -0.03312799957580923,
+            -0.11220759523422202,
+            0.9931324137373919
+          ],
+          "plane_d_m": 0.5823159246766203,
+          "perpendicular_origin_to_plane_m": 0.5823159246766203,
+          "vertical_height_above_plane_at_xy_origin_m": 0.5863426836359392,
+          "plane_tilt_from_xy_degrees": 6.71875108327063,
+          "median_inlier_residual_m": 0.014788441040575251,
+          "finite_min_z_m": -96.5798568725586
+        },
+        {
+          "record_ns": 1794395292121275518,
+          "accepted": false,
+          "search_points": 39690,
+          "inliers": 3362,
+          "inlier_fraction": 0.08470647518266566,
+          "occupied_1m_xy_cells": 70,
+          "plane_normal_up": [
+            -0.07641930423567089,
+            -0.075401655481657,
+            0.9942206396423086
+          ],
+          "plane_d_m": 0.6282501444269571,
+          "perpendicular_origin_to_plane_m": 0.6282501444269571,
+          "vertical_height_above_plane_at_xy_origin_m": 0.6319021345734516,
+          "plane_tilt_from_xy_degrees": 6.1629252692763625,
+          "median_inlier_residual_m": 0.013958399691043732,
+          "finite_min_z_m": -171.1969451904297
+        },
+        {
+          "record_ns": 1794395292170887552,
+          "accepted": false,
+          "search_points": 39627,
+          "inliers": 3287,
+          "inlier_fraction": 0.0829484947132006,
+          "occupied_1m_xy_cells": 68,
+          "plane_normal_up": [
+            -0.04783108376515826,
+            -0.09608185115530077,
+            0.9942235489588953
+          ],
+          "plane_d_m": 0.6089651549462146,
+          "perpendicular_origin_to_plane_m": 0.6089651549462146,
+          "vertical_height_above_plane_at_xy_origin_m": 0.6125032499822546,
+          "plane_tilt_from_xy_degrees": 6.161372375918727,
+          "median_inlier_residual_m": 0.014419290469475432,
+          "finite_min_z_m": -86.03199005126953
+        },
+        {
+          "record_ns": 1794395292223775186,
+          "accepted": false,
+          "search_points": 39633,
+          "inliers": 3454,
+          "inlier_fraction": 0.0871495975575909,
+          "occupied_1m_xy_cells": 71,
+          "plane_normal_up": [
+            -0.07218242748735339,
+            -0.07052924147575917,
+            0.9948946292240637
+          ],
+          "plane_d_m": 0.6259896501984332,
+          "perpendicular_origin_to_plane_m": 0.6259896501984332,
+          "vertical_height_above_plane_at_xy_origin_m": 0.6292019594945988,
+          "plane_tilt_from_xy_degrees": 5.792102209738437,
+          "median_inlier_residual_m": 0.014539068473791272,
+          "finite_min_z_m": -164.924072265625
+        },
+        {
+          "record_ns": 1794395292272414145,
+          "accepted": false,
+          "search_points": 39686,
+          "inliers": 3359,
+          "inlier_fraction": 0.0846394194426246,
+          "occupied_1m_xy_cells": 77,
+          "plane_normal_up": [
+            -0.04828086916805003,
+            -0.018969200445802692,
+            0.9986536572339906
+          ],
+          "plane_d_m": 0.5691203162861788,
+          "perpendicular_origin_to_plane_m": 0.5691203162861788,
+          "vertical_height_above_plane_at_xy_origin_m": 0.5698875803073642,
+          "plane_tilt_from_xy_degrees": 2.973474296111734,
+          "median_inlier_residual_m": 0.014723963503361914,
+          "finite_min_z_m": -122.3034439086914
+        },
+        {
+          "record_ns": 1794395292322856909,
+          "accepted": false,
+          "search_points": 39682,
+          "inliers": 3448,
+          "inlier_fraction": 0.08689078171463131,
+          "occupied_1m_xy_cells": 75,
+          "plane_normal_up": [
+            -0.03262422442567637,
+            -0.1110784962539012,
+            0.9932760077896754
+          ],
+          "plane_d_m": 0.5668447810296885,
+          "perpendicular_origin_to_plane_m": 0.5668447810296885,
+          "vertical_height_above_plane_at_xy_origin_m": 0.570682042638965,
+          "plane_tilt_from_xy_degrees": 6.648059243998056,
+          "median_inlier_residual_m": 0.014664686988099307,
+          "finite_min_z_m": -133.69573974609375
+        }
+      ],
+      "assumptions": [
+        "XYZ metres, Z approximately up",
+        "Nearby ground 2\u201315m away, -3 <= Z <= -0.2m",
+        "Plane inliers within 3cm, tilt <=20 degrees"
+      ],
+      "limits": [
+        "Heuristic support acceptance is not semantic ground validation",
+        "Nearby planes can be platforms or roofs",
+        "No forward/yaw or training-frame calibration",
+        "No input transformation applied"
+      ]
+    },
+    "ground-lower-envelope.json": {
+      "samples": [
+        {
+          "record_ns": 1794395291878022813,
+          "accepted": true,
+          "search_points": 39642,
+          "lower_envelope_candidates": 5968,
+          "inliers": 1273,
+          "inlier_fraction": 0.21330428954423591,
+          "occupied_1m_xy_cells": 33,
+          "plane_normal_up": [
+            -0.025441295418747997,
+            -0.08675165660554662,
+            0.9959050610191764
+          ],
+          "plane_d_m": 0.9574022905847737,
+          "perpendicular_origin_to_plane_m": 0.9574022905847737,
+          "vertical_height_above_plane_at_xy_origin_m": 0.9613389147806918,
+          "plane_tilt_from_xy_degrees": 5.1869213138014505,
+          "median_inlier_residual_m": 0.014131464094844559,
+          "finite_min_z_m": -108.9011001586914
+        },
+        {
+          "record_ns": 1794395291921249454,
+          "accepted": true,
+          "search_points": 39712,
+          "lower_envelope_candidates": 5984,
+          "inliers": 1279,
+          "inlier_fraction": 0.2137366310160428,
+          "occupied_1m_xy_cells": 31,
+          "plane_normal_up": [
+            -0.025123101992654395,
+            -0.09103001759970009,
+            0.9955311977241421
+          ],
+          "plane_d_m": 0.9620531952451423,
+          "perpendicular_origin_to_plane_m": 0.9620531952451423,
+          "vertical_height_above_plane_at_xy_origin_m": 0.9663717193840504,
+          "plane_tilt_from_xy_degrees": 5.418699457885932,
+          "median_inlier_residual_m": 0.01492157616531986,
+          "finite_min_z_m": -158.2038116455078
+        },
+        {
+          "record_ns": 1794395291970802631,
+          "accepted": true,
+          "search_points": 39706,
+          "lower_envelope_candidates": 5984,
+          "inliers": 1285,
+          "inlier_fraction": 0.21473930481283424,
+          "occupied_1m_xy_cells": 32,
+          "plane_normal_up": [
+            -0.02723713768326701,
+            -0.0877907683608945,
+            0.9957664983927842
+          ],
+          "plane_d_m": 0.9570505670587769,
+          "perpendicular_origin_to_plane_m": 0.9570505670587769,
+          "vertical_height_above_plane_at_xy_origin_m": 0.961119467870734,
+          "plane_tilt_from_xy_degrees": 5.274008547615127,
+          "median_inlier_residual_m": 0.014660974866178011,
+          "finite_min_z_m": -82.96746063232422
+        },
+        {
+          "record_ns": 1794395292020857392,
+          "accepted": true,
+          "search_points": 39614,
+          "lower_envelope_candidates": 5963,
+          "inliers": 1275,
+          "inlier_fraction": 0.2138185477108838,
+          "occupied_1m_xy_cells": 31,
+          "plane_normal_up": [
+            -0.02854742325881544,
+            -0.08813834869076742,
+            0.9956990891405628
+          ],
+          "plane_d_m": 0.9601229778761455,
+          "perpendicular_origin_to_plane_m": 0.9601229778761455,
+          "vertical_height_above_plane_at_xy_origin_m": 0.9642702181287273,
+          "plane_tilt_from_xy_degrees": 5.315861154165635,
+          "median_inlier_residual_m": 0.014320041467823064,
+          "finite_min_z_m": -175.64181518554688
+        },
+        {
+          "record_ns": 1794395292071025901,
+          "accepted": true,
+          "search_points": 39657,
+          "lower_envelope_candidates": 5961,
+          "inliers": 1239,
+          "inlier_fraction": 0.2078510317060896,
+          "occupied_1m_xy_cells": 33,
+          "plane_normal_up": [
+            -0.0271492619923599,
+            -0.09040228359098196,
+            0.9955352051508803
+          ],
+          "plane_d_m": 0.9615498556676382,
+          "perpendicular_origin_to_plane_m": 0.9615498556676382,
+          "vertical_height_above_plane_at_xy_origin_m": 0.9658622323877623,
+          "plane_tilt_from_xy_degrees": 5.416267474677412,
+          "median_inlier_residual_m": 0.013808582357574872,
+          "finite_min_z_m": -96.5798568725586
+        },
+        {
+          "record_ns": 1794395292121275518,
+          "accepted": true,
+          "search_points": 39690,
+          "lower_envelope_candidates": 5977,
+          "inliers": 1240,
+          "inlier_fraction": 0.20746193742680274,
+          "occupied_1m_xy_cells": 30,
+          "plane_normal_up": [
+            -0.025466186771773435,
+            -0.08539894571370699,
+            0.9960213318008266
+          ],
+          "plane_d_m": 0.950784735615413,
+          "perpendicular_origin_to_plane_m": 0.950784735615413,
+          "vertical_height_above_plane_at_xy_origin_m": 0.9545827034611548,
+          "plane_tilt_from_xy_degrees": 5.112703288498062,
+          "median_inlier_residual_m": 0.013920522457583906,
+          "finite_min_z_m": -171.1969451904297
+        },
+        {
+          "record_ns": 1794395292170887552,
+          "accepted": true,
+          "search_points": 39627,
+          "lower_envelope_candidates": 5969,
+          "inliers": 1291,
+          "inlier_fraction": 0.21628413469592897,
+          "occupied_1m_xy_cells": 30,
+          "plane_normal_up": [
+            -0.025588171925414283,
+            -0.08545149159748378,
+            0.9960136987216996
+          ],
+          "plane_d_m": 0.9550458861853,
+          "perpendicular_origin_to_plane_m": 0.9550458861853,
+          "vertical_height_above_plane_at_xy_origin_m": 0.9588682238116017,
+          "plane_tilt_from_xy_degrees": 5.117608561834368,
+          "median_inlier_residual_m": 0.013963900355593029,
+          "finite_min_z_m": -86.03199005126953
+        },
+        {
+          "record_ns": 1794395292223775186,
+          "accepted": true,
+          "search_points": 39633,
+          "lower_envelope_candidates": 5959,
+          "inliers": 1261,
+          "inlier_fraction": 0.21161268669239805,
+          "occupied_1m_xy_cells": 29,
+          "plane_normal_up": [
+            -0.02477499948128842,
+            -0.08584624230730564,
+            0.9960003122903212
+          ],
+          "plane_d_m": 0.9510797978945599,
+          "perpendicular_origin_to_plane_m": 0.9510797978945599,
+          "vertical_height_above_plane_at_xy_origin_m": 0.954899096073107,
+          "plane_tilt_from_xy_degrees": 5.126199828799483,
+          "median_inlier_residual_m": 0.014115878156323203,
+          "finite_min_z_m": -164.924072265625
+        },
+        {
+          "record_ns": 1794395292272414145,
+          "accepted": true,
+          "search_points": 39686,
+          "lower_envelope_candidates": 5977,
+          "inliers": 1267,
+          "inlier_fraction": 0.21197925380625732,
+          "occupied_1m_xy_cells": 32,
+          "plane_normal_up": [
+            -0.02169231829586517,
+            -0.08955554621367251,
+            0.9957455736629321
+          ],
+          "plane_d_m": 0.9574907537143678,
+          "perpendicular_origin_to_plane_m": 0.9574907537143678,
+          "vertical_height_above_plane_at_xy_origin_m": 0.961581732361771,
+          "plane_tilt_from_xy_degrees": 5.287035512776372,
+          "median_inlier_residual_m": 0.014612192333772978,
+          "finite_min_z_m": -122.3034439086914
+        },
+        {
+          "record_ns": 1794395292322856909,
+          "accepted": true,
+          "search_points": 39682,
+          "lower_envelope_candidates": 5969,
+          "inliers": 1304,
+          "inlier_fraction": 0.21846205394538448,
+          "occupied_1m_xy_cells": 31,
+          "plane_normal_up": [
+            -0.026375732490533134,
+            -0.08696429144670248,
+            0.9958622057035604
+          ],
+          "plane_d_m": 0.9580596879959438,
+          "perpendicular_origin_to_plane_m": 0.9580596879959438,
+          "vertical_height_above_plane_at_xy_origin_m": 0.9620404133311699,
+          "plane_tilt_from_xy_degrees": 5.2140110119575995,
+          "median_inlier_residual_m": 0.014797878794528874,
+          "finite_min_z_m": -133.69573974609375
+        }
+      ],
+      "assumptions": [
+        "XYZ metres, Z approximately up",
+        "Nearby ground 2\u201315m away, -3 <= Z <= -0.2m",
+        "Bottom 15% in populated 1m XY cells, at least 10 points per cell",
+        "Plane inliers within 3cm, tilt <=20 degrees"
+      ],
+      "limits": [
+        "Heuristic support acceptance is not semantic ground validation",
+        "Nearby planes can be platforms or roofs",
+        "No forward/yaw or training-frame calibration",
+        "No input transformation applied"
+      ]
+    },
+    "ground-sensitivity.json": [
+      {
+        "accepted": true,
+        "search_points": 39642,
+        "lower_envelope_candidates": 2032,
+        "lower_envelope_fraction": 0.05,
+        "inliers": 599,
+        "inlier_fraction": 0.2947834645669291,
+        "occupied_1m_xy_cells": 25,
+        "plane_normal_up": [
+          -0.010803018103634774,
+          -0.08366891173039456,
+          0.9964350495690646
+        ],
+        "plane_d_m": 1.0093422075392555,
+        "perpendicular_origin_to_plane_m": 1.0093422075392555,
+        "vertical_height_above_plane_at_xy_origin_m": 1.0129533359708423,
+        "plane_tilt_from_xy_degrees": 4.83942186439362,
+        "median_inlier_residual_m": 0.013255161282809125,
+        "finite_min_z_m": -108.9011001586914
+      },
+      {
+        "accepted": true,
+        "search_points": 39642,
+        "lower_envelope_candidates": 3994,
+        "lower_envelope_fraction": 0.1,
+        "inliers": 961,
+        "inlier_fraction": 0.24061091637456183,
+        "occupied_1m_xy_cells": 26,
+        "plane_normal_up": [
+          -0.025477456947505174,
+          -0.08809487425251683,
+          0.9957862181803488
+        ],
+        "plane_d_m": 0.9753932900247874,
+        "perpendicular_origin_to_plane_m": 0.9753932900247874,
+        "vertical_height_above_plane_at_xy_origin_m": 0.9795207768663172,
+        "plane_tilt_from_xy_degrees": 5.261702298907171,
+        "median_inlier_residual_m": 0.013766220078994529,
+        "finite_min_z_m": -108.9011001586914
+      },
+      {
+        "accepted": true,
+        "search_points": 39642,
+        "lower_envelope_candidates": 5968,
+        "lower_envelope_fraction": 0.15,
+        "inliers": 1273,
+        "inlier_fraction": 0.21330428954423591,
+        "occupied_1m_xy_cells": 33,
+        "plane_normal_up": [
+          -0.025441295418747997,
+          -0.08675165660554662,
+          0.9959050610191764
+        ],
+        "plane_d_m": 0.9574022905847737,
+        "perpendicular_origin_to_plane_m": 0.9574022905847737,
+        "vertical_height_above_plane_at_xy_origin_m": 0.9613389147806918,
+        "plane_tilt_from_xy_degrees": 5.1869213138014505,
+        "median_inlier_residual_m": 0.014131464094844559,
+        "finite_min_z_m": -108.9011001586914
+      },
+      {
+        "accepted": false,
+        "search_points": 39642,
+        "lower_envelope_candidates": 7927,
+        "lower_envelope_fraction": 0.2,
+        "inliers": 1542,
+        "inlier_fraction": 0.19452504099911694,
+        "occupied_1m_xy_cells": 35,
+        "plane_normal_up": [
+          -0.06096565565388609,
+          -0.002974914563171449,
+          0.9981354310483291
+        ],
+        "plane_d_m": 0.8133232959592069,
+        "perpendicular_origin_to_plane_m": 0.8133232959592069,
+        "vertical_height_above_plane_at_xy_origin_m": 0.8148426262205557,
+        "plane_tilt_from_xy_degrees": 3.4994062118814515,
+        "median_inlier_residual_m": 0.014855375415729455,
+        "finite_min_z_m": -108.9011001586914
+      },
+      {
+        "accepted": false,
+        "search_points": 39642,
+        "lower_envelope_candidates": 9901,
+        "lower_envelope_fraction": 0.25,
+        "inliers": 1863,
+        "inlier_fraction": 0.18816281183718817,
+        "occupied_1m_xy_cells": 37,
+        "plane_normal_up": [
+          -0.05980541881822196,
+          -0.0011707099910548968,
+          0.99820936747663
+        ],
+        "plane_d_m": 0.8154445738215389,
+        "perpendicular_origin_to_plane_m": 0.8154445738215389,
+        "vertical_height_above_plane_at_xy_origin_m": 0.8169073546994439,
+        "plane_tilt_from_xy_degrees": 3.4293016691155804,
+        "median_inlier_residual_m": 0.014324231199163484,
+        "finite_min_z_m": -108.9011001586914
+      }
+    ]
+  },
+  "checks": {
+    "launcher_and_lifecycle_tests": 26,
+    "input_audit_controls": 5,
+    "ground_controls": 2,
+    "shell_syntax": "passed",
+    "python_compilation": "passed",
+    "git_diff_check": "passed"
+  },
+  "limits": [
+    "No accepted detection accuracy claim",
+    "Ground estimate is heuristic, sensitive to selection, not mounting calibration",
+    "No original training preprocessing calibration recovered",
+    "No GPU input-memory readback in this audit",
+    "Monitoring includes controlled and interrupted restarts; not a single uninterrupted six-minute run"
+  ],
+  "source_hashes": {
+    "tools/audit_live_ouster_input.py": "23a926b9339c3070ad13fbc03e26d27506318292556d77e4aea828927a2d85ef",
+    "tools/estimate_ouster_ground.py": "c84c98553841820912e8eefc31f3a8f410264c0431f14860939561ee495e39c5",
+    "docker/fastdds_large_cloud.xml": "e827b8e79ea268632fcfca3b729fd2caaecc9e9df54967c28e10f798cb0a0e78"
+  },
+  "memory_observations": [
+    {
+      "file": "memory.jsonl",
+      "elapsed_s": 383.61522126197815,
+      "samples": [
+        {
+          "time_unix_s": 1796069505.782858,
+          "containers": [
+            {
+              "BlockIO": "1.84GB / 0B",
+              "CPUPerc": "23.71%",
+              "Container": "b92ef8747b8429faa63c468c262848570707a244354f856d0151d0a34ca33c10",
+              "ID": "b92ef8747b84",
+              "MemPerc": "1.45%",
+              "MemUsage": "227.8MiB / 15.32GiB",
+              "Name": "pointpillars-ouster-bag",
+              "NetIO": "0B / 0B",
+              "PIDs": "15"
+            },
+            {
+              "BlockIO": "117MB / 81.8MB",
+              "CPUPerc": "74.75%",
+              "Container": "e0003b88dc7a91ade932d24104c40c3e0f9a481761394c50cce7c169f6b35a4e",
+              "ID": "e0003b88dc7a",
+              "MemPerc": "3.85%",
+              "MemUsage": "603.5MiB / 15.32GiB",
+              "Name": "pointpillars",
+              "NetIO": "0B / 0B",
+              "PIDs": "52"
+            }
+          ],
+          "host_memory": {
+            "MemAvailable": "10310684 kB",
+            "SwapFree": "1491824 kB"
+          }
+        },
+        {
+          "time_unix_s": 1796069537.829352,
+          "containers": [
+            {
+              "BlockIO": "5.88GB / 1.19MB",
+              "CPUPerc": "18.59%",
+              "Container": "b92ef8747b8429faa63c468c262848570707a244354f856d0151d0a34ca33c10",
+              "ID": "b92ef8747b84",
+              "MemPerc": "1.45%",
+              "MemUsage": "228MiB / 15.32GiB",
+              "Name": "pointpillars-ouster-bag",
+              "NetIO": "0B / 0B",
+              "PIDs": "15"
+            },
+            {
+              "BlockIO": "117MB / 81.8MB",
+              "CPUPerc": "16.57%",
+              "Container": "e0003b88dc7a91ade932d24104c40c3e0f9a481761394c50cce7c169f6b35a4e",
+              "ID": "e0003b88dc7a",
+              "MemPerc": "3.85%",
+              "MemUsage": "603.8MiB / 15.32GiB",
+              "Name": "pointpillars",
+              "NetIO": "0B / 0B",
+              "PIDs": "52"
+            }
+          ],
+          "host_memory": {
+            "MemAvailable": "10311976 kB",
+            "SwapFree": "1516660 kB"
+          }
+        },
+        {
+          "time_unix_s": 1796069569.8890107,
+          "containers": [
+            {
+              "BlockIO": "9.88GB / 1.19MB",
+              "CPUPerc": "24.37%",
+              "Container": "b92ef8747b8429faa63c468c262848570707a244354f856d0151d0a34ca33c10",
+              "ID": "b92ef8747b84",
+              "MemPerc": "1.46%",
+              "MemUsage": "228.7MiB / 15.32GiB",
+              "Name": "pointpillars-ouster-bag",
+              "NetIO": "0B / 0B",
+              "PIDs": "15"
+            },
+            {
+              "BlockIO": "117MB / 81.8MB",
+              "CPUPerc": "31.22%",
+              "Container": "e0003b88dc7a91ade932d24104c40c3e0f9a481761394c50cce7c169f6b35a4e",
+              "ID": "e0003b88dc7a",
+              "MemPerc": "3.85%",
+              "MemUsage": "604.3MiB / 15.32GiB",
+              "Name": "pointpillars",
+              "NetIO": "0B / 0B",
+              "PIDs": "52"
+            }
+          ],
+          "host_memory": {
+            "MemAvailable": "10209556 kB",
+            "SwapFree": "1622444 kB"
+          }
+        },
+        {
+          "time_unix_s": 1796069601.932346,
+          "containers": [
+            {
+              "BlockIO": "13.9GB / 1.19MB",
+              "CPUPerc": "25.75%",
+              "Container": "b92ef8747b8429faa63c468c262848570707a244354f856d0151d0a34ca33c10",
+              "ID": "b92ef8747b84",
+              "MemPerc": "1.49%",
+              "MemUsage": "234.3MiB / 15.32GiB",
+              "Name": "pointpillars-ouster-bag",
+              "NetIO": "0B / 0B",
+              "PIDs": "15"
+            },
+            {
+              "BlockIO": "133MB / 81.8MB",
+              "CPUPerc": "53.23%",
+              "Container": "e0003b88dc7a91ade932d24104c40c3e0f9a481761394c50cce7c169f6b35a4e",
+              "ID": "e0003b88dc7a",
+              "MemPerc": "3.89%",
+              "MemUsage": "609.9MiB / 15.32GiB",
+              "Name": "pointpillars",
+              "NetIO": "0B / 0B",
+              "PIDs": "52"
+            }
+          ],
+          "host_memory": {
+            "MemAvailable": "10183180 kB",
+            "SwapFree": "1624424 kB"
+          }
+        },
+        {
+          "time_unix_s": 1796069633.9699576,
+          "containers": [
+            {
+              "BlockIO": "17.9GB / 1.19MB",
+              "CPUPerc": "21.82%",
+              "Container": "b92ef8747b8429faa63c468c262848570707a244354f856d0151d0a34ca33c10",
+              "ID": "b92ef8747b84",
+              "MemPerc": "1.50%",
+              "MemUsage": "234.8MiB / 15.32GiB",
+              "Name": "pointpillars-ouster-bag",
+              "NetIO": "0B / 0B",
+              "PIDs": "15"
+            },
+            {
+              "BlockIO": "139MB / 81.9MB",
+              "CPUPerc": "60.74%",
+              "Container": "e0003b88dc7a91ade932d24104c40c3e0f9a481761394c50cce7c169f6b35a4e",
+              "ID": "e0003b88dc7a",
+              "MemPerc": "4.18%",
+              "MemUsage": "656.4MiB / 15.32GiB",
+              "Name": "pointpillars",
+              "NetIO": "0B / 0B",
+              "PIDs": "68"
+            }
+          ],
+          "host_memory": {
+            "MemAvailable": "10274404 kB",
+            "SwapFree": "1627008 kB"
+          }
+        },
+        {
+          "time_unix_s": 1796069666.0275517,
+          "containers": [
+            {
+              "BlockIO": "22GB / 1.19MB",
+              "CPUPerc": "22.64%",
+              "Container": "b92ef8747b8429faa63c468c262848570707a244354f856d0151d0a34ca33c10",
+              "ID": "b92ef8747b84",
+              "MemPerc": "1.49%",
+              "MemUsage": "233.5MiB / 15.32GiB",
+              "Name": "pointpillars-ouster-bag",
+              "NetIO": "0B / 0B",
+              "PIDs": "15"
+            },
+            {
+              "BlockIO": "140MB / 81.9MB",
+              "CPUPerc": "17.92%",
+              "Container": "e0003b88dc7a91ade932d24104c40c3e0f9a481761394c50cce7c169f6b35a4e",
+              "ID": "e0003b88dc7a",
+              "MemPerc": "3.91%",
+              "MemUsage": "613.6MiB / 15.32GiB",
+              "Name": "pointpillars",
+              "NetIO": "0B / 0B",
+              "PIDs": "52"
+            }
+          ],
+          "host_memory": {
+            "MemAvailable": "10186988 kB",
+            "SwapFree": "1627264 kB"
+          }
+        },
+        {
+          "time_unix_s": 1796069698.0737271,
+          "containers": [
+            {
+              "BlockIO": "25.4GB / 1.19MB",
+              "CPUPerc": "21.72%",
+              "Container": "b92ef8747b8429faa63c468c262848570707a244354f856d0151d0a34ca33c10",
+              "ID": "b92ef8747b84",
+              "MemPerc": "1.50%",
+              "MemUsage": "235.8MiB / 15.32GiB",
+              "Name": "pointpillars-ouster-bag",
+              "NetIO": "0B / 0B",
+              "PIDs": "15"
+            },
+            {
+              "BlockIO": "140MB / 81.9MB",
+              "CPUPerc": "60.48%",
+              "Container": "e0003b88dc7a91ade932d24104c40c3e0f9a481761394c50cce7c169f6b35a4e",
+              "ID": "e0003b88dc7a",
+              "MemPerc": "3.91%",
+              "MemUsage": "613.5MiB / 15.32GiB",
+              "Name": "pointpillars",
+              "NetIO": "0B / 0B",
+              "PIDs": "52"
+            }
+          ],
+          "host_memory": {
+            "MemAvailable": "10302064 kB",
+            "SwapFree": "1627548 kB"
+          }
+        },
+        {
+          "time_unix_s": 1796069730.1336164,
+          "containers": [
+            {
+              "BlockIO": "140MB / 81.9MB",
+              "CPUPerc": "5.33%",
+              "Container": "e0003b88dc7a91ade932d24104c40c3e0f9a481761394c50cce7c169f6b35a4e",
+              "ID": "e0003b88dc7a",
+              "MemPerc": "4.19%",
+              "MemUsage": "657.4MiB / 15.32GiB",
+              "Name": "pointpillars",
+              "NetIO": "0B / 0B",
+              "PIDs": "68"
+            },
+            {
+              "BlockIO": "281MB / 0B",
+              "CPUPerc": "20.41%",
+              "Container": "c8921e304b5c8c68d656b691d29e5c77820c7f23a804435e89780db7e4562792",
+              "ID": "c8921e304b5c",
+              "MemPerc": "1.31%",
+              "MemUsage": "205.7MiB / 15.32GiB",
+              "Name": "pointpillars-ouster-bag",
+              "NetIO": "0B / 0B",
+              "PIDs": "18"
+            }
+          ],
+          "host_memory": {
+            "MemAvailable": "10238164 kB",
+            "SwapFree": "1629996 kB"
+          }
+        },
+        {
+          "time_unix_s": 1796069762.1989555,
+          "containers": [
+            {
+              "BlockIO": "4.31GB / 1.19MB",
+              "CPUPerc": "20.70%",
+              "Container": "c8921e304b5c8c68d656b691d29e5c77820c7f23a804435e89780db7e4562792",
+              "ID": "c8921e304b5c",
+              "MemPerc": "1.39%",
+              "MemUsage": "218.3MiB / 15.32GiB",
+              "Name": "pointpillars-ouster-bag",
+              "NetIO": "0B / 0B",
+              "PIDs": "18"
+            },
+            {
+              "BlockIO": "140MB / 81.9MB",
+              "CPUPerc": "17.00%",
+              "Container": "e0003b88dc7a91ade932d24104c40c3e0f9a481761394c50cce7c169f6b35a4e",
+              "ID": "e0003b88dc7a",
+              "MemPerc": "4.19%",
+              "MemUsage": "656.8MiB / 15.32GiB",
+              "Name": "pointpillars",
+              "NetIO": "0B / 0B",
+              "PIDs": "68"
+            }
+          ],
+          "host_memory": {
+            "MemAvailable": "10289200 kB",
+            "SwapFree": "1630884 kB"
+          }
+        },
+        {
+          "time_unix_s": 1796069794.2635896,
+          "containers": [
+            {
+              "BlockIO": "7.96GB / 1.19MB",
+              "CPUPerc": "12.76%",
+              "Container": "c8921e304b5c8c68d656b691d29e5c77820c7f23a804435e89780db7e4562792",
+              "ID": "c8921e304b5c",
+              "MemPerc": "1.39%",
+              "MemUsage": "217.3MiB / 15.32GiB",
+              "Name": "pointpillars-ouster-bag",
+              "NetIO": "0B / 0B",
+              "PIDs": "18"
+            },
+            {
+              "BlockIO": "140MB / 81.9MB",
+              "CPUPerc": "18.18%",
+              "Container": "e0003b88dc7a91ade932d24104c40c3e0f9a481761394c50cce7c169f6b35a4e",
+              "ID": "e0003b88dc7a",
+              "MemPerc": "4.04%",
+              "MemUsage": "633.5MiB / 15.32GiB",
+              "Name": "pointpillars",
+              "NetIO": "0B / 0B",
+              "PIDs": "52"
+            }
+          ],
+          "host_memory": {
+            "MemAvailable": "10303972 kB",
+            "SwapFree": "1631228 kB"
+          }
+        },
+        {
+          "time_unix_s": 1796069826.3148544,
+          "containers": [
+            {
+              "BlockIO": "184MB / 45.1kB",
+              "CPUPerc": "63.00%",
+              "Container": "76012409fb9d053311c09e2d9563b702f551270598fe79a8d88acfbdcb106820",
+              "ID": "76012409fb9d",
+              "MemPerc": "1.77%",
+              "MemUsage": "277.3MiB / 15.32GiB",
+              "Name": "pointpillars",
+              "NetIO": "0B / 0B",
+              "PIDs": "20"
+            }
+          ],
+          "host_memory": {
+            "MemAvailable": "11133964 kB",
+            "SwapFree": "1714300 kB"
+          }
+        },
+        {
+          "time_unix_s": 1796069857.3557122,
+          "containers": [
+            {
+              "BlockIO": "3.29GB / 0B",
+              "CPUPerc": "12.91%",
+              "Container": "5f9d21dd82bd082e2121212883d98d2014c3bf4681a03504aeea33c12d444de7",
+              "ID": "5f9d21dd82bd",
+              "MemPerc": "1.81%",
+              "MemUsage": "283.7MiB / 15.32GiB",
+              "Name": "pointpillars-ouster-bag",
+              "NetIO": "0B / 0B",
+              "PIDs": "18"
+            },
+            {
+              "BlockIO": "285MB / 65.5kB",
+              "CPUPerc": "35.00%",
+              "Container": "76012409fb9d053311c09e2d9563b702f551270598fe79a8d88acfbdcb106820",
+              "ID": "76012409fb9d",
+              "MemPerc": "3.35%",
+              "MemUsage": "524.9MiB / 15.32GiB",
+              "Name": "pointpillars",
+              "NetIO": "0B / 0B",
+              "PIDs": "53"
+            }
+          ],
+          "host_memory": {
+            "MemAvailable": "10111036 kB",
+            "SwapFree": "1714740 kB"
+          }
+        },
+        {
+          "time_unix_s": 1796069889.3980792,
+          "containers": [
+            {
+              "BlockIO": "5.31GB / 1.19MB",
+              "CPUPerc": "11.89%",
+              "Container": "5f9d21dd82bd082e2121212883d98d2014c3bf4681a03504aeea33c12d444de7",
+              "ID": "5f9d21dd82bd",
+              "MemPerc": "1.80%",
+              "MemUsage": "282MiB / 15.32GiB",
+              "Name": "pointpillars-ouster-bag",
+              "NetIO": "0B / 0B",
+              "PIDs": "18"
+            },
+            {
+              "BlockIO": "291MB / 2.47MB",
+              "CPUPerc": "37.04%",
+              "Container": "76012409fb9d053311c09e2d9563b702f551270598fe79a8d88acfbdcb106820",
+              "ID": "76012409fb9d",
+              "MemPerc": "2.61%",
+              "MemUsage": "410.1MiB / 15.32GiB",
+              "Name": "pointpillars",
+              "NetIO": "0B / 0B",
+              "PIDs": "37"
+            }
+          ],
+          "host_memory": {
+            "MemAvailable": "10248352 kB",
+            "SwapFree": "1715188 kB"
+          }
+        }
+      ]
+    },
+    {
+      "file": "shm-monitor.jsonl",
+      "elapsed_s": 382.61395931243896,
+      "samples": [
+        {
+          "time_unix_s": 1796069860.3614433,
+          "containers": [
+            {
+              "BlockIO": "3.54GB / 0B",
+              "CPUPerc": "13.49%",
+              "Container": "5f9d21dd82bd082e2121212883d98d2014c3bf4681a03504aeea33c12d444de7",
+              "ID": "5f9d21dd82bd",
+              "MemPerc": "1.81%",
+              "MemUsage": "283.5MiB / 15.32GiB",
+              "Name": "pointpillars-ouster-bag",
+              "NetIO": "0B / 0B",
+              "PIDs": "18"
+            },
+            {
+              "BlockIO": "285MB / 65.5kB",
+              "CPUPerc": "33.63%",
+              "Container": "76012409fb9d053311c09e2d9563b702f551270598fe79a8d88acfbdcb106820",
+              "ID": "76012409fb9d",
+              "MemPerc": "3.34%",
+              "MemUsage": "524.4MiB / 15.32GiB",
+              "Name": "pointpillars",
+              "NetIO": "0B / 0B",
+              "PIDs": "53"
+            }
+          ],
+          "host_memory": {
+            "MemAvailable": "10212744 kB",
+            "SwapFree": "1714956 kB"
+          }
+        },
+        {
+          "time_unix_s": 1796069891.4065928,
+          "containers": [
+            {
+              "BlockIO": "5.31GB / 1.19MB",
+              "CPUPerc": "11.40%",
+              "Container": "5f9d21dd82bd082e2121212883d98d2014c3bf4681a03504aeea33c12d444de7",
+              "ID": "5f9d21dd82bd",
+              "MemPerc": "1.80%",
+              "MemUsage": "281.7MiB / 15.32GiB",
+              "Name": "pointpillars-ouster-bag",
+              "NetIO": "0B / 0B",
+              "PIDs": "18"
+            },
+            {
+              "BlockIO": "291MB / 2.47MB",
+              "CPUPerc": "35.53%",
+              "Container": "76012409fb9d053311c09e2d9563b702f551270598fe79a8d88acfbdcb106820",
+              "ID": "76012409fb9d",
+              "MemPerc": "2.61%",
+              "MemUsage": "410.1MiB / 15.32GiB",
+              "Name": "pointpillars",
+              "NetIO": "0B / 0B",
+              "PIDs": "37"
+            }
+          ],
+          "host_memory": {
+            "MemAvailable": "10272028 kB",
+            "SwapFree": "1715192 kB"
+          }
+        },
+        {
+          "time_unix_s": 1796069923.4542234,
+          "containers": [
+            {
+              "BlockIO": "7.28GB / 1.19MB",
+              "CPUPerc": "17.97%",
+              "Container": "5f9d21dd82bd082e2121212883d98d2014c3bf4681a03504aeea33c12d444de7",
+              "ID": "5f9d21dd82bd",
+              "MemPerc": "1.80%",
+              "MemUsage": "282.8MiB / 15.32GiB",
+              "Name": "pointpillars-ouster-bag",
+              "NetIO": "0B / 0B",
+              "PIDs": "18"
+            },
+            {
+              "BlockIO": "291MB / 2.47MB",
+              "CPUPerc": "41.06%",
+              "Container": "76012409fb9d053311c09e2d9563b702f551270598fe79a8d88acfbdcb106820",
+              "ID": "76012409fb9d",
+              "MemPerc": "2.61%",
+              "MemUsage": "410.2MiB / 15.32GiB",
+              "Name": "pointpillars",
+              "NetIO": "0B / 0B",
+              "PIDs": "37"
+            }
+          ],
+          "host_memory": {
+            "MemAvailable": "10458476 kB",
+            "SwapFree": "1715724 kB"
+          }
+        },
+        {
+          "time_unix_s": 1796069955.5033891,
+          "containers": [
+            {
+              "BlockIO": "11.3GB / 1.19MB",
+              "CPUPerc": "20.76%",
+              "Container": "5f9d21dd82bd082e2121212883d98d2014c3bf4681a03504aeea33c12d444de7",
+              "ID": "5f9d21dd82bd",
+              "MemPerc": "1.80%",
+              "MemUsage": "283MiB / 15.32GiB",
+              "Name": "pointpillars-ouster-bag",
+              "NetIO": "0B / 0B",
+              "PIDs": "18"
+            },
+            {
+              "BlockIO": "292MB / 2.47MB",
+              "CPUPerc": "42.66%",
+              "Container": "76012409fb9d053311c09e2d9563b702f551270598fe79a8d88acfbdcb106820",
+              "ID": "76012409fb9d",
+              "MemPerc": "3.31%",
+              "MemUsage": "519.3MiB / 15.32GiB",
+              "Name": "pointpillars",
+              "NetIO": "0B / 0B",
+              "PIDs": "52"
+            }
+          ],
+          "host_memory": {
+            "MemAvailable": "10296616 kB",
+            "SwapFree": "1719088 kB"
+          }
+        },
+        {
+          "time_unix_s": 1796069987.5550356,
+          "containers": [
+            {
+              "BlockIO": "15.2GB / 1.19MB",
+              "CPUPerc": "13.05%",
+              "Container": "5f9d21dd82bd082e2121212883d98d2014c3bf4681a03504aeea33c12d444de7",
+              "ID": "5f9d21dd82bd",
+              "MemPerc": "1.80%",
+              "MemUsage": "283.2MiB / 15.32GiB",
+              "Name": "pointpillars-ouster-bag",
+              "NetIO": "0B / 0B",
+              "PIDs": "18"
+            },
+            {
+              "BlockIO": "295MB / 2.47MB",
+              "CPUPerc": "31.81%",
+              "Container": "76012409fb9d053311c09e2d9563b702f551270598fe79a8d88acfbdcb106820",
+              "ID": "76012409fb9d",
+              "MemPerc": "3.77%",
+              "MemUsage": "592.2MiB / 15.32GiB",
+              "Name": "pointpillars",
+              "NetIO": "0B / 0B",
+              "PIDs": "52"
+            }
+          ],
+          "host_memory": {
+            "MemAvailable": "10294440 kB",
+            "SwapFree": "1719300 kB"
+          }
+        },
+        {
+          "time_unix_s": 1796070019.5923882,
+          "containers": [
+            {
+              "BlockIO": "295MB / 2.94MB",
+              "CPUPerc": "1.26%",
+              "Container": "76012409fb9d053311c09e2d9563b702f551270598fe79a8d88acfbdcb106820",
+              "ID": "76012409fb9d",
+              "MemPerc": "4.07%",
+              "MemUsage": "638.1MiB / 15.32GiB",
+              "Name": "pointpillars",
+              "NetIO": "0B / 0B",
+              "PIDs": "67"
+            }
+          ],
+          "host_memory": {
+            "MemAvailable": "10546496 kB",
+            "SwapFree": "1719412 kB"
+          }
+        },
+        {
+          "time_unix_s": 1796070050.6832561,
+          "containers": [
+            {
+              "BlockIO": "6.14MB / 0B",
+              "CPUPerc": "13.46%",
+              "Container": "845a67a989a72837c17be261d5acb890e52f6447f3e0fbc71f9c9f01e214f6e7",
+              "ID": "845a67a989a7",
+              "MemPerc": "1.80%",
+              "MemUsage": "282.7MiB / 15.32GiB",
+              "Name": "pointpillars-ouster-bag",
+              "NetIO": "0B / 0B",
+              "PIDs": "18"
+            },
+            {
+              "BlockIO": "295MB / 2.98MB",
+              "CPUPerc": "53.72%",
+              "Container": "76012409fb9d053311c09e2d9563b702f551270598fe79a8d88acfbdcb106820",
+              "ID": "76012409fb9d",
+              "MemPerc": "4.09%",
+              "MemUsage": "642.5MiB / 15.32GiB",
+              "Name": "pointpillars",
+              "NetIO": "0B / 0B",
+              "PIDs": "67"
+            }
+          ],
+          "host_memory": {
+            "MemAvailable": "10011984 kB",
+            "SwapFree": "1719824 kB"
+          }
+        },
+        {
+          "time_unix_s": 1796070082.744068,
+          "containers": [
+            {
+              "BlockIO": "2.17GB / 1.19MB",
+              "CPUPerc": "21.81%",
+              "Container": "845a67a989a72837c17be261d5acb890e52f6447f3e0fbc71f9c9f01e214f6e7",
+              "ID": "845a67a989a7",
+              "MemPerc": "1.80%",
+              "MemUsage": "283MiB / 15.32GiB",
+              "Name": "pointpillars-ouster-bag",
+              "NetIO": "0B / 0B",
+              "PIDs": "18"
+            },
+            {
+              "BlockIO": "295MB / 2.98MB",
+              "CPUPerc": "67.55%",
+              "Container": "76012409fb9d053311c09e2d9563b702f551270598fe79a8d88acfbdcb106820",
+              "ID": "76012409fb9d",
+              "MemPerc": "4.09%",
+              "MemUsage": "642.3MiB / 15.32GiB",
+              "Name": "pointpillars",
+              "NetIO": "0B / 0B",
+              "PIDs": "67"
+            }
+          ],
+          "host_memory": {
+            "MemAvailable": "10043944 kB",
+            "SwapFree": "1720444 kB"
+          }
+        },
+        {
+          "time_unix_s": 1796070114.793425,
+          "containers": [
+            {
+              "BlockIO": "5.64GB / 1.19MB",
+              "CPUPerc": "23.16%",
+              "Container": "845a67a989a72837c17be261d5acb890e52f6447f3e0fbc71f9c9f01e214f6e7",
+              "ID": "845a67a989a7",
+              "MemPerc": "1.81%",
+              "MemUsage": "283.4MiB / 15.32GiB",
+              "Name": "pointpillars-ouster-bag",
+              "NetIO": "0B / 0B",
+              "PIDs": "18"
+            },
+            {
+              "BlockIO": "296MB / 2.98MB",
+              "CPUPerc": "56.75%",
+              "Container": "76012409fb9d053311c09e2d9563b702f551270598fe79a8d88acfbdcb106820",
+              "ID": "76012409fb9d",
+              "MemPerc": "4.11%",
+              "MemUsage": "644.2MiB / 15.32GiB",
+              "Name": "pointpillars",
+              "NetIO": "0B / 0B",
+              "PIDs": "67"
+            }
+          ],
+          "host_memory": {
+            "MemAvailable": "9625420 kB",
+            "SwapFree": "2039416 kB"
+          }
+        },
+        {
+          "time_unix_s": 1796070146.8426225,
+          "containers": [
+            {
+              "BlockIO": "9.68GB / 1.19MB",
+              "CPUPerc": "15.07%",
+              "Container": "845a67a989a72837c17be261d5acb890e52f6447f3e0fbc71f9c9f01e214f6e7",
+              "ID": "845a67a989a7",
+              "MemPerc": "1.80%",
+              "MemUsage": "283.1MiB / 15.32GiB",
+              "Name": "pointpillars-ouster-bag",
+              "NetIO": "0B / 0B",
+              "PIDs": "18"
+            },
+            {
+              "BlockIO": "296MB / 3.03MB",
+              "CPUPerc": "48.19%",
+              "Container": "76012409fb9d053311c09e2d9563b702f551270598fe79a8d88acfbdcb106820",
+              "ID": "76012409fb9d",
+              "MemPerc": "4.11%",
+              "MemUsage": "644.5MiB / 15.32GiB",
+              "Name": "pointpillars",
+              "NetIO": "0B / 0B",
+              "PIDs": "67"
+            }
+          ],
+          "host_memory": {
+            "MemAvailable": "9694376 kB",
+            "SwapFree": "2072716 kB"
+          }
+        },
+        {
+          "time_unix_s": 1796070178.8859673,
+          "containers": [
+            {
+              "BlockIO": "838MB / 0B",
+              "CPUPerc": "19.95%",
+              "Container": "928e15b61e5be5f0961abc163e01b646e9b4dd58088b7c4c346f6ef6fcadc6b1",
+              "ID": "928e15b61e5b",
+              "MemPerc": "1.81%",
+              "MemUsage": "284.3MiB / 15.32GiB",
+              "Name": "pointpillars-ouster-bag",
+              "NetIO": "0B / 0B",
+              "PIDs": "18"
+            },
+            {
+              "BlockIO": "296MB / 3.04MB",
+              "CPUPerc": "40.05%",
+              "Container": "76012409fb9d053311c09e2d9563b702f551270598fe79a8d88acfbdcb106820",
+              "ID": "76012409fb9d",
+              "MemPerc": "3.35%",
+              "MemUsage": "524.9MiB / 15.32GiB",
+              "Name": "pointpillars",
+              "NetIO": "0B / 0B",
+              "PIDs": "52"
+            }
+          ],
+          "host_memory": {
+            "MemAvailable": "9847636 kB",
+            "SwapFree": "2074660 kB"
+          }
+        },
+        {
+          "time_unix_s": 1796070210.9308844,
+          "containers": [
+            {
+              "BlockIO": "5GB / 1.19MB",
+              "CPUPerc": "20.95%",
+              "Container": "928e15b61e5be5f0961abc163e01b646e9b4dd58088b7c4c346f6ef6fcadc6b1",
+              "ID": "928e15b61e5b",
+              "MemPerc": "1.80%",
+              "MemUsage": "282.6MiB / 15.32GiB",
+              "Name": "pointpillars-ouster-bag",
+              "NetIO": "0B / 0B",
+              "PIDs": "18"
+            },
+            {
+              "BlockIO": "296MB / 3.04MB",
+              "CPUPerc": "41.85%",
+              "Container": "76012409fb9d053311c09e2d9563b702f551270598fe79a8d88acfbdcb106820",
+              "ID": "76012409fb9d",
+              "MemPerc": "3.35%",
+              "MemUsage": "525.4MiB / 15.32GiB",
+              "Name": "pointpillars",
+              "NetIO": "0B / 0B",
+              "PIDs": "52"
+            }
+          ],
+          "host_memory": {
+            "MemAvailable": "9857836 kB",
+            "SwapFree": "2074860 kB"
+          }
+        },
+        {
+          "time_unix_s": 1796070242.9754026,
+          "containers": [
+            {
+              "BlockIO": "9.04GB / 1.19MB",
+              "CPUPerc": "16.50%",
+              "Container": "928e15b61e5be5f0961abc163e01b646e9b4dd58088b7c4c346f6ef6fcadc6b1",
+              "ID": "928e15b61e5b",
+              "MemPerc": "1.80%",
+              "MemUsage": "282.7MiB / 15.32GiB",
+              "Name": "pointpillars-ouster-bag",
+              "NetIO": "0B / 0B",
+              "PIDs": "18"
+            },
+            {
+              "BlockIO": "296MB / 3.04MB",
+              "CPUPerc": "34.30%",
+              "Container": "76012409fb9d053311c09e2d9563b702f551270598fe79a8d88acfbdcb106820",
+              "ID": "76012409fb9d",
+              "MemPerc": "3.35%",
+              "MemUsage": "525.6MiB / 15.32GiB",
+              "Name": "pointpillars",
+              "NetIO": "0B / 0B",
+              "PIDs": "52"
+            }
+          ],
+          "host_memory": {
+            "MemAvailable": "9746248 kB",
+            "SwapFree": "2074996 kB"
+          }
+        }
+      ]
+    },
+    {
+      "file": "continuous-monitor.jsonl",
+      "elapsed_s": 342.46249175071716,
+      "samples": [
+        {
+          "time_unix_s": 1796070291.142285,
+          "containers": [
+            {
+              "BlockIO": "14.8GB / 1.19MB",
+              "CPUPerc": "18.32%",
+              "Container": "928e15b61e5be5f0961abc163e01b646e9b4dd58088b7c4c346f6ef6fcadc6b1",
+              "ID": "928e15b61e5b",
+              "MemPerc": "1.80%",
+              "MemUsage": "282.6MiB / 15.32GiB",
+              "Name": "pointpillars-ouster-bag",
+              "NetIO": "0B / 0B",
+              "PIDs": "18"
+            },
+            {
+              "BlockIO": "296MB / 3.05MB",
+              "CPUPerc": "39.24%",
+              "Container": "76012409fb9d053311c09e2d9563b702f551270598fe79a8d88acfbdcb106820",
+              "ID": "76012409fb9d",
+              "MemPerc": "4.08%",
+              "MemUsage": "639.8MiB / 15.32GiB",
+              "Name": "pointpillars",
+              "NetIO": "0B / 0B",
+              "PIDs": "68"
+            }
+          ],
+          "host_memory": {
+            "MemAvailable": "9742564 kB",
+            "SwapFree": "2076640 kB"
+          }
+        },
+        {
+          "time_unix_s": 1796070323.1775546,
+          "containers": [
+            {
+              "BlockIO": "18.5GB / 1.19MB",
+              "CPUPerc": "15.62%",
+              "Container": "928e15b61e5be5f0961abc163e01b646e9b4dd58088b7c4c346f6ef6fcadc6b1",
+              "ID": "928e15b61e5b",
+              "MemPerc": "1.81%",
+              "MemUsage": "283.4MiB / 15.32GiB",
+              "Name": "pointpillars-ouster-bag",
+              "NetIO": "0B / 0B",
+              "PIDs": "18"
+            },
+            {
+              "BlockIO": "296MB / 3.05MB",
+              "CPUPerc": "35.27%",
+              "Container": "76012409fb9d053311c09e2d9563b702f551270598fe79a8d88acfbdcb106820",
+              "ID": "76012409fb9d",
+              "MemPerc": "4.07%",
+              "MemUsage": "639MiB / 15.32GiB",
+              "Name": "pointpillars",
+              "NetIO": "0B / 0B",
+              "PIDs": "68"
+            }
+          ],
+          "host_memory": {
+            "MemAvailable": "9792008 kB",
+            "SwapFree": "2076804 kB"
+          }
+        },
+        {
+          "time_unix_s": 1796070355.2276123,
+          "containers": [
+            {
+              "BlockIO": "22.6GB / 1.19MB",
+              "CPUPerc": "18.05%",
+              "Container": "928e15b61e5be5f0961abc163e01b646e9b4dd58088b7c4c346f6ef6fcadc6b1",
+              "ID": "928e15b61e5b",
+              "MemPerc": "1.80%",
+              "MemUsage": "283MiB / 15.32GiB",
+              "Name": "pointpillars-ouster-bag",
+              "NetIO": "0B / 0B",
+              "PIDs": "18"
+            },
+            {
+              "BlockIO": "296MB / 3.05MB",
+              "CPUPerc": "47.50%",
+              "Container": "76012409fb9d053311c09e2d9563b702f551270598fe79a8d88acfbdcb106820",
+              "ID": "76012409fb9d",
+              "MemPerc": "4.07%",
+              "MemUsage": "638.3MiB / 15.32GiB",
+              "Name": "pointpillars",
+              "NetIO": "0B / 0B",
+              "PIDs": "68"
+            }
+          ],
+          "host_memory": {
+            "MemAvailable": "9747488 kB",
+            "SwapFree": "2077164 kB"
+          }
+        },
+        {
+          "time_unix_s": 1796070387.2811668,
+          "containers": [
+            {
+              "BlockIO": "26.6GB / 1.19MB",
+              "CPUPerc": "22.00%",
+              "Container": "928e15b61e5be5f0961abc163e01b646e9b4dd58088b7c4c346f6ef6fcadc6b1",
+              "ID": "928e15b61e5b",
+              "MemPerc": "1.80%",
+              "MemUsage": "282.7MiB / 15.32GiB",
+              "Name": "pointpillars-ouster-bag",
+              "NetIO": "0B / 0B",
+              "PIDs": "18"
+            },
+            {
+              "BlockIO": "296MB / 3.05MB",
+              "CPUPerc": "44.60%",
+              "Container": "76012409fb9d053311c09e2d9563b702f551270598fe79a8d88acfbdcb106820",
+              "ID": "76012409fb9d",
+              "MemPerc": "4.07%",
+              "MemUsage": "638.8MiB / 15.32GiB",
+              "Name": "pointpillars",
+              "NetIO": "0B / 0B",
+              "PIDs": "68"
+            }
+          ],
+          "host_memory": {
+            "MemAvailable": "9901328 kB",
+            "SwapFree": "2081864 kB"
+          }
+        },
+        {
+          "time_unix_s": 1796070419.3233244,
+          "containers": [
+            {
+              "BlockIO": "30.3GB / 1.19MB",
+              "CPUPerc": "20.02%",
+              "Container": "928e15b61e5be5f0961abc163e01b646e9b4dd58088b7c4c346f6ef6fcadc6b1",
+              "ID": "928e15b61e5b",
+              "MemPerc": "1.81%",
+              "MemUsage": "283.9MiB / 15.32GiB",
+              "Name": "pointpillars-ouster-bag",
+              "NetIO": "0B / 0B",
+              "PIDs": "18"
+            },
+            {
+              "BlockIO": "296MB / 3.05MB",
+              "CPUPerc": "37.39%",
+              "Container": "76012409fb9d053311c09e2d9563b702f551270598fe79a8d88acfbdcb106820",
+              "ID": "76012409fb9d",
+              "MemPerc": "4.07%",
+              "MemUsage": "638.9MiB / 15.32GiB",
+              "Name": "pointpillars",
+              "NetIO": "0B / 0B",
+              "PIDs": "68"
+            }
+          ],
+          "host_memory": {
+            "MemAvailable": "9779832 kB",
+            "SwapFree": "2082432 kB"
+          }
+        },
+        {
+          "time_unix_s": 1796070451.3697364,
+          "containers": [],
+          "host_memory": {
+            "MemAvailable": "10693780 kB",
+            "SwapFree": "2097860 kB"
+          }
+        },
+        {
+          "time_unix_s": 1796070481.408008,
+          "containers": [],
+          "host_memory": {
+            "MemAvailable": "10661772 kB",
+            "SwapFree": "2098808 kB"
+          }
+        },
+        {
+          "time_unix_s": 1796070511.4372952,
+          "containers": [],
+          "host_memory": {
+            "MemAvailable": "10678348 kB",
+            "SwapFree": "2098992 kB"
+          }
+        },
+        {
+          "time_unix_s": 1796070541.4818647,
+          "containers": [],
+          "host_memory": {
+            "MemAvailable": "10687820 kB",
+            "SwapFree": "2099208 kB"
+          }
+        },
+        {
+          "time_unix_s": 1796070571.5138202,
+          "containers": [],
+          "host_memory": {
+            "MemAvailable": "10731668 kB",
+            "SwapFree": "2099216 kB"
+          }
+        },
+        {
+          "time_unix_s": 1796070601.558001,
+          "containers": [
+            {
+              "BlockIO": "3.65GB / 0B",
+              "CPUPerc": "18.57%",
+              "Container": "b0fb01cbaa28fed0902609b02ea1e9acf7036354aa5c4238691f5cc73efd806a",
+              "ID": "b0fb01cbaa28",
+              "MemPerc": "1.81%",
+              "MemUsage": "284.5MiB / 15.32GiB",
+              "Name": "pointpillars-ouster-bag",
+              "NetIO": "0B / 0B",
+              "PIDs": "18"
+            },
+            {
+              "BlockIO": "93.9MB / 57.3kB",
+              "CPUPerc": "35.54%",
+              "Container": "ffd8c7776db7bb3e72677e02242ae8b889cdf26b4eec15330f8c6a6e11b76500",
+              "ID": "ffd8c7776db7",
+              "MemPerc": "2.50%",
+              "MemUsage": "392.1MiB / 15.32GiB",
+              "Name": "pointpillars",
+              "NetIO": "0B / 0B",
+              "PIDs": "37"
+            }
+          ],
+          "host_memory": {
+            "MemAvailable": "10003708 kB",
+            "SwapFree": "1962588 kB"
+          }
+        },
+        {
+          "time_unix_s": 1796070633.6047769,
+          "containers": [
+            {
+              "BlockIO": "7.53GB / 1.19MB",
+              "CPUPerc": "14.25%",
+              "Container": "b0fb01cbaa28fed0902609b02ea1e9acf7036354aa5c4238691f5cc73efd806a",
+              "ID": "b0fb01cbaa28",
+              "MemPerc": "1.80%",
+              "MemUsage": "283.1MiB / 15.32GiB",
+              "Name": "pointpillars-ouster-bag",
+              "NetIO": "0B / 0B",
+              "PIDs": "18"
+            },
+            {
+              "BlockIO": "112MB / 65.5kB",
+              "CPUPerc": "33.15%",
+              "Container": "ffd8c7776db7bb3e72677e02242ae8b889cdf26b4eec15330f8c6a6e11b76500",
+              "ID": "ffd8c7776db7",
+              "MemPerc": "3.28%",
+              "MemUsage": "515MiB / 15.32GiB",
+              "Name": "pointpillars",
+              "NetIO": "0B / 0B",
+              "PIDs": "53"
+            }
+          ],
+          "host_memory": {
+            "MemAvailable": "9916216 kB",
+            "SwapFree": "1962936 kB"
+          }
+        }
+      ]
+    }
+  ],
+  "cadence_samples": {
+    "shm-bbox-hz.txt": "average rate: 19.933\n\tmin: 0.045s max: 0.058s std dev: 0.00314s window: 22\naverage rate: 20.003\n\tmin: 0.044s max: 0.058s std dev: 0.00283s window: 43\naverage rate: 20.026\n\tmin: 0.044s max: 0.058s std dev: 0.00255s window: 64\naverage rate: 20.028\n\tmin: 0.044s max: 0.058s std dev: 0.00262s window: 85\naverage rate: 20.018\n\tmin: 0.044s max: 0.058s std dev: 0.00264s window: 105\naverage rate: 20.002\n\tmin: 0.044s max: 0.058s std dev: 0.00261s window: 125\naverage rate: 20.020\n\tmin: 0.044s max: 0.058s std dev: 0.00250s window: 146\naverage rate: 20.022\n\tmin: 0.044s max: 0.058s std dev: 0.00235s window: 167\naverage rate: 20.016\n\tmin: 0.044s max: 0.058s std dev: 0.00233s window: 187\naverage rate: 20.019\n\tmin: 0.040s max: 0.061s std dev: 0.00246s window: 208\naverage rate: 20.017\n\tmin: 0.040s max: 0.061s std dev: 0.00243s window: 228\naverage rate: 20.018\n\tmin: 0.040s max: 0.061s std dev: 0.00236s window: 249\naverage rate: 20.017\n\tmin: 0.040s max: 0.061s std dev: 0.00231s window: 269\naverage rate: 20.021\n\tmin: 0.040s max: 0.061s std dev: 0.00226s window: 290\naverage rate: 20.017\n\tmin: 0.040s max: 0.061s std dev: 0.00228s window: 310\naverage rate: 20.017\n\tmin: 0.040s max: 0.061s std dev: 0.00236s window: 331\naverage rate: 20.015\n\tmin: 0.040s max: 0.061s std dev: 0.00238s window: 352\naverage rate: 20.016\n\tmin: 0.040s max: 0.061s std dev: 0.00237s window: 373\naverage rate: 20.016\n\tmin: 0.040s max: 0.061s std dev: 0.00237s window: 394\naverage rate: 20.019\n\tmin: 0.040s max: 0.061s std dev: 0.00236s window: 415\naverage rate: 20.018\n\tmin: 0.040s max: 0.061s std dev: 0.00239s window: 436\naverage rate: 20.015\n\tmin: 0.040s max: 0.061s std dev: 0.00236s window: 456\naverage rate: 20.018\n\tmin: 0.040s max: 0.061s std dev: 0.00235s window: 477\n",
+    "detached-bbox-hz.txt": "average rate: 19.960\n\tmin: 0.044s max: 0.055s std dev: 0.00310s window: 21\naverage rate: 19.946\n\tmin: 0.044s max: 0.055s std dev: 0.00256s window: 41\naverage rate: 20.024\n\tmin: 0.044s max: 0.056s std dev: 0.00275s window: 62\naverage rate: 20.018\n\tmin: 0.040s max: 0.056s std dev: 0.00292s window: 82\naverage rate: 19.998\n\tmin: 0.040s max: 0.059s std dev: 0.00307s window: 102\naverage rate: 20.007\n\tmin: 0.040s max: 0.060s std dev: 0.00317s window: 123\naverage rate: 20.027\n\tmin: 0.040s max: 0.060s std dev: 0.00315s window: 144\naverage rate: 20.016\n\tmin: 0.040s max: 0.060s std dev: 0.00307s window: 165\naverage rate: 20.030\n\tmin: 0.040s max: 0.060s std dev: 0.00297s window: 186\naverage rate: 20.019\n\tmin: 0.040s max: 0.060s std dev: 0.00303s window: 206\naverage rate: 20.027\n\tmin: 0.040s max: 0.060s std dev: 0.00298s window: 227\naverage rate: 20.022\n\tmin: 0.040s max: 0.060s std dev: 0.00292s window: 247\naverage rate: 20.025\n\tmin: 0.040s max: 0.060s std dev: 0.00287s window: 268\naverage rate: 20.020\n\tmin: 0.040s max: 0.060s std dev: 0.00285s window: 288\naverage rate: 20.025\n\tmin: 0.040s max: 0.060s std dev: 0.00292s window: 309\naverage rate: 20.028\n\tmin: 0.040s max: 0.060s std dev: 0.00296s window: 330\naverage rate: 20.027\n\tmin: 0.040s max: 0.060s std dev: 0.00290s window: 350\naverage rate: 20.022\n\tmin: 0.040s max: 0.060s std dev: 0.00291s window: 370\naverage rate: 20.024\n\tmin: 0.040s max: 0.060s std dev: 0.00295s window: 391\naverage rate: 20.031\n\tmin: 0.040s max: 0.060s std dev: 0.00289s window: 412\naverage rate: 20.030\n\tmin: 0.040s max: 0.060s std dev: 0.00283s window: 432\naverage rate: 20.028\n\tmin: 0.040s max: 0.060s std dev: 0.00279s window: 452\naverage rate: 20.026\n\tmin: 0.040s max: 0.060s std dev: 0.00274s window: 472\naverage rate: 20.023\n\tmin: 0.040s max: 0.060s std dev: 0.00271s window: 492\naverage rate: 20.027\n\tmin: 0.040s max: 0.060s std dev: 0.00272s window: 513\naverage rate: 20.024\n\tmin: 0.040s max: 0.060s std dev: 0.00269s window: 533\naverage rate: 20.026\n\tmin: 0.040s max: 0.060s std dev: 0.00267s window: 554\naverage rate: 20.024\n\tmin: 0.040s max: 0.060s std dev: 0.00267s window: 574\n",
+    "sustained-bbox-hz.txt": "average rate: 20.056\n\tmin: 0.045s max: 0.055s std dev: 0.00218s window: 22\naverage rate: 20.076\n\tmin: 0.045s max: 0.055s std dev: 0.00191s window: 43\naverage rate: 20.031\n\tmin: 0.045s max: 0.056s std dev: 0.00219s window: 63\naverage rate: 20.024\n\tmin: 0.044s max: 0.057s std dev: 0.00253s window: 84\naverage rate: 20.020\n\tmin: 0.044s max: 0.057s std dev: 0.00243s window: 105\naverage rate: 20.025\n\tmin: 0.044s max: 0.057s std dev: 0.00232s window: 126\naverage rate: 20.022\n\tmin: 0.044s max: 0.057s std dev: 0.00235s window: 147\naverage rate: 20.025\n\tmin: 0.044s max: 0.057s std dev: 0.00237s window: 168\naverage rate: 20.014\n\tmin: 0.043s max: 0.057s std dev: 0.00245s window: 188\naverage rate: 20.031\n\tmin: 0.043s max: 0.057s std dev: 0.00248s window: 209\naverage rate: 20.020\n\tmin: 0.042s max: 0.057s std dev: 0.00257s window: 229\naverage rate: 20.022\n\tmin: 0.042s max: 0.057s std dev: 0.00252s window: 250\naverage rate: 20.021\n\tmin: 0.042s max: 0.057s std dev: 0.00255s window: 271\naverage rate: 20.029\n\tmin: 0.042s max: 0.058s std dev: 0.00261s window: 292\naverage rate: 20.027\n\tmin: 0.042s max: 0.058s std dev: 0.00262s window: 312\naverage rate: 20.023\n\tmin: 0.042s max: 0.058s std dev: 0.00267s window: 333\naverage rate: 20.025\n\tmin: 0.041s max: 0.058s std dev: 0.00271s window: 354\naverage rate: 20.030\n\tmin: 0.041s max: 0.058s std dev: 0.00272s window: 375\naverage rate: 20.027\n\tmin: 0.041s max: 0.058s std dev: 0.00277s window: 395\naverage rate: 20.027\n\tmin: 0.040s max: 0.058s std dev: 0.00284s window: 416\naverage rate: 20.024\n\tmin: 0.040s max: 0.058s std dev: 0.00291s window: 436\naverage rate: 20.030\n\tmin: 0.040s max: 0.058s std dev: 0.00294s window: 457\naverage rate: 20.029\n\tmin: 0.040s max: 0.058s std dev: 0.00292s window: 478\naverage rate: 19.898\n\tmin: 0.036s max: 0.218s std dev: 0.00814s window: 495\naverage rate: 19.904\n\tmin: 0.036s max: 0.218s std dev: 0.00802s window: 516\naverage rate: 19.905\n\tmin: 0.036s max: 0.218s std dev: 0.00791s window: 536\naverage rate: 19.911\n\tmin: 0.036s max: 0.218s std dev: 0.00779s window: 557\naverage rate: 19.922\n\tmin: 0.036s max: 0.218s std dev: 0.00767s window: 578\naverage rate: 19.925\n\tmin: 0.036s max: 0.218s std dev: 0.00755s window: 599\naverage rate: 19.928\n\tmin: 0.036s max: 0.218s std dev: 0.00743s window: 620\naverage rate: 19.929\n\tmin: 0.036s max: 0.218s std dev: 0.00732s window: 640\naverage rate: 19.934\n\tmin: 0.036s max: 0.218s std dev: 0.00721s window: 661\naverage rate: 19.938\n\tmin: 0.036s max: 0.218s std dev: 0.00710s window: 682\naverage rate: 19.939\n\tmin: 0.036s max: 0.218s std dev: 0.00700s window: 702\naverage rate: 19.940\n\tmin: 0.036s max: 0.218s std dev: 0.00691s window: 722\naverage rate: 19.944\n\tmin: 0.036s max: 0.218s std dev: 0.00681s window: 743\naverage rate: 19.947\n\tmin: 0.036s max: 0.218s std dev: 0.00673s window: 764\naverage rate: 19.948\n\tmin: 0.036s max: 0.218s std dev: 0.00667s window: 784\naverage rate: 19.948\n\tmin: 0.036s max: 0.218s std dev: 0.00660s window: 804\naverage rate: 19.952\n\tmin: 0.036s max: 0.218s std dev: 0.00652s window: 825\naverage rate: 19.953\n\tmin: 0.036s max: 0.218s std dev: 0.00645s window: 845\naverage rate: 19.955\n\tmin: 0.036s max: 0.218s std dev: 0.00637s window: 866\naverage rate: 19.955\n\tmin: 0.036s max: 0.218s std dev: 0.00631s window: 886\naverage rate: 19.956\n\tmin: 0.036s max: 0.218s std dev: 0.00624s window: 907\naverage rate: 19.958\n\tmin: 0.036s max: 0.218s std dev: 0.00619s window: 928\naverage rate: 19.960\n\tmin: 0.036s max: 0.218s std dev: 0.00613s window: 949\naverage rate: 19.960\n\tmin: 0.036s max: 0.218s std dev: 0.00608s window: 969\naverage rate: 19.962\n\tmin: 0.036s max: 0.218s std dev: 0.00603s window: 990\naverage rate: 19.962\n\tmin: 0.036s max: 0.218s std dev: 0.00598s window: 1010\naverage rate: 19.964\n\tmin: 0.036s max: 0.218s std dev: 0.00593s window: 1031\naverage rate: 19.964\n\tmin: 0.036s max: 0.218s std dev: 0.00587s window: 1051\naverage rate: 19.965\n\tmin: 0.036s max: 0.218s std dev: 0.00585s window: 1072\naverage rate: 19.968\n\tmin: 0.036s max: 0.218s std dev: 0.00581s window: 1093\naverage rate: 19.969\n\tmin: 0.036s max: 0.218s std dev: 0.00577s window: 1114\naverage rate: 19.968\n\tmin: 0.036s max: 0.218s std dev: 0.00575s window: 1135\naverage rate: 19.968\n\tmin: 0.036s max: 0.218s std dev: 0.00571s window: 1155\naverage rate: 19.971\n\tmin: 0.036s max: 0.218s std dev: 0.00569s window: 1176\naverage rate: 19.975\n\tmin: 0.036s max: 0.218s std dev: 0.00568s window: 1197\naverage rate: 19.975\n\tmin: 0.036s max: 0.218s std dev: 0.00564s window: 1217\naverage rate: 19.974\n\tmin: 0.036s max: 0.218s std dev: 0.00561s window: 1237\naverage rate: 19.974\n\tmin: 0.036s max: 0.218s std dev: 0.00558s window: 1257\naverage rate: 19.974\n\tmin: 0.036s max: 0.218s std dev: 0.00556s window: 1278\naverage rate: 19.975\n\tmin: 0.036s max: 0.218s std dev: 0.00553s window: 1299\naverage rate: 19.975\n\tmin: 0.036s max: 0.218s std dev: 0.00549s window: 1319\naverage rate: 19.977\n\tmin: 0.036s max: 0.218s std dev: 0.00546s window: 1340\naverage rate: 19.979\n\tmin: 0.036s max: 0.218s std dev: 0.00543s window: 1361\naverage rate: 19.979\n\tmin: 0.036s max: 0.218s std dev: 0.00540s window: 1382\naverage rate: 19.979\n\tmin: 0.036s max: 0.218s std dev: 0.00537s window: 1403\naverage rate: 19.980\n\tmin: 0.036s max: 0.218s std dev: 0.00534s window: 1424\naverage rate: 19.982\n\tmin: 0.036s max: 0.218s std dev: 0.00532s window: 1445\naverage rate: 19.983\n\tmin: 0.036s max: 0.218s std dev: 0.00529s window: 1466\naverage rate: 19.983\n\tmin: 0.036s max: 0.218s std dev: 0.00526s window: 1486\naverage rate: 19.983\n\tmin: 0.036s max: 0.218s std dev: 0.00523s window: 1507\naverage rate: 19.985\n\tmin: 0.036s max: 0.218s std dev: 0.00520s window: 1528\naverage rate: 19.985\n\tmin: 0.036s max: 0.218s std dev: 0.00517s window: 1548\naverage rate: 19.985\n\tmin: 0.036s max: 0.218s std dev: 0.00514s window: 1568\naverage rate: 19.984\n\tmin: 0.036s max: 0.218s std dev: 0.00511s window: 1588\naverage rate: 19.987\n\tmin: 0.036s max: 0.218s std dev: 0.00508s window: 1609\naverage rate: 19.987\n\tmin: 0.036s max: 0.218s std dev: 0.00505s window: 1630\naverage rate: 19.988\n\tmin: 0.036s max: 0.218s std dev: 0.00502s window: 1651\naverage rate: 19.988\n\tmin: 0.036s max: 0.218s std dev: 0.00499s window: 1671\naverage rate: 19.988\n\tmin: 0.036s max: 0.218s std dev: 0.00497s window: 1692\naverage rate: 19.988\n\tmin: 0.036s max: 0.218s std dev: 0.00495s window: 1713\naverage rate: 19.989\n\tmin: 0.036s max: 0.218s std dev: 0.00493s window: 1734\naverage rate: 19.989\n\tmin: 0.036s max: 0.218s std dev: 0.00490s window: 1754\naverage rate: 19.989\n\tmin: 0.036s max: 0.218s std dev: 0.00488s window: 1774\naverage rate: 19.989\n\tmin: 0.036s max: 0.218s std dev: 0.00487s window: 1795\naverage rate: 19.990\n\tmin: 0.036s max: 0.218s std dev: 0.00485s window: 1816\naverage rate: 19.989\n\tmin: 0.036s max: 0.218s std dev: 0.00483s window: 1836\naverage rate: 19.990\n\tmin: 0.036s max: 0.218s std dev: 0.00481s window: 1857\naverage rate: 19.991\n\tmin: 0.036s max: 0.218s std dev: 0.00479s window: 1878\naverage rate: 19.991\n\tmin: 0.036s max: 0.218s std dev: 0.00478s window: 1898\naverage rate: 19.990\n\tmin: 0.036s max: 0.218s std dev: 0.00476s window: 1918\naverage rate: 19.991\n\tmin: 0.036s max: 0.218s std dev: 0.00474s window: 1939\naverage rate: 19.992\n\tmin: 0.036s max: 0.218s std dev: 0.00473s window: 1960\naverage rate: 19.992\n\tmin: 0.036s max: 0.218s std dev: 0.00471s window: 1980\naverage rate: 19.993\n\tmin: 0.036s max: 0.218s std dev: 0.00470s window: 2001\naverage rate: 19.992\n\tmin: 0.036s max: 0.218s std dev: 0.00468s window: 2021\naverage rate: 19.994\n\tmin: 0.036s max: 0.218s std dev: 0.00467s window: 2042\naverage rate: 19.994\n\tmin: 0.036s max: 0.218s std dev: 0.00465s window: 2062\naverage rate: 19.994\n\tmin: 0.036s max: 0.218s std dev: 0.00464s window: 2082\naverage rate: 19.994\n\tmin: 0.036s max: 0.218s std dev: 0.00463s window: 2103\naverage rate: 19.994\n\tmin: 0.036s max: 0.218s std dev: 0.00462s window: 2124\naverage rate: 19.996\n\tmin: 0.036s max: 0.218s std dev: 0.00462s window: 2145\naverage rate: 19.994\n\tmin: 0.036s max: 0.218s std dev: 0.00461s window: 2165\naverage rate: 19.995\n\tmin: 0.036s max: 0.218s std dev: 0.00460s window: 2186\naverage rate: 19.997\n\tmin: 0.036s max: 0.218s std dev: 0.00460s window: 2207\naverage rate: 19.997\n\tmin: 0.036s max: 0.218s std dev: 0.00459s window: 2227\naverage rate: 19.997\n\tmin: 0.036s max: 0.218s std dev: 0.00457s window: 2247\naverage rate: 19.997\n\tmin: 0.036s max: 0.218s std dev: 0.00455s window: 2268\naverage rate: 19.998\n\tmin: 0.036s max: 0.218s std dev: 0.00454s window: 2289\naverage rate: 19.998\n\tmin: 0.036s max: 0.218s std dev: 0.00452s window: 2310\naverage rate: 19.998\n\tmin: 0.036s max: 0.218s std dev: 0.00450s window: 2330\naverage rate: 19.999\n\tmin: 0.036s max: 0.218s std dev: 0.00449s window: 2351\naverage rate: 19.999\n\tmin: 0.036s max: 0.218s std dev: 0.00447s window: 2372\naverage rate: 19.999\n\tmin: 0.036s max: 0.218s std dev: 0.00445s window: 2393\naverage rate: 19.999\n\tmin: 0.036s max: 0.218s std dev: 0.00443s window: 2414\naverage rate: 19.999\n\tmin: 0.036s max: 0.218s std dev: 0.00442s window: 2434\naverage rate: 19.999\n\tmin: 0.036s max: 0.218s std dev: 0.00440s window: 2455\naverage rate: 20.000\n\tmin: 0.036s max: 0.218s std dev: 0.00439s window: 2476\naverage rate: 19.999\n\tmin: 0.036s max: 0.218s std dev: 0.00438s window: 2496\naverage rate: 20.000\n\tmin: 0.036s max: 0.218s std dev: 0.00436s window: 2517\naverage rate: 20.000\n\tmin: 0.036s max: 0.218s std dev: 0.00434s window: 2537\naverage rate: 20.000\n\tmin: 0.036s max: 0.218s std dev: 0.00433s window: 2558\naverage rate: 20.001\n\tmin: 0.036s max: 0.218s std dev: 0.00431s window: 2579\naverage rate: 20.000\n\tmin: 0.036s max: 0.218s std dev: 0.00430s window: 2599\naverage rate: 20.000\n\tmin: 0.036s max: 0.218s std dev: 0.00428s window: 2620\naverage rate: 20.001\n\tmin: 0.036s max: 0.218s std dev: 0.00427s window: 2641\naverage rate: 20.000\n\tmin: 0.036s max: 0.218s std dev: 0.00426s window: 2661\naverage rate: 20.001\n\tmin: 0.036s max: 0.218s std dev: 0.00425s window: 2682\naverage rate: 20.000\n\tmin: 0.036s max: 0.218s std dev: 0.00425s window: 2702\naverage rate: 20.001\n\tmin: 0.036s max: 0.218s std dev: 0.00423s window: 2723\naverage rate: 20.001\n\tmin: 0.036s max: 0.218s std dev: 0.00422s window: 2744\n"
+  },
+  "deployment_end_state": "Detached detector and looped player running at rate 1, all_frames, deterministic, prefetch20, large-cloud SHM profile. RViz was left unchanged."
+}

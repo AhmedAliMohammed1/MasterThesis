@@ -115,3 +115,5 @@ requested /100-clipped encoding, score gate0.3, raw01 playback1.0 and actual liv
 - [Detection repeatability investigation, 28–29 November 2026](DETECTION_REPEATABILITY_20261128.md): fixed-input raw/voxel diagnostics, threshold crossings, reproducibility and independent review.
 
 - [Deterministic voxelization fix, 29–30 November 2026](DETERMINISTIC_VOXELIZATION_FIX_20261130.md): implemented GPU backend, deployment and independent validation.
+
+- [Playback memory, cadence and input compatibility, 30 November](PLAYBACK_MEMORY_AND_INPUT_AUDIT_20261130.md): actual Docker diagnosis, bounded prefetch, large-cloud shared-memory transport, and paired live XYZI checks.

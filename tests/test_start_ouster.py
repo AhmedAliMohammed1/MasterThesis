@@ -35,7 +35,7 @@ if args[0] not in ('info', 'run'):
 ''')
             docker.chmod(0o755)
             env = dict(os.environ)
-            for key in ('PP_IMAGE', 'PP_CONTAINER_NAME', 'PP_ENGINE_VOLUME', 'ROS_DOMAIN_ID',
+            for key in ('PP_LARGE_CLOUD_SHM', 'PP_IMAGE', 'PP_CONTAINER_NAME', 'PP_ENGINE_VOLUME', 'ROS_DOMAIN_ID',
                         'RMW_IMPLEMENTATION', 'POINT_CLOUD_TOPIC', 'DETECTIONS_TOPIC',
                         'OUSTER_POINT_CLOUD_TOPIC', 'PP_OUSTER_INTENSITY_SOURCE',
                         'PP_OUSTER_INTENSITY_DIVISOR', 'PP_OUSTER_INTENSITY_CLIP_MAX', 'PP_CONFIDENCE_THRESHOLD',
@@ -46,6 +46,18 @@ if args[0] not in ('info', 'run'):
                                     capture_output=True, text=True, timeout=8)
             calls = [json.loads(line) for line in capture.read_text().splitlines()] if capture.exists() else []
             return result, calls
+
+    def test_large_cloud_transport_profile(self):
+        result, calls = self.launch(('bag',))
+        self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertIn('FASTRTPS_DEFAULT_PROFILES_FILE=/pp-fastdds.xml', calls[-1])
+        self.assertTrue(any(v.endswith('target=/pp-fastdds.xml,readonly') for v in calls[-1]))
+        result, calls = self.launch(('bag',), PP_LARGE_CLOUD_SHM='0')
+        self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertNotIn('FASTRTPS_DEFAULT_PROFILES_FILE=/pp-fastdds.xml', calls[-1])
+        result, calls = self.launch(('bag',), PP_LARGE_CLOUD_SHM='invalid')
+        self.assertEqual(result.returncode, 2)
+        self.assertEqual(calls, [])
 
     def test_default_runs_one_stack_and_checks_saved_adapter(self):
         result, calls = self.launch()
