@@ -6,7 +6,14 @@
 
 This project turns LiDAR point clouds into 3D object detections using a pretrained PointPillars model and TensorRT. ROS 2 carries the clouds and results; RViz shows the points, predicted boxes and detection counts. The current implementation runs in Docker on Ubuntu 24.04 with an NVIDIA GPU.
 
-**Current stage — 21 November 2026:** the complete input audit passed all 6,137 Ouster clouds across seven recordings and ten streams. A new 2,268-inference study found no pedestrian accuracy fix. An exact user-identified source scan confirms a nearby pedestrian candidate is vertically/laterally misplaced and scores below 0.3; six additional inferences document that case. Read the [latest measured investigation](docs/OUSTER_VERIFICATION_AND_PERSON_DIAGNOSIS_20261121.md) and [preserved image catalog](docs/IMAGE_ARCHIVE.md). Reflectivity/255 remains the comparison baseline; the requested clipped/100 live preview has not demonstrated an improvement. No accurate 3D configuration is accepted.
+**Current stage — 30 November 2026:** As of 30 November 2026, the source defaults to deterministic GPU voxelization
+and canonical candidate ordering before NMS. The native Release implementation
+passed 420 repeated-input checks, and a separate model reproduced 90 repetitions
+and the full 2,783-scan replay. Published detection payloads matched exactly;
+CUDA memory checks reported zero errors. These establish tested repeatability,
+not detection accuracy. Docker rebuild/deployment of this revision remains
+unverified. [Implementation, evidence and limits](docs/DETERMINISTIC_VOXELIZATION_FIX_20261130.md).
+
 
 The earlier 8 November channel study found four of 60 test vehicles matched in BEV at gate 0.4 with reflectivity/255 and none with signal/65535; neither had qualifying test 3D matches. Those frozen results remain separate from the new gate-0.3 comparisons.
 
@@ -63,7 +70,7 @@ sudo bash tools/start_ouster.sh
 The live profile expects `/ouster1/points`, domain 0 and Zenoh, matching the recorded live setup. Your driver and a reachable Zenoh router must already be running. If your driver uses Fast DDS, a different topic or a different domain, pass matching overrides. [Examples and adapter limits](docs/LIVE_OUSTER_ADAPTER.md).
 
 The primary experiment recordings are now **raw01** (default) and **ouster1**, in
-`/media/ae/New Volume1/rosbags`. Use separate terminals:
+`/media/ae/New Volume/rosbags`. Use separate terminals:
 
 ```bash
 # Terminal 1: adapter + detector, using the bag profile.
@@ -143,6 +150,13 @@ The helper uses Docker tools and defaults to `../rosbags/kitti04`. Its camera MP
 
 The channel study completed **1,120 measured GPU inferences** and **119 Python tests**. Those inferences include repeated scans and a separate capacity sensitivity control; they are not 1,120 independent scenes. The earlier deployment image passed seven C++/ROS tests and actual replay/shutdown checks. These are separate validation scopes.
 
-The runtime remains a synchronous ROS callback with reliable depth 700. A background worker, configurable sensor QoS, a production capacity policy, sustained latency acceptance and accurate 3D detection remain unfinished. [The current status](docs/CURRENT_STATUS_AND_RESULTS.md) separates implemented behavior, measured results and proposals. Dataset attribution belongs with reused figures/data; see [figure documentation](docs/figures/README.md) and `LICENSE` for the software.
+The default `all_frames` mode processes sequentially with reliable depth 700.
+Optional `latest` mode uses one active inference and a replaceable pending scan,
+with timing/replacement diagnostics. Recorded Ouster playback uses reliable
+keep-all queues through the adapter. Deterministic voxelization is now the
+default; `PP_VOXELIZATION_MODE=nvidia` retains the original backend for comparison.
+Sustained latency acceptance, broad race/memory validation and accurate 3D
+detection remain open. [Current status](docs/CURRENT_STATUS_AND_RESULTS.md).
+Dataset attribution remains in the figure documentation and software license.
 
 For the full development story, read [the engineering journey](docs/ENGINEERING_JOURNEY.md): the documented problems, attempted solutions, evidence and unresolved work, also included in the thesis draft.

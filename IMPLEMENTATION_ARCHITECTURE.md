@@ -1,6 +1,6 @@
 # How the implementation fits together
 
-Reviewed 8 November 2026. This page describes the code that exists today. The final section describes proposed work; it is not part of the deployed pipeline.
+Reviewed 30 November 2026. This page describes the current source, verified natively. Rebuild the Docker image to use this revision; its Docker deployment remains unverified. The final section separates remaining work.
 
 The project takes a LiDAR point cloud, runs a pretrained PointPillars network and publishes 3D object boxes through ROS 2. It has two input routes: a source that already supplies the expected XYZI layout, and an Ouster source that needs an explicit channel conversion. Neither route trains the model.
 
@@ -14,8 +14,8 @@ flowchart TD
     X[Compatible FLOAT32 XYZI source] --> C[CPU callback: validate and pack points]
     A --> P[PointCloud2 on /point_cloud]
     P --> C
-    C --> G[GPU: pillar features, PointPillars and candidate decoding]
-    G --> N[CPU: validate candidates and rotated BEV NMS]
+    C --> G[GPU: deterministic pillars, PointPillars and candidate decoding]
+    G --> N[CPU: validate, canonical ordering and rotated BEV NMS]
     N --> F[CPU: confidence gate]
     F --> B[Detection3DArray /bbox]
     F --> S[DiagnosticArray /bbox/stats]
@@ -36,6 +36,7 @@ The direct XYZI route is a configuration choice. The launchers do not automatica
 | Input validation and packing | Checks layout, capacity and intensity scale; packs finite XYZI points | `src/pointcloud_adapter.cpp`, `include/pp_infer/ros_adapter.hpp` |
 | Ouster conversion | Builds a separate FLOAT32 XYZI message from signal or reflectivity | `src/ouster_adapter.cpp`, `src/ouster_adapter_node.cpp` |
 | TensorRT runtime | Inspects the engine, owns its execution context and GPU buffers, runs inference | `src/pointpillar.cpp`, `include/pp_infer/cuda_resources.hpp` |
+| Deterministic voxelizer | Stable first-point/pillar selection, fixed-order means, runtime-local plugin and cached-workspace guard | `src/deterministic_voxel.cpp`, `src/deterministic_voxel.cu` |
 | Box geometry and NMS | Computes rotated overlap and suppresses duplicate candidates | `src/postprocess.cpp` |
 | Output and monitoring | Applies the live confidence threshold and publishes boxes, statistics and count text | `src/detection_output.cpp` |
 | Deployment | Builds/reuses the image, prepares/reuses an engine and supervises foreground containers | `Dockerfile`, `docker/entrypoint.sh`, `tools/deploy.sh`, `tools/docker_foreground.sh` |
@@ -45,8 +46,8 @@ The direct XYZI route is a configuration choice. The launchers do not automatica
 1. The driver or player publishes `sensor_msgs/msg/PointCloud2`.
 2. For Ouster input, the separate adapter reads the selected scalar channel and divides it by a configured positive divisor. It preserves XYZ and the header, publishes compact XYZI and reports rejected messages. It does not edit the source bag.
 3. The inference callback validates the cloud and packs finite points into reusable CPU storage. The detector expects little-endian scalar FLOAT32 x, y, z and intensity; row padding is supported. Oversized or malformed clouds are rejected.
-4. The runtime copies the points and point count to GPU buffers. The fixed batch-one engine performs pillar processing, network inference and candidate decoding.
-5. The CPU checks candidate counts and box values, then runs class-agnostic rotated BEV NMS. This matches the postprocessing policy used in the recorded comparison; a class-aware redesign remains a separate decision.
+4. The runtime copies the points and point count to GPU buffers. A runtime-local compatible plugin performs deterministic pillar processing inside the fixed batch-one engine; network inference and decoding retain the existing weights/tactics. Unsupported ABI/workspace configurations fail closed.
+5. The CPU checks candidate counts and box values, canonically orders candidates in deterministic mode, then runs class-agnostic rotated BEV NMS. This matches the postprocessing policy used in the recorded comparison; a class-aware redesign remains a separate decision.
 6. The output layer keeps boxes whose score meets the current confidence threshold. It publishes an array even when that valid scan has no accepted boxes.
 7. The output header comes from the input. The code does not invent a world transform, shift the sensor origin or track object identities across scans.
 
@@ -54,7 +55,7 @@ As of the 23 November local repair, invalid input or failed inference publishes 
 
 ## CPU, GPU and process ownership
 
-The adapter and detector are separate ROS processes when started with `tools/start_ouster.sh`. The combined launcher supervises both. Inside the detector, inference still runs **synchronously in the subscription callback**, with reliable history depth **700**. There is no latest-frame worker or one-slot handoff today.
+The adapter and detector are separate ROS processes when started with `tools/start_ouster.sh`. The combined launcher supervises both. The default `all_frames` mode processes synchronously in the subscription callback with reliable depth 700. Optional `latest` mode separates receipt from inference using mutually exclusive callback groups, one active inference and one replaceable pending slot. Only one callback owns the GPU context. It reports replaced pending scans; it does not promise complete delivery.
 
 The runtime owns its logger, TensorRT runtime, engine, execution context, profiler, persistent CUDA stream and capacity-sized buffers. These resources are reused across scans. A serious GPU execution failure latches a fault; the runtime does not silently rebuild itself on each frame.
 
@@ -64,7 +65,7 @@ GPU execution is only one part of processing time. The short inference/NMS timin
 
 The current export uses four input features, x/y/z/intensity, and a maximum of 204,800 points. Its encoded spatial range is approximately x/y ±51.2 m and z [−1.4,4.4] m. The pillar limits are 10,000 pillars and 32 points per pillar. Exact export attributes are recorded in [the model contract](config/model_contract.json).
 
-Point-count validation does not ensure compliance with the internal pillar limits. Twenty of 32 labeled Ouster scans in the primary study exceeded the pillar limit. The geometry-only bounded selection in the experiment is a **sensitivity control**, not enabled production preprocessing.
+Point-count validation does not ensure compliance with the internal pillar limits. Twenty of 32 labeled Ouster scans in the primary study exceeded the pillar limit. The older geometry-only CPU bounded helper remains an offline sensitivity control. The default model-internal GPU voxelizer now enforces stable first-encountered pillars/points with the encoded capacities and fixed-order means. These are distinct policies: the GPU path does not add the helper's zero-XYZ removal. Accuracy impact remains unverified.
 
 The adapter supports literal fields named `signal` or `reflectivity`. Some recorded Ouster clouds instead name signal `intensity`; they need an explicit, verified field mapping for a future ROS signal replay. The current adapter does not silently interpret every intensity field as signal. See [adapter details](docs/LIVE_OUSTER_ADAPTER.md).
 
@@ -76,6 +77,7 @@ Reflectivity/255 remains an experimental numerical encoding. It is not a guarant
 | --- | --- | --- |
 | `/bbox` | `vision_msgs/msg/Detection3DArray` | Accepted boxes for a successful scan; empty clear request on reported failure |
 | `/bbox/stats` | `diagnostic_msgs/msg/DiagnosticArray` | Latest status, threshold, counts and cumulative totals |
+| `/pointpillars/performance` | `diagnostic_msgs/msg/DiagnosticArray` | Processing/backend mode, pending replacements and stage timings; follows node remapping |
 | `/bbox/count` | `visualization_msgs/msg/MarkerArray` | Count text for RViz |
 
 Topic names follow detection-topic remapping. For a valid scan, `post_nms_count = filtered_count + published_count`, and `published_count` equals the detection-array length. Cumulative totals count repeated detection events, not unique physical objects, and reset when the node restarts.
@@ -96,14 +98,16 @@ Large datasets and raw measurements are stored under ignored `.recovery` directo
 
 ## What is proposed next
 
-The engineering sequence is:
+The remaining sequence is:
 
-1. Establish and test valid-return and pillar-capacity handling without changing one feature variant's geometry independently.
-2. Resolve the vertical/input-training mismatch using a verified reference; do not install an empirical display-only z shift.
-3. Evaluate an Ouster-compatible trained model or fine-tune if the current model remains inaccurate.
-4. Add a latest-frame worker, configurable sensor QoS and stage/end-to-end timing after correctness requirements are fixed.
-5. Measure sustained overload, memory stability and latency on the target sensor, then evaluate fresh recording-disjoint annotated data.
+1. Verify the sensor/training coordinate and intensity conventions; do not install an empirical display-only z shift.
+2. Evaluate a suitable Ouster-trained model or fine-tuning if calibrated inputs remain inaccurate.
+3. Evaluate on fresh recording-disjoint annotations with declared precision/recall and 3D-overlap criteria.
+4. Measure sustained overload, end-to-end age and memory/race stability on the deployed target sensor.
 
-The proposed worker would own one active and at most one pending cloud, with a single owner of the inference context. It would deliberately replace older pending work and report that behavior. That design does not bound every driver/DDS queue or turn average inference time into a real-time guarantee.
+Latest-frame scheduling and deterministic voxelization are implemented. Their
+bounded scope and independent native verification are documented in the
+[fix report](docs/DETERMINISTIC_VOXELIZATION_FIX_20261130.md). A single pending
+slot does not bound driver/DDS queues, and numerical repeatability is not accuracy.
 
-The original modernization brief is preserved in [the review plan](PROJECT_REVIEW_AND_UPDATE_PLAN.md). The [task ledger](recovery/tasks.json) keeps accuracy, worker, full memory/performance acceptance and CI open rather than marking them complete because a replay succeeded.
+The original modernization brief is preserved in [the review plan](PROJECT_REVIEW_AND_UPDATE_PLAN.md). The [task ledger](recovery/tasks.json) preserves dated tasks; current implementation status is in the fix report, while accuracy, full memory/performance acceptance and CI remain open rather than marking them complete because a replay succeeded.

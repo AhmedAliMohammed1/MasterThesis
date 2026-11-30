@@ -1,10 +1,10 @@
 # Native development without the inference container
 
-Reviewed 8 November 2026. Docker is the normal deployment route; [startup and replay](STARTUP_AND_REPLAY.md) needs no host CUDA/TensorRT development setup. Use native builds when debugging C++, running selected tests or developing the adapter separately.
+Reviewed 30 November 2026. Docker is the normal deployment route; [startup and replay](STARTUP_AND_REPLAY.md) needs no host CUDA/TensorRT development setup. Use native builds when debugging C++, running selected tests or developing the adapter separately.
 
 ## Before building
 
-The runtime needs host ROS Jazzy development dependencies, PCL, CUDA and matching TensorRT 10 headers/libraries. The recorded optional SDK is extracted under `.recovery/sdk/tensorrt-10.16.1/usr`, with identity in [the runtime inventory](../config/runtime_inventory.json). It is not tracked by Git and is not registered with apt. `tools/env_tensorrt.sh` exposes that specific extracted SDK; it does not download or install it.
+The runtime needs host ROS Jazzy development dependencies, PCL, a CUDA compiler, CUB/CCCL headers and matching TensorRT 10 headers/libraries. CUDA 12.0 on this host uses GCC 12 as its CUDA host compiler; the pinned Docker build uses CUDA 12.9. The recorded optional SDK is extracted under `.recovery/sdk/tensorrt-10.16.1/usr`, with identity in [the runtime inventory](../config/runtime_inventory.json). It is not tracked by Git and is not registered with apt. `tools/env_tensorrt.sh` exposes that specific extracted SDK; it does not download or install it.
 
 If the SDK is missing, use the container workflow or prepare the documented matching SDK from independently retained artifacts. Do not reuse a generated build tree after moving the checkout: CMake caches and ROS setup files can contain old absolute paths. The commands below use separate development directories.
 
@@ -19,7 +19,8 @@ colcon --log-base .recovery/native-log build --packages-select pp_infer \
   --build-base .recovery/native-build --install-base .recovery/native-install \
   --cmake-args -DPP_BUILD_RUNTIME=ON -DPP_BUILD_ROS_ADAPTER=ON \
     -DBUILD_TESTING=ON -DCMAKE_BUILD_TYPE=Release \
-    -DPython3_EXECUTABLE=/usr/bin/python3
+    -DPython3_EXECUTABLE=/usr/bin/python3 \
+    -DCMAKE_CUDA_HOST_COMPILER=/usr/bin/g++-12 -DCMAKE_CUDA_ARCHITECTURES=89
 source .recovery/native-install/setup.bash
 colcon --log-base .recovery/native-log test --packages-select pp_infer \
   --build-base .recovery/native-build --install-base .recovery/native-install \
@@ -70,6 +71,10 @@ Some download tests open localhost sockets; a restricted execution sandbox can b
 
 ## Research status
 
-The latest recorded suite has 119 Python tests; the deployment image separately passed seven C++/ROS tests. The annotated channel study used unchanged production inference/NMS in a direct runner and supports reflectivity/255 as a development baseline. Both channels still have zero qualifying 3D matches. Capacity controls remain experimental, and no bounded worker or production point-selection policy has been installed. [Results, limitations and proposal](OUSTER_CHANNEL_DECISION.md).
+The current fix passed 10 C++/ROS CTest executables, 23 launcher tests, five deployment tests, five audit tests and four diagnostic tests, plus explicit GPU fixtures and zero-error memory checks. The historical channel study remains accuracy evidence for its original configuration; it is not an accuracy evaluation of the new voxelizer. Latest-frame scheduling and deterministic model-internal point selection are implemented. The separate CPU bounded-input helper remains experimental. [Current verification](DETERMINISTIC_VOXELIZATION_FIX_20261130.md).
 
 Keep ignored SDKs, engines and raw observations backed up independently. The [thesis/documentation index](README.md) points to the current research narrative; dated recovery entries retain their historical scope.
+
+## Current GPU verification
+
+The default backend is deterministic. GPU fixtures and memory checks run explicitly outside CTest, since image builds may lack GPU access. Use the [current Release build and test commands](DETERMINISTIC_VOXELIZATION_FIX_20261130.md); compiler/SM settings there target the measured RTX 4060 host. Select settings appropriate to another toolchain/GPU. CPU-only build options remain available. Native success does not establish a deployed Docker image or accuracy.

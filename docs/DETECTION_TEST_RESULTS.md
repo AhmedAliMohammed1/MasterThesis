@@ -1,5 +1,7 @@
 # Independent detection tests — 9 November 2026
 
+Current-state note — 30 November 2026: this page preserves its dated investigation and recommendations. Latest-frame scheduling and deterministic GPU voxelization are now implemented and independently verified natively; see the [current fix report](DETERMINISTIC_VOXELIZATION_FIX_20261130.md). Earlier statements about pending workers, unchanged defaults or offline-only capacity controls describe that earlier stage. Accuracy acceptance and Docker deployment of the new revision remain unverified.
+
 These new tests narrow possible causes. They do not turn the current detector into an accepted accurate detector. The frozen 1,120-observation study is unchanged.
 
 ## What was tested
@@ -62,4 +64,4 @@ The newly developed pp_prepare_points helper was run on both original Koide inpu
 
 ## Full same-bag confirmation
 
-A separate [before/after comparison](OUSTER_BEFORE_AFTER_COMPARISON.md) now covers every 291 occurrence of one original Ouster bag, with 1,746 measured inferences. Candidate repeat matching improves 98.904%→100%; accepted-box repeat matching improves 99.761%→100% at the declared 0.001 tolerance. Accepted counts are unchanged on every scan (418 events per pass), and no labeled accuracy improvement is established. This later run uses the actual new C++ helper and does not replace the earlier 18-inference controls or frozen 1,120-observation study.
+A separate historical before/after comparison (`OUSTER_BEFORE_AFTER_COMPARISON.md`, absent from this checkout; its figures were not revalidated in this refresh) now covers every 291 occurrence of one original Ouster bag, with 1,746 measured inferences. Candidate repeat matching improves 98.904%→100%; accepted-box repeat matching improves 99.761%→100% at the declared 0.001 tolerance. Accepted counts are unchanged on every scan (418 events per pass), and no labeled accuracy improvement is established. This later run uses the actual new C++ helper and does not replace the earlier 18-inference controls or frozen 1,120-observation study.

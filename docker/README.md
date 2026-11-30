@@ -1,6 +1,6 @@
 # Docker deployment and engine storage
 
-Reviewed 8 November 2026. Use [startup and replay](../docs/STARTUP_AND_REPLAY.md) for the shortest Ouster workflow. This page explains image construction, persistence and overrides.
+Reviewed 30 November 2026. Current source was verified natively; rebuild/start of the new Docker revision remains unverified. Use [startup and replay](../docs/STARTUP_AND_REPLAY.md) for the shortest Ouster workflow. This page explains image construction, persistence and overrides.
 
 ## Choose the command
 
@@ -60,6 +60,17 @@ The builder uses FP32, batch one, TF32 disabled and 512 MiB workspace. Workspace
 
 The entrypoint loads ROS and executes the installed C++ detector directly. It passes the cached `engine_path`, topic remappings and optional confidence override. Native `ros2 run` invokes the same binary but does not prepare an engine. Legacy `model_path` and `data_type` do not load ONNX or rebuild an existing engine.
 
+## Deterministic backend and rebuild requirement
+
+Rebuild the image with `sudo env PP_BUILD_ONLY=1 bash tools/deploy.sh`, then
+restart existing containers. The build includes CUDA CUB/CCCL headers and an
+explicit CUDA compiler path. `PP_VOXELIZATION_MODE=deterministic` is the default.
+The runtime-local replacement preserves the tested engine ABI/weights and checks
+that its workspace fits the cached plan. NVIDIA's global creator is unchanged.
+A compatible engine cache can be reused; record backend/source identity as well
+as engine hash. Unsupported configurations fail rather than silently reverting.
+See [implementation and independent verification](../docs/DETERMINISTIC_VOXELIZATION_FIX_20261130.md).
+
 ## Runtime settings
 
 | Setting | Detector launcher default |
@@ -71,6 +82,8 @@ The entrypoint loads ROS and executes the installed C++ detector directly. It pa
 | `RMW_IMPLEMENTATION` | `rmw_fastrtps_cpp` |
 | `POINT_CLOUD_TOPIC` | `/point_cloud` |
 | `DETECTIONS_TOPIC` | `/bbox` |
+| `PP_VOXELIZATION_MODE` | `deterministic`; `nvidia` selects original backend |
+| `PP_PROCESSING_MODE` | `all_frames`; `latest` replaces pending scans |
 | `PP_CONFIDENCE_THRESHOLD` | `0.4` |
 | `PP_GPU_INDEX` | `0` within visible CUDA devices |
 | `PP_WORKSPACE_MIB` | `512` |
@@ -82,7 +95,7 @@ sudo env POINT_CLOUD_TOPIC=/lidar/xyzi ROS_DOMAIN_ID=7 \
   PP_CONFIDENCE_THRESHOLD=0.7 bash tools/start.sh
 ```
 
-Ouster launchers add a profile and channel settings; see [the adapter guide](../docs/LIVE_OUSTER_ADAPTER.md). The live profile defaults to Zenoh/domain 0/raw `/ouster1/points`; bag mode defaults to Fast DDS/domain 99/raw `/sensing/lidar/points`.
+Ouster launchers add a profile and channel settings; see [the adapter guide](../docs/LIVE_OUSTER_ADAPTER.md). The live profile defaults to Zenoh/domain 0/raw `/ouster1/points`; primary bag mode defaults to Fast DDS/domain 99/raw `/ouster1/points`; historical MOSEP input is remapped from `/sensing/lidar/points`. Bag publisher/adapter use reliable keep-all history; live adapter defaults remain best-effort/keep-last.
 
 A direct launch is possible:
 
@@ -103,6 +116,6 @@ sudo docker exec pointpillars /entrypoint.sh ros2 node info /pointpillars
 sudo env PP_MONITOR_BACKEND=docker bash tools/monitor_detections.sh once
 ```
 
-Input must be little-endian scalar FLOAT32 XYZI within the engine's 204,800-point capacity and the default 64 MiB cloud limit. The detector requests reliable depth 700. `/bbox` carries accepted boxes; derived `/bbox/stats` and `/bbox/count` carry aggregate diagnostics and RViz text. A headless detector does not open RViz or create real sensor data.
+Input must be little-endian scalar FLOAT32 XYZI within the engine's 204,800-point capacity and the default 64 MiB cloud limit. The detector requests reliable depth 700 in `all_frames`; `latest` uses best-effort depth 1 plus a replaceable pending slot. `/bbox` carries accepted boxes; derived `/bbox/stats` and `/bbox/count` carry aggregate diagnostics and RViz text. A headless detector does not open RViz or create real sensor data.
 
-The current recipe targets Linux amd64. The main measured GPU is the RTX 4060 Laptop; a separate live-host troubleshooting record describes an RTX A4500 Embedded. ARM/Jetson and Windows/WSL2 need separate work. Operational latency, memory safety and 3D accuracy remain unaccepted. [Current evidence](../docs/CURRENT_STATUS_AND_RESULTS.md) and [channel decision](../docs/OUSTER_CHANNEL_DECISION.md) explain the limits.
+The current recipe targets Linux amd64. The main measured GPU is the RTX 4060 Laptop; a separate live-host troubleshooting record describes an RTX A4500 Embedded. ARM/Jetson and Windows/WSL2 need separate work. Sustained latency, broad memory/race acceptance and 3D accuracy remain open. The new voxelizer passed targeted GPU fixtures and CUDA memory checks; this is not complete system safety acceptance. [Current evidence](../docs/CURRENT_STATUS_AND_RESULTS.md) and [channel decision](../docs/OUSTER_CHANNEL_DECISION.md) explain the limits.

@@ -150,3 +150,14 @@ sudo env PP_IMAGE=pp-infer:reflectivity-preview-overlay \
 
 This requires an image built with the new adapter parameter. Ordinary baseline
 defaults remain reflectivity/255, clipping disabled and launcher score gate0.4.
+
+## Current detector backend — 30 November 2026
+
+The adapter's conversion is unchanged by the deterministic voxelization fix.
+The rebuilt detector defaults to `PP_VOXELIZATION_MODE=deterministic`; `nvidia`
+is the explicit comparison option. Stable point/pillar selection and means occur
+inside the model, not in this adapter. `/pointpillars/performance` reports the
+backend, processing mode, stage times and replaced pending frames. The native
+full-recording checks preserved all 2,783 cloud occurrences and exactly repeated
+published outputs. This does not establish accuracy or deployment of the new
+Docker image. [Fix, reproduction and limits](DETERMINISTIC_VOXELIZATION_FIX_20261130.md).

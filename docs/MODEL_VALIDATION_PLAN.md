@@ -1,5 +1,7 @@
 # Validation plan: from working inference to trustworthy results
 
+Current-state note — 30 November 2026: this page preserves its dated investigation and recommendations. Latest-frame scheduling and deterministic GPU voxelization are now implemented and independently verified natively; see the [current fix report](DETERMINISTIC_VOXELIZATION_FIX_20261130.md). Earlier statements about pending workers, unchanged defaults or offline-only capacity controls describe that earlier stage. Accuracy acceptance and Docker deployment of the new revision remain unverified.
+
 Reviewed 8 November 2026. The pipeline works, but its current 3D accuracy does not meet acceptance. This plan explains what evidence we already have, what the unresolved questions mean, and how to test the next change fairly.
 
 The immediate development choice is **reflectivity/255**, supported by the labeled Ouster comparison. It remains an experimental input encoding. The recommendation is specific to this model, preprocessing and sample; it does not establish universal superiority over signal or an accurate 3D configuration. Read the [full channel decision](OUSTER_CHANNEL_DECISION.md) before using it as an accuracy claim.

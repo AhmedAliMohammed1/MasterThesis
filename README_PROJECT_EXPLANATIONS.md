@@ -1,6 +1,6 @@
 # PointPillars: the project explained
 
-Reviewed 8 November 2026. This guide explains what the code does and what the research currently supports. Use [startup and replay](docs/STARTUP_AND_REPLAY.md) for commands, [current results](docs/CURRENT_STATUS_AND_RESULTS.md) for evidence, and [the channel study](docs/OUSTER_CHANNEL_DECISION.md) for the latest accuracy comparison.
+Historical explanatory guide, reviewed 8 November 2026. For the current implementation, including latest-frame scheduling and deterministic voxelization, use [architecture](IMPLEMENTATION_ARCHITECTURE.md) and the [30 November fix report](docs/DETERMINISTIC_VOXELIZATION_FIX_20261130.md). The dated research results below are preserved. Use [startup and replay](docs/STARTUP_AND_REPLAY.md) for commands, [current results](docs/CURRENT_STATUS_AND_RESULTS.md) for evidence, and [the channel study](docs/OUSTER_CHANNEL_DECISION.md) for the latest accuracy comparison.
 
 ## 1. The current state
 

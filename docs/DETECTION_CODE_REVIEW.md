@@ -1,5 +1,7 @@
 # Independent detection code review
 
+Current-state note — 30 November 2026: this page preserves its dated investigation and recommendations. Latest-frame scheduling and deterministic GPU voxelization are now implemented and independently verified natively; see the [current fix report](DETERMINISTIC_VOXELIZATION_FIX_20261130.md). Earlier statements about pending workers, unchanged defaults or offline-only capacity controls describe that earlier stage. Accuracy acceptance and Docker deployment of the new revision remain unverified.
+
 Reviewed 9 November 2026. This is a source review, not a new GPU accuracy result. Existing unrelated documentation edits were preserved.
 
 ## Main finding

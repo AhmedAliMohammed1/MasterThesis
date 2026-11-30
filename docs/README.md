@@ -37,7 +37,7 @@ The main launchers do not all start the same components. `deploy.sh` builds/reus
 ## If you want to understand the implementation
 
 - [Plain-language explanation](../README_PROJECT_EXPLANATIONS.md): model, engine, CPU/GPU roles and data flow.
-- [Architecture](../IMPLEMENTATION_ARCHITECTURE.md): current components, state and ownership; planned worker clearly separated.
+- [Architecture](../IMPLEMENTATION_ARCHITECTURE.md): current components, ownership, implemented latest-frame scheduling and deterministic voxelization.
 - [Practical LaTeX guide](PROJECT_IMPLEMENTATION_AND_DEPLOYMENT_GUIDE.tex): editable setup and implementation narrative.
 - [Filtering, visualization and timestamps](CHAT_FILTERING_RVIZ_AND_TIMESTAMPS.tex): editable explanation of output semantics.
 
@@ -81,13 +81,13 @@ The contributor agreement and original user instructions are preserved in `CLA.m
 
 ## Documentation status
 
-The latest dated report describes measurements through 21 November 2026; earlier guides and thesis chapters retain their original study scope. They do not assert that every saved image was rebuilt or that a service is running. [Documentation review](../config/documentation_review.json) records file coverage, static checks and the latest built-in LaTeX compilation attempts. A missing TeX dependency or unavailable image in a standalone preview is reported explicitly; old PDFs are not silently treated as newly compiled outputs.
+The latest implementation verification is the [30 November deterministic backend report](DETERMINISTIC_VOXELIZATION_FIX_20261130.md); the 21 November report describes its dated accuracy measurements; earlier guides and thesis chapters retain their original study scope. They do not assert that every saved image was rebuilt or that a service is running. [Documentation review](../config/documentation_review.json) records file coverage, static checks and the latest built-in LaTeX compilation attempts. A missing TeX dependency or unavailable image in a standalone preview is reported explicitly; old PDFs are not silently treated as newly compiled outputs.
 
 ### Illustrated problem-and-solution appendix — 9 November
 
 The thesis now includes 257 small solution steps across 50 groups and four subcases. The appendix uses 54 editable comparison tables and selected flowcharts to explain what went wrong and what the checks established. Four preserved original RViz captures and two actual terminal captures remain where they support the explanation. The older report screenshots are retained only as historical assets and are no longer embedded in the thesis. Unsafe driver and disk faults were not recreated. [The original evidence review](../config/thesis_casebook_review.json) separates the checks from the frozen accuracy experiments; [the presentation revision](../config/thesis_native_panels_review.json) records the replacement of report screenshots with native tables and flowcharts.
 
-An earlier index referenced `OUSTER_BEFORE_AFTER_COMPARISON.md`, which is absent from this checkout. Its stated 291-scan / 1,746-inference comparison was not revalidated in this refresh. Use the [available measured investigation](OUSTER_VERIFICATION_AND_PERSON_DIAGNOSIS_20261121.md) for the latest verified results.
+An earlier index referenced `OUSTER_BEFORE_AFTER_COMPARISON.md`, which is absent from this checkout. Its stated 291-scan / 1,746-inference comparison was not revalidated in this refresh. Use the [available measured investigation](OUSTER_VERIFICATION_AND_PERSON_DIAGNOSIS_20261121.md) for that dated accuracy investigation; use the 30 November fix report for current runtime verification.
 
 ## Primary recordings — 21 November 2026
 

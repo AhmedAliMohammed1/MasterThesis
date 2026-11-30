@@ -1,0 +1,11 @@
+{
+  "frame": "s0-f401",
+  "selection": "First frozen pilot frame before inference; repeat0, gate0.4",
+  "point_sha256": "4abf3c56df78f2ac44b10ffc681399062208b006b23f9823d45be5c81acead3d",
+  "label_sha256": "4966c711d3ded86cb63872f4060a0c304f190e10b2111a051668d5f17273b29f",
+  "observations_sha256": "8c2d8b96b41cec020039cfc7b311318089d3a681e0d4bb439ebf91552cc78eef",
+  "script_sha256": "4983b6204564288e8463ea2ca409af8452ce643f9367afb15df1f0d35779c01b",
+  "image_sha256": "a4537f11e0d5dbbfc41fe093c197150a6736bdfedd76ced01b641058c9d0c95b",
+  "display_policy": "Finite nonzero points within7mxy/z[-1.5,3], everythird point for display only; metric inputs unchanged",
+  "source": "UT Campus Object Dataset tiny, CC-BY-NC-SA4 plus publisher terms; see docs/CODA_INTEGRATION.md"
+}

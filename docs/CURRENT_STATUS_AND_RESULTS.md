@@ -14,11 +14,11 @@ below remain historical evidence.
 
 ## Accuracy verification — 21 November 2026
 
-The [latest report](OUSTER_VERIFICATION_AND_PERSON_DIAGNOSIS_20261121.md) records 6,137 audited source clouds, 30 actual C++ adapter checks, eight native tests, twelve evaluator tests and 2,268 successful measured GPU inferences. No tested preprocessing variant recovered a Pedestrian match in the reused 16-scan test subset. At gate 0.3, baseline /255 and clipped /100 both yield five Vehicle BEV matches; /100 adds false pedestrian boxes. Height quantiles with /255 yield seven Vehicle BEV matches and zero Vehicle 3D matches. A training-fitted output-z diagnostic gives two of 60 Vehicle 3D matches, not a universal correction.
+The [21 November accuracy report](OUSTER_VERIFICATION_AND_PERSON_DIAGNOSIS_20261121.md) records 6,137 audited source clouds, 30 actual C++ adapter checks, eight native tests, twelve evaluator tests and 2,268 successful measured GPU inferences. No tested preprocessing variant recovered a Pedestrian match in the reused 16-scan test subset. At gate 0.3, baseline /255 and clipped /100 both yield five Vehicle BEV matches; /100 adds false pedestrian boxes. Height quantiles with /255 yield seven Vehicle BEV matches and zero Vehicle 3D matches. A training-fitted output-z diagnostic gives two of 60 Vehicle 3D matches, not a universal correction.
 
 Six separate exact-person inferences on ouster1 frame 1403 (+70.05539416 s) find nearby Pedestrian candidates scoring 0.197–0.222 under /100, about 0.48 m from the observed-point midpoint and vertically displaced. Partial legs prevent full-height or IoU claims. All [images are retained](IMAGE_ARCHIVE.md). Successful runtime checks do not establish accuracy.
 
-Reviewed 21 November 2026; the dated sections below preserve earlier studies. The project now runs an Ouster-to-PointPillars pipeline, records diagnostic counters and displays results in RViz. **Reflectivity/255 is the better-supported experimental input for the tested model. Accurate 3D detection has not been achieved.**
+Current runtime reviewed 30 November 2026; the dated accuracy sections preserve earlier studies. The project now runs an Ouster-to-PointPillars pipeline, records diagnostic counters and displays results in RViz. **Reflectivity/255 is the better-supported experimental input for the tested model. Accurate 3D detection has not been achieved.**
 
 Use this page to understand the current stage. Use [startup and replay](STARTUP_AND_REPLAY.md) to run the project, and the [channel decision report](OUSTER_CHANNEL_DECISION.md) for the full experiment and proposal. Saved screenshots and past shutdown records describe dated observations; they do not establish which processes are running now.
 
@@ -39,7 +39,11 @@ The exact pretrained model and label hashes match the publisher, but the availab
 | RViz | Points, accepted boxes, scores and count text; optional raw/camera views | Images alone do not establish accuracy or synchronization |
 | Research evidence | Labeled KITTI baseline, reference comparison and labeled Ouster channel study | Both current channels fail the declared 3D matching criteria |
 
-The latest recorded test suite has **119 passing Python tests**. The preceding launcher build passed seven C++/ROS tests. Those counts describe their respective verification runs; this documentation refresh does not imply a new GPU experiment.
+The 30 November fix passed 10 C++/ROS CTest executables, 23 launcher tests,
+five deployment tests, five audit tests and four diagnostic tests (47 checks),
+plus GPU fixtures and zero-error CUDA memory checks. The independent verifier
+repeated those checks and the complete replay. The older 119-test count below
+belongs to its dated study; it is not the latest verification count.
 
 ## How data moves through the project
 
@@ -124,17 +128,17 @@ sudo env PP_BUILD_ONLY=1 bash tools/deploy.sh
 ```bash
 # Terminal 1: adapter and detector
 sudo bash tools/start_ouster.sh bag
-# Terminal 2: original, unchanged MOSEP recording
+# Terminal 2: original primary raw01 recording
 sudo bash tools/start_ouster_bag.sh
 ```
 
-The bag profile uses Fast DDS, domain 99 and `/sensing/lidar/points`. The adapter publishes reflectivity/255 as `/point_cloud`; the detector publishes `/bbox`. Stop each foreground launcher with one Ctrl+C and allow shutdown time. Use one player per input topic/domain. For the viewer and live-driver settings, follow [startup and replay](STARTUP_AND_REPLAY.md). The live profile and bag profile have different defaults; choose explicitly.
+The primary bag profile uses Fast DDS, domain 99 and `/ouster1/points`; historical MOSEP input is remapped from `/sensing/lidar/points`. The adapter publishes reflectivity/255 as `/point_cloud`; the detector publishes `/bbox`. Stop each foreground launcher with one Ctrl+C and allow shutdown time. Use one player per input topic/domain. For the viewer and live-driver settings, follow [startup and replay](STARTUP_AND_REPLAY.md). The live profile and bag profile have different defaults; choose explicitly.
 
 ## Next work and thesis interpretation
 
-Keep reflectivity/255 as the experimental baseline and keep signal/65,535 as a diagnostic alternative. Next, specify valid-return and pillar-capacity handling, investigate the shared height/input-training mismatch, and test a justified correction or suitable Ouster-trained model. Choose tuning settings on development recordings, then evaluate on fresh recording-disjoint data. The inspected test frames can no longer be treated as untouched acceptance data.
+Keep reflectivity/255 as the experimental baseline and keep signal/65,535 as a diagnostic alternative. Next, verify sensor/model coordinate and intensity calibration, investigate the shared height/input-training mismatch, and evaluate a justified correction or suitable Ouster-trained model on labeled data. Choose tuning settings on development recordings, then evaluate on fresh recording-disjoint data. The inspected test frames can no longer be treated as untouched acceptance data.
 
-A latest-frame worker, configurable detector sensor QoS, timing/drop metrics, sustained benchmarks, fuller memory/race checks and operational acceptance remain unfinished. No empirical z offset or production capacity policy has been silently installed. The model artifact's labels are verified, but generic display configuration labels do not replace that contract.
+Latest-frame scheduling, timing/replacement metrics, configurable adapter QoS and deterministic model-internal pillar selection are implemented. Sustained latency/overload acceptance and broader memory/race coverage remain open. No empirical output-z correction was installed. The model artifact's labels are verified, but generic display configuration labels do not replace that contract.
 
 For a thesis, the defensible contribution is a reproducible migration, integration and evaluation workflow, followed by a measured, limited channel recommendation. **Do not describe the system as an accepted accurate 3D detector.** Keep uncertainty, excluded-label counts and differences between integration, numerical stability and accuracy alongside each result.
 
@@ -173,7 +177,7 @@ The earlier index described a 291-scan / 1,746-inference study in `OUSTER_BEFORE
 ## Primary experiment inputs — 21 November 2026
 
 New experiments use `raw01` (default) and `ouster1` from
-`/media/ae/New Volume1/rosbags`. The replay launcher opens their original standalone
+`/media/ae/New Volume/rosbags`. The replay launcher opens their original standalone
 MCAPs read-only; the shared bag profile now uses `/ouster1/points`, domain 99 and
 Fast DDS. Sampled clouds use frame `ouster1_lidar` and have literal signal and
 reflectivity channels. See [startup and replay](STARTUP_AND_REPLAY.md) for commands and inspection limits.

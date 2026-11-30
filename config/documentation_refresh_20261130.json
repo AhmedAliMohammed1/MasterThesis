@@ -1,0 +1,39 @@
+{
+  "date": "2026-11-30",
+  "scope": "Current-facing readmes, architecture, Docker/native/startup guides and status; historical reports receive dated current-state notes. Thesis/generated artifacts unchanged.",
+  "files": [
+    "IMPLEMENTATION_ARCHITECTURE.md",
+    "README.md",
+    "README_PROJECT_EXPLANATIONS.md",
+    "docker/README.md",
+    "docs/CURRENT_STATUS_AND_RESULTS.md",
+    "docs/DETECTION_CODE_REVIEW.md",
+    "docs/DETECTION_INVESTIGATION_AND_PLAN.md",
+    "docs/DETECTION_MODEL_INVESTIGATION.md",
+    "docs/DETECTION_TEST_RESULTS.md",
+    "docs/LIVE_OUSTER_ADAPTER.md",
+    "docs/MODEL_VALIDATION_PLAN.md",
+    "docs/README.md",
+    "docs/STARTUP_AND_REPLAY.md",
+    "docs/local_runtime.md"
+  ],
+  "checks": {
+    "balanced_code_fences": true,
+    "resolved_historical_missing_links": [
+      [
+        "docs/DETECTION_INVESTIGATION_AND_PLAN.md",
+        "OUSTER_BEFORE_AFTER_COMPARISON.md"
+      ],
+      [
+        "docs/DETECTION_TEST_RESULTS.md",
+        "OUSTER_BEFORE_AFTER_COMPARISON.md"
+      ]
+    ],
+    "missing_local_link_targets": []
+  },
+  "runtime_evidence": "docs/DETERMINISTIC_VOXELIZATION_FIX_20261130.md",
+  "limits": [
+    "No new inference experiments in this documentation refresh.",
+    "Native verification is distinct from unverified Docker rebuild/deployment and accuracy."
+  ]
+}

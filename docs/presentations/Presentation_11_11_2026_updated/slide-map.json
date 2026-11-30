@@ -1,0 +1,128 @@
+{
+  "template_sha256": "ae14da96f41741d2291481e33b4402bf01108834acee424dd46f598539221b08",
+  "original_retained_slides": 7,
+  "total_slides": 30,
+  "added_slides": [
+    {
+      "slide": 8,
+      "title": "Converting Ouster input without moving the scene",
+      "sources": "docs/LIVE_OUSTER_ADAPTER.md; src/ouster_adapter.cpp; src/pointcloud_adapter.cpp"
+    },
+    {
+      "slide": 9,
+      "title": "Packaging the application and caching its engine",
+      "sources": "Dockerfile; docker/entrypoint.sh; tools/deploy.sh; docker/README.md"
+    },
+    {
+      "slide": 10,
+      "title": "Learning to separate delivery from accuracy",
+      "sources": "docs/EVIDENCE_AND_TERMINOLOGY.md; docs/KITTI_ACCURACY_RESULTS.md"
+    },
+    {
+      "slide": 11,
+      "title": "Comparing intensity encodings on labeled data",
+      "sources": "docs/OUSTER_CHANNEL_DECISION.md; config/ouster_channel_decision.json"
+    },
+    {
+      "slide": 12,
+      "title": "A divider sweep did not recover pedestrians",
+      "sources": "docs/REFLECTIVITY_DIVIDER_SWEEP_20261124.md"
+    },
+    {
+      "slide": 13,
+      "title": "Testing a different learned model",
+      "sources": "docs/CANDIDATE_MODEL_COMPARISON_20261124.md"
+    },
+    {
+      "slide": 14,
+      "title": "Adding a labeled CODa pilot",
+      "sources": "docs/CODA_INTEGRATION.md; tools/prepare_coda_bag.py"
+    },
+    {
+      "slide": 15,
+      "title": "CODa shows why a clean view is insufficient",
+      "sources": "docs/CODA_INTEGRATION.md; docs/figures/2026-11-25/coda-pilot-first-frame.png"
+    },
+    {
+      "slide": 16,
+      "title": "Understanding the uneven playback",
+      "sources": "src/pp_inference_node.cpp; include/pp_infer/latest_frame.hpp; commit0ac1a68"
+    },
+    {
+      "slide": 17,
+      "title": "Choosing completeness or responsiveness",
+      "sources": "src/pp_inference_node.cpp; include/pp_infer/latest_frame.hpp"
+    },
+    {
+      "slide": 18,
+      "title": "Finding missing scans in recorded replay",
+      "sources": "docs/SCAN_COMPLETENESS_FIX_20261127.md"
+    },
+    {
+      "slide": 19,
+      "title": "Fixing delivery through the recorded pipeline",
+      "sources": "docker/bag_reliable_qos.yaml; tools/start_ouster_bag.sh; src/ouster_adapter_node.cpp"
+    },
+    {
+      "slide": 20,
+      "title": "Which points are retained before voxelization?",
+      "sources": "docs/SCAN_COMPLETENESS_FIX_20261127.md; config/scan_completeness_verification_20261127.json"
+    },
+    {
+      "slide": 21,
+      "title": "A second problem remained after complete delivery",
+      "sources": "docs/DETECTION_REPEATABILITY_20261128.md"
+    },
+    {
+      "slide": 22,
+      "title": "The same scan could cross the confidence cutoff",
+      "sources": "docs/DETECTION_REPEATABILITY_20261128.md"
+    },
+    {
+      "slide": 23,
+      "title": "Locating the variation before NMS",
+      "sources": "docs/DETECTION_REPEATABILITY_20261128.md; tools/analyze_voxel_repeats.py"
+    },
+    {
+      "slide": 24,
+      "title": "Making point selection and averages deterministic",
+      "sources": "src/deterministic_voxel.cu; docs/DETERMINISTIC_VOXELIZATION_FIX_20261130.md"
+    },
+    {
+      "slide": 25,
+      "title": "Integrating the fix without changing learned weights",
+      "sources": "src/deterministic_voxel.cpp; src/pointpillar.cpp; src/postprocess.cpp"
+    },
+    {
+      "slide": 26,
+      "title": "Checking the fix at several levels",
+      "sources": "config/deterministic_voxelization_verification_20261130.json"
+    },
+    {
+      "slide": 27,
+      "title": "Repeating the complete recording",
+      "sources": "docs/DETERMINISTIC_VOXELIZATION_FIX_20261130.md; config/deterministic_voxelization_verification_20261130.json"
+    },
+    {
+      "slide": 28,
+      "title": "Timing improved in the measured native sample",
+      "sources": "config/deterministic_voxelization_verification_20261130.json"
+    },
+    {
+      "slide": 29,
+      "title": "What is verified, and what remains open",
+      "sources": "docs/CURRENT_STATUS_AND_RESULTS.md; docs/DETERMINISTIC_VOXELIZATION_FIX_20261130.md"
+    },
+    {
+      "slide": 30,
+      "title": "How I would explain the contribution",
+      "sources": "IMPLEMENTATION_ARCHITECTURE.md; docs/CURRENT_STATUS_AND_RESULTS.md"
+    }
+  ],
+  "images": [
+    "rviz-screencast-1.png",
+    "rviz-screencast-2.png",
+    "rviz-filter-counters-2026-10-23.png",
+    "coda-pilot-first-frame.png"
+  ]
+}

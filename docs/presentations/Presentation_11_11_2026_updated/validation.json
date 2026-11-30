@@ -1,0 +1,12 @@
+{
+  "slides": 30,
+  "original_preamble_exactly_preserved": true,
+  "built_in_editor_compile": "success",
+  "pdf_export": "Existing installed pdfLaTeX, two passes; no TeX installation",
+  "visual_review": "All30 slides inspected in rendered contact sheets; finalscore-table andalgorithm-diagram inspected full size.",
+  "overfull_boxes": 0,
+  "study_guide_words": 6318,
+  "evidence_cutoff": "2026-11-30",
+  "scope": "Presentation/documentation only; no new model experiment or deployment.",
+  "source_sha256": "012db22760a32f17a2eb8cb6be4ce7f141f0124198e7c216765d60a8baf2cac9"
+}

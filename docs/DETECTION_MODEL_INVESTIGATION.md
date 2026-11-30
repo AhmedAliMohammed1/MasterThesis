@@ -1,5 +1,7 @@
 # Why detections remain inaccurate: model and input investigation
 
+Current-state note — 30 November 2026: this page preserves its dated investigation and recommendations. Latest-frame scheduling and deterministic GPU voxelization are now implemented and independently verified natively; see the [current fix report](DETERMINISTIC_VOXELIZATION_FIX_20261130.md). Earlier statements about pending workers, unchanged defaults or offline-only capacity controls describe that earlier stage. Accuracy acceptance and Docker deployment of the new revision remain unverified.
+
 Reviewed 9 November 2026. This is a diagnosis, not an accuracy fix. No production source, model, engine, original cloud, annotation or frozen result was changed in this investigation.
 
 ## What the evidence establishes

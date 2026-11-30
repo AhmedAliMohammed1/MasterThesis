@@ -1,6 +1,6 @@
 # Start the project and replay Ouster data
 
-Reviewed 8 November 2026. This guide starts with a working host NVIDIA driver, Docker and NVIDIA Container Toolkit. For a live sensor, its ROS driver must already work. Run commands from the project root. The current checkout is `/media/ae/New Volume/MasterThesis`; quote that path because it contains a space.
+Reviewed 30 November 2026. This guide starts with a working host NVIDIA driver, Docker and NVIDIA Container Toolkit. For a live sensor, its ROS driver must already work. Run commands from the project root. The current checkout is `/media/ae/New Volume/MasterThesis`; quote that path because it contains a space.
 
 **Current research choice:** use reflectivity/255 for development. It gave better vehicle localization from above than signal/65,535 on the annotated diagnostic subset, but both had zero qualifying 3D matches. [Results and proposal](OUSTER_CHANNEL_DECISION.md).
 
@@ -60,7 +60,7 @@ sudo bash tools/start_ouster_bag.sh        # raw01, default
 # sudo bash tools/start_ouster_bag.sh ouster1
 ```
 
-Default data root: `<checkout>/../rosbags`, currently `/media/ae/New Volume1/rosbags`:
+Default data root: `<checkout>/../rosbags`, currently `/media/ae/New Volume/rosbags`:
 
 ```text
 raw01/ouster1_raw_01_0-001.mcap
@@ -138,6 +138,8 @@ For repeat runs, skip image preparation and repeat the chosen live/bag launch co
 [Detailed troubleshooting](LIVE_OUSTER_TROUBLESHOOTING.md) separates current checks from the original physical-host repair history.
 
 ## Recorded verification
+
+The latest runtime passed the [30 November independent native verification](DETERMINISTIC_VOXELIZATION_FIX_20261130.md). Older figures below describe their original runs, not a new Docker deployment.
 
 The deployment/shutdown change passed 91 Python and seven C++/ROS tests at that stage. Actual GPU replay observed 20 raw clouds, 20 adapted clouds and 19 detection arrays, with zero sampled rejection/error counters. One interrupt removed the player in 0.490 s and pipeline in 0.487 s. [Run identity](../config/launcher_fix_validation.json). The later channel study increased the Python suite to 119 tests and made 1,120 direct GPU inferences; that study did not revalidate ROS A/B transport. See [current status](CURRENT_STATUS_AND_RESULTS.md).
 
