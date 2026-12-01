@@ -1,0 +1,270 @@
+POINTPILLARS: EVERYDAY COMMANDS AND RUNTIME PARAMETERS
+Updated: 1 December 2026
+
+Run commands individually. This is a reference file, not a shell script.
+Examples use container pointpillars, node /pointpillars, and the Ouster bag
+profile (ROS domain99, Fast DDS). Commands inside the container inherit its
+ROS setup/domain through /entrypoint.sh.
+
+1. ALWAYS START FROM THE PROJECT ROOT
+
+cd '/media/ae/New Volume/MasterThesis'
+
+If already inside the tools directory, the command above still puts you in
+the correct location. Do not write tools/tools/start_ouster.sh.
+
+2. CHANGE THE LIVE DETECTION CONFIDENCE THRESHOLD
+
+# Example: show candidates scoring at least0.30.
+sudo docker exec pointpillars /entrypoint.sh ros2 param set /pointpillars confidence_threshold 0.3
+
+# Alternative examples. Run only the one you want:
+sudo docker exec pointpillars /entrypoint.sh ros2 param set /pointpillars confidence_threshold 0.25
+sudo docker exec pointpillars /entrypoint.sh ros2 param set /pointpillars confidence_threshold 0.4
+
+# Read the actual current threshold:
+sudo docker exec pointpillars /entrypoint.sh ros2 param get /pointpillars confidence_threshold
+
+Allowed range:0.0 to1.0, finite. Use decimal notation, e.g.1.0 rather than1.
+Lower thresholds publish more existing candidates, often more false positives.
+They do not repair class/position/height or recover candidates already removed
+by the engine's internal score gate (about0.1) or NMS.
+The examples above are choices, not a claim about the current live threshold.
+
+3. CHANGE THE LIVE INPUT Z SHIFT
+
+# Current manually selected trial value:
+sudo docker exec pointpillars /entrypoint.sh ros2 param set /pointpillars input_z_offset_m 1.05
+
+# Other trial values, if deliberately wanted:
+sudo docker exec pointpillars /entrypoint.sh ros2 param set /pointpillars input_z_offset_m 1.0
+sudo docker exec pointpillars /entrypoint.sh ros2 param set /pointpillars input_z_offset_m 1.1
+
+# Undo the height trial:
+sudo docker exec pointpillars /entrypoint.sh ros2 param set /pointpillars input_z_offset_m 0.0
+
+# Read the actual current setting:
+sudo docker exec pointpillars /entrypoint.sh ros2 param get /pointpillars input_z_offset_m
+
+Units:metres. Finite allowed interval:[-5,5]. The code default is0.0.
+With1.05: z_model=z_original+1.05. Predicted box centre Z maps back by subtracting
+1.05. The original published cloud stays unchanged. The model may change class,
+score, XY or dimensions because it receives different input. Some points can
+enter/leave the model's Z range, so this is not just moving displayed boxes.
+
+Current manual tuning history:+1.0 -> +1.1 -> +1.05m. Measurements and labeled
+accuracy reported in the study belong to+1.0m, not+1.05m. This is experimental
+input-reference tuning, not measured mounting calibration or accepted accuracy.
+
+4. CHANGE THE LIVE HORIZONTAL ROTATION
+
+# Provisional correction supported by the physical landmark clicks:
+sudo docker exec pointpillars /entrypoint.sh ros2 param set /pointpillars input_frame_rotation yaw_180
+
+# Undo only the horizontal rotation:
+sudo docker exec pointpillars /entrypoint.sh ros2 param set /pointpillars input_frame_rotation none
+
+# Read the actual setting:
+sudo docker exec pointpillars /entrypoint.sh ros2 param get /pointpillars input_frame_rotation
+
+Values:none or yaw_180. The code default is none. yaw_180 maps(x,y) to(-x,-y)
+for inference and maps box XY/yaw back afterward. It is not a literal X/Y swap.
+Rotation and height are independent parameters; changing one leaves the other.
+NVIDIA documents X-forward/Y-left/Z-up, with LiDAR-centred origin. The exact
+sensor extrinsic remains uncalibrated. Z shift is a separate experimental option.
+
+5. INSPECT PARAMETERS WITHOUT CHANGING THEM
+
+sudo docker exec pointpillars /entrypoint.sh ros2 node list
+sudo docker exec pointpillars /entrypoint.sh ros2 param list /pointpillars
+sudo docker exec pointpillars /entrypoint.sh ros2 param describe /pointpillars input_z_offset_m
+sudo docker exec pointpillars /entrypoint.sh ros2 param describe /pointpillars processing_mode
+sudo docker exec pointpillars /entrypoint.sh ros2 param dump /pointpillars
+
+# Save a snapshot on the HOST for your experiment record:
+sudo docker exec pointpillars /entrypoint.sh ros2 param dump /pointpillars > /tmp/pointpillars-parameters.yaml
+
+A dump records values; it does not automatically restore them at startup.
+
+6. BUILD THE IMAGE WHEN APPLICATION CODE CHANGES
+
+sudo env PP_BUILD_ONLY=1 bash tools/deploy.sh
+
+This builds/checks pp-infer:jazzy-trt10 without starting another detector.
+Matching runtime inputs can reuse the image. Source changes reuse dependency
+layers where cached; missing caches/first builds can need downloads. Compatible
+TensorRT engines reuse pp-engines. The script does not automatically delete all
+old images/caches. Rebuilding an image does not replace a running container.
+Documentation edits and runtime param changes do not require a rebuild.
+
+7. START THE OUSTER RECORDED PIPELINE IN SEPARATE TERMINALS
+
+Only start these if the corresponding containers are not already running.
+Check with docker ps first. One detector and one player per topic/domain.
+
+# Terminal1: adapter+detector, explicitly retaining the manual trial:
+sudo env PP_INPUT_FRAME_ROTATION=yaw_180 PP_INPUT_Z_OFFSET_M=1.05 PP_CONFIDENCE_THRESHOLD=0.3 PP_PROCESSING_MODE=all_frames bash tools/start_ouster.sh bag
+
+# Terminal2: raw01 at original speed, looping, bounded prefetch:
+sudo env PP_BAG_RATE=1.0 PP_BAG_LOOP=1 PP_BAG_DELAY=3 PP_BAG_READ_AHEAD=20 bash tools/start_ouster_bag.sh raw01
+
+# Alternative recording (replace the raw01 player, do not add a second one):
+sudo env PP_BAG_RATE=1.0 PP_BAG_LOOP=1 PP_BAG_READ_AHEAD=20 bash tools/start_ouster_bag.sh ouster1
+
+# One pass without an initial delay (helper safely omits ROS --delay for0):
+sudo env PP_BAG_RATE=1.0 PP_BAG_LOOP=0 PP_BAG_DELAY=0 PP_BAG_READ_AHEAD=20 bash tools/start_ouster_bag.sh raw01
+
+These are foreground launchers; keep the terminal open. Ctrl+C stops the process
+owned by that launcher. The currently running trial may use detached containers,
+so closing an unrelated terminal does not necessarily stop it.
+The threshold0.3 is an explicit example choice, not a proven optimal value.
+PP_BAG_RATE is playback speed, not confidence or LiDAR point quality.
+
+8. OPEN THE BUFFERED RVIZ VIEWER (NORMAL DESKTOP USER, WITHOUT SUDO)
+
+PP_VIEWER_UDP_BUFFER=1 bash tools/visualize.sh bag
+
+Use the bag profile's fixed frame ouster1_lidar. Avoid multiple old RViz windows
+when comparing smoothness. Colours, point size and camera view are viewer
+settings, not detector model parameters. Close the unwanted window normally.
+
+9. INSPECT TOPICS AND UPDATE RATES
+
+sudo docker exec pointpillars /entrypoint.sh ros2 topic list -t
+sudo docker exec pointpillars /entrypoint.sh ros2 topic info /point_cloud --verbose
+
+# Run one rate monitor at a time; Ctrl+C stops that monitor:
+sudo docker exec pointpillars /entrypoint.sh ros2 topic hz /ouster1/points
+sudo docker exec pointpillars /entrypoint.sh ros2 topic hz /point_cloud
+sudo docker exec pointpillars /entrypoint.sh ros2 topic hz /bbox
+
+The active pipeline publishes point clouds, not an /image topic. Use the actual
+topic list. Topic reception rate is not the same as RViz rendering FPS. A slow
+monitor can itself miss large messages, so do not equate every low observed rate
+with source loss.
+
+10. INSPECT PERFORMANCE, DETECTION COUNTS AND ADAPTER ERRORS
+
+sudo docker exec pointpillars /entrypoint.sh ros2 topic echo /pointpillars/performance --qos-durability transient_local --once
+sudo docker exec pointpillars /entrypoint.sh ros2 topic echo /bbox/stats --qos-durability transient_local --once
+sudo docker exec pointpillars /entrypoint.sh ros2 topic echo /ouster_adapter/stats --qos-durability transient_local --once
+sudo env PP_MONITOR_BACKEND=docker bash tools/monitor_detections.sh once
+sudo env PP_MONITOR_BACKEND=docker bash tools/monitor_detections.sh threshold
+
+Transient-local --once can return the latest retained message, which might be
+old if processing stopped. Check its header and whether new reports continue.
+Performance reports include processing_mode, voxelization_mode,
+input_frame_rotation, input_z_offset_m and processing-stage times.
+replaced_pending_frames_total counts replaced waiting scans in latest mode.
+That counter does not count individual points omitted by voxel capacity limits.
+A count of box events is not a count of correct objects or unique tracked people.
+
+11. CHECK CONTAINERS, LOGS, GPU, MEMORY AND DISK USE
+
+sudo docker ps -a
+sudo docker logs --timestamps --tail 100 pointpillars
+sudo docker logs --timestamps --tail 100 pointpillars-ouster-bag
+sudo docker stats --no-stream pointpillars pointpillars-ouster-bag
+nvidia-smi
+free -h
+df -h '/media/ae/New Volume'
+sudo docker system df
+
+These inspect the system. They do not delete images or recorded data.
+
+12. PAUSE/STEP/RESUME THE BAG FOR INSPECTION
+
+# Verify the actual player service names first:
+sudo docker exec pointpillars /entrypoint.sh ros2 service list -t
+
+# For the default /rosbag2_player node:
+sudo docker exec pointpillars /entrypoint.sh ros2 service call /rosbag2_player/pause rosbag2_interfaces/srv/Pause '{}'
+sudo docker exec pointpillars /entrypoint.sh ros2 service call /rosbag2_player/play_next rosbag2_interfaces/srv/PlayNext '{}'
+sudo docker exec pointpillars /entrypoint.sh ros2 service call /rosbag2_player/resume rosbag2_interfaces/srv/Resume '{}'
+
+Pause before PlayNext. Repeat PlayNext for further messages. Header timestamps
+in these recordings can repeat/wrap; identify exact evaluation frames by bag
+record index/time and source hashes. Allow already queued processing to settle.
+
+13. STOP THE CURRENT DETACHED PIPELINE WHEN YOU WANT TO STOP IT
+
+# Stop the source first, then the adapter/detector:
+sudo docker stop pointpillars-ouster-bag
+sudo docker stop pointpillars
+
+The launchers use --rm, so stopped containers may disappear automatically.
+Stopping does not delete the built image, engine volume or original MCAP.
+
+14. OTHER SETTINGS: WHICH ONES NEED RESTART?
+
+Dynamic in our detector (ros2 param set, no rebuild/restart):
+  confidence_threshold       decimal in[0,1]
+  input_z_offset_m            decimal in[-5,5]m
+  input_frame_rotation       none or yaw_180
+
+Startup/read-only in our implementation (restart with desired settings):
+  processing_mode            PP_PROCESSING_MODE=all_frames or latest
+  voxelization_mode          PP_VOXELIZATION_MODE=deterministic or nvidia
+  class_names, engine_path, intensity_scale, nms_iou_thresh, pre_nms_top_n
+  Adapter input/output topics, QoS/history, intensity_source/divisor/clip_max,
+  point/memory limits
+
+Do not assume every startup ROS parameter has a matching environment variable.
+NMS threshold/top_n, for example, are currently set through detector YAML/ROS
+startup arguments; generic launchers do not provide a dedicated NMS env switch.
+Inspect docker/node.yaml and the entrypoint when changing those settings.
+The model's point range, voxel size, pillar/point limits and anchors are embedded
+in the exported model/plugins. They are not editable runtime ROS parameters.
+Changing that contract can require an appropriate export and engine rebuild.
+
+Example startup choices (replace the detector launch in section7):
+  all_frames: process delivered scans sequentially; overload can accumulate lag.
+  latest: replace a waiting scan when a newer one arrives; reduces stale backlog
+          but skips superseded scans. It does not lower per-scan point resolution.
+  deterministic: stable selection/reductions for tested repeatability.
+  nvidia: original backend for comparisons, with earlier repeatability issues.
+
+Adapter startup variables, when intentionally changing the experiment:
+  PP_OUSTER_INTENSITY_SOURCE=reflectivity
+  PP_OUSTER_INTENSITY_DIVISOR=255.0
+  PP_OUSTER_INTENSITY_CLIP_MAX=0.0
+Defaults are reflectivity/255, clipping disabled. Changing numeric intensity
+range does not establish a match to training sensor physics.
+
+15. HOW CAN A PARAMETER CHANGE WHILE THE PROGRAM IS RUNNING?
+
+A. /entrypoint.sh sources ROS and executes the ros2 CLI inside the running
+   container. It does not restart the detector when used with ros2 param set.
+B. ros2 param set sends a request to the running node's parameter service.
+C. The node validates name/type/value and read-only rules. Invalid or read-only
+   changes fail and leave the accepted settings unchanged.
+D. On success, the node stores the new value in process memory:
+   - Confidence: the publisher reads confidence_threshold on each publication
+     and filters the already inferred/NMS-filtered boxes at that point.
+   - Rotation/Z: a post-commit callback updates the input-alignment settings.
+     A mutex protects the pair. Each frame snapshots the pair before packing,
+     then uses that same snapshot to invert its predicted boxes.
+E. A frame already being processed can finish with its older transform. Later
+   frames use the new transform. Diagnostic reports identify each frame's
+   actual transform. Confidence can change at the next publication, including
+   publication of a frame whose inference started before that update.
+
+No network weights, ONNX file, TensorRT engine or Docker image is rewritten by
+these dynamic updates. This is possible because application code explicitly
+reads these supported settings during operation. A parameter merely existing
+in ROS would not by itself make arbitrary cached code use its changed value.
+
+Runtime settings are temporary. Editing an env variable in a different terminal
+also does not change an already running process. Restart reads configuration
+again from startup arguments/env/YAML. To retain your trial after restarting,
+use the explicit environment variables in section7, or intentionally update the
+startup configuration. Current code defaults remain rotation none and Z0.0.
+
+Source references (paths relative to project root):
+  src/pp_inference_node.cpp: transform validation, post-commit update, snapshot
+  src/detection_output.cpp: confidence validation and per-publication read
+  src/pointcloud_adapter.cpp: read-only detector configuration
+  src/ouster_adapter_node.cpp: read-only adapter configuration
+  docker/entrypoint.sh: startup values and ROS setup
+  docs/STARTUP_AND_REPLAY.md: full launch/replay guide
+  docs/BOX_HEIGHT_ALIGNMENT_STUDY_20261201.md: measurements and experiment limits
