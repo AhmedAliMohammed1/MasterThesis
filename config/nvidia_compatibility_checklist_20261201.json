@@ -405,7 +405,7 @@
       "status": "pending",
       "current_value": "Unknown \u2014 user explicitly answered unknown on 2026-12-01",
       "source": "ros-readme",
-      "next_action": "Establish access to physical sensor, original sensor metadata or recording owner; do not infer OS series from channel count"
+      "next_action": "User has access to physical sensor on another machine; check sensor label or metadata there"
     },
     {
       "id": "S2",
@@ -423,7 +423,7 @@
       "evidence_level": "our_collection_info",
       "reference": "Recover beam/extrinsic metadata, driver version and applied transforms",
       "status": "pending",
-      "current_value": null,
+      "current_value": "User confirms no sensor metadata JSON or original driver configuration on this machine; sensor accessible elsewhere",
       "source": "ros-readme",
       "next_action": "No original metadata/calibration topic in inspected primary bag"
     },
@@ -499,10 +499,10 @@
       "item": "Motion and preprocessing provenance",
       "evidence_level": "our_collection_info",
       "reference": "Record whether vehicle moved, frames were deskewed/filtered and how timing was used",
-      "status": "pending",
-      "current_value": null,
+      "status": "partly_verified",
+      "current_value": "User reports car stationary during the recordings under discussion; deskew/filter provenance remains unknown",
       "source": "our-audits",
-      "next_action": "Supporting provenance, not a separately documented mandatory NVIDIA input field"
+      "next_action": "Vehicle ego-motion is less likely to explain distortion; do not infer absence of moving objects or independently measured zero sensor motion"
     },
     {
       "id": "O1",
@@ -556,7 +556,20 @@
       "item": "S1",
       "answer": "unknown",
       "resolved": false
+    },
+    {
+      "date": "2026-12-01",
+      "item": "S1/S3",
+      "answer": "Physical LiDAR accessible on another machine; no metadata/driver config here",
+      "resolved": false
+    },
+    {
+      "date": "2026-12-01",
+      "item": "T1",
+      "answer": "Car stationary",
+      "resolved": false,
+      "scope": "User-reported acquisition condition, not measured motion calibration"
     }
   ],
-  "next_question": "Is the physical sensor accessible, or are only recorded bag files available?"
+  "next_question": "Was the LiDAR mounted approximately level, tilted downward, or tilted upward?"
 }

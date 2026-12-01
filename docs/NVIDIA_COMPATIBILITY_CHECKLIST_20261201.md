@@ -86,7 +86,7 @@ Statuses distinguish numerical checks from physical calibration. The collection 
 | M2 | Input shape/type/capacity | Exact export inspected; current packing previously checked | Filled |
 | S1 | Exact Ouster model | User answered **unknown** on1December;128 rows measured | **Pending:** sensor label, original metadata or recording owner |
 | S2 | Firmware/acquisition mode | 1024 columns,128 rows; roughly20Hz bag stream observed | Firmware and configured scan mode; observations alone do not identify sensor |
-| S3 | Original metadata/driver | Source cloud frame is `ouster1_lidar` | Sensor JSON, driver version/config and applied transforms |
+| S3 | Original metadata/driver | Frame `ouster1_lidar`; user confirms no metadata/config on this machine | Retrieve sensor JSON, driver version/config and transforms from the other machine |
 | G1 | Origin/units | LiDAR-centred convention documented; metre scale supported by range comparison | Actual recording origin offset from metadata |
 | G2 | Axes/mounting rotation | Front/front-left clicks support a rough180° reversal; body marks support approximate Z-up | Exact yaw/pitch/roll; no calibrated extrinsic accepted |
 | G3 | Mounting height | Outside above windshield confirmed | Actual optical-centre measurement;1.58m remains an assumption; BMW model uncertain |
@@ -94,7 +94,7 @@ Statuses distinguish numerical checks from physical calibration. The collection 
 | P1 | ROI/pillars | Inspected values above; unshifted range coverage measured | Filled for contract; preserve export settings |
 | P2 | Point selection | Stable first32, marked lower-body omissions measured | Coverage-aware comparison plus labeled accuracy; original training parity unknown |
 | P3 | Numerical packing | Finite checks, count, layout and complete replay previously checked | Filled within recorded test scope |
-| T1 | Motion/provenance | Only cloud topic in inspected primary recording | Whether moving, deskewed or filtered; source timing/transform provenance |
+| T1 | Motion/provenance | User reports the car was **stationary**; only cloud topic in inspected primary recording | Deskew/filter provenance remains unknown; moving targets can still change during a scan |
 | O1 | Output convention/classes | Label order and centre geometry established | Filled within inspected decoder scope |
 | O2 | Threshold/NMS | Embedded floor≈0.1, live publication0.4, NMS0.01/top4096 | Evaluate operating point on labels; do not maximize unlabeled scores |
 | E1 | Accuracy acceptance | Partial user-marked points available | Independent complete labels, matching policy, fixed evaluation split and acceptance targets |
@@ -120,3 +120,7 @@ If original model metadata remains missing, questions for NVIDIA are: for the ex
 ### First user response
 
 S1: **unknown**, explicitly supplied by the user on1December. The field remains pending. Next establish whether the physical sensor is accessible or only recorded data is available, so we can choose how to recover its identity. Do not repeatedly request firmware/calibration values that depend on the same missing source.
+
+### Acquisition condition supplied on1December
+
+The sensor is accessible on another machine. No sensor metadata JSON or original driver configuration is available on this machine. The user reports that the car was **stationary** during the recordings under discussion. This reduces concern about vehicle ego-motion distortion, but is not an independent motion measurement and does not rule out moving people, objects or sensor vibration. S1/S2/S3 remain pending; T1 is partly filled. Next ask whether the sensor was mounted approximately level, tilted downward or tilted upward; exact angle remains uncalibrated.
