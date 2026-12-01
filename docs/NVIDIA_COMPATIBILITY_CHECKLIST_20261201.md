@@ -86,7 +86,7 @@ Statuses distinguish numerical checks from physical calibration. The collection 
 | M2 | Input shape/type/capacity | Exact export inspected; current packing previously checked | Filled |
 | S1 | Exact Ouster model | User answered **unknown** on1December;128 rows measured | **Pending:** sensor label, original metadata or recording owner |
 | S2 | Firmware/acquisition mode | 1024 columns,128 rows; roughly20Hz bag stream observed | Firmware and configured scan mode; observations alone do not identify sensor |
-| S3 | Original metadata/driver | Frame `ouster1_lidar`; user confirms no metadata/config on this machine | Retrieve sensor JSON, driver version/config and transforms from the other machine |
+| S3 | Original metadata/driver | Both bags contain48-byte Ouster-style `/ouster1/points`; project XYZI adapter preserves XYZ | Original driver/republisher identity and transforms still unknown; retrieve config elsewhere |
 | G1 | Origin/units | LiDAR-centred convention documented; metre scale supported by range comparison | Actual recording origin offset from metadata |
 | G2 | Axes/mounting rotation | Clicks support rough180° reversal; body marks support approximate Z-up; user recalls a small downward mounting tilt | Exact yaw/pitch/roll and whether driver already levelled XYZ; no calibrated extrinsic accepted |
 | G3 | Mounting height | Outside above windshield confirmed | Actual optical-centre measurement;1.58m remains an assumption; BMW model uncertain |
@@ -128,3 +128,9 @@ The sensor is accessible on another machine. No sensor metadata JSON or original
 ### Mounting recollection supplied on1December
 
 The user recalls that the LiDAR was tilted downward by a small, unmeasured angle. This is provisional physical-mount information, not measured pitch or a known coordinate transform. A ground slope in the cloud could reflect mounting, road slope or other surfaces; the recollection does not validate previous candidate planes. No correction was applied. Before compensating, establish whether the recorded XYZ is sensor-native or has already been transformed/levelled by the driver or another program, to avoid applying compensation twice.
+
+### Recording-stage evidence supplied and checked on1December
+
+The user recalls recording the project's point-cloud topics. Fresh topic inventory and first-message inspection of both raw01 and ouster1 confirms `/ouster1/points`, frame `ouster1_lidar`, point_step48, and fields x/y/z/t/ring/range/signal/near_ir/reflectivity/flags. This is not the known adapter output: the current adapter and its7November source snapshot (`5c969c8`) both emit16-byte FLOAT32 XYZI and copy XYZ without geometric transformation. Thus the saved format is consistent with the pipeline before the project's XYZI adapter. A republisher could preserve that layout while changing XYZ, so this does not prove a direct driver connection or absence of upstream levelling.
+
+No original `ros2 bag record` command was found in the scoped tools/docker search or matching git-history search. The driver launch file/parameters from the other machine remain the next evidence needed to settle sensor-frame conversion, levelling or other upstream transforms. The user's recollection is not treated as calibrated provenance, and no new transform was applied.

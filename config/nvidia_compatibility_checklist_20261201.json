@@ -422,10 +422,10 @@
       "item": "Sensor metadata and driver config",
       "evidence_level": "our_collection_info",
       "reference": "Recover beam/extrinsic metadata, driver version and applied transforms",
-      "status": "pending",
-      "current_value": "User confirms no sensor metadata JSON or original driver configuration on this machine; sensor accessible elsewhere",
+      "status": "partly_verified",
+      "current_value": "User recalls recording project point-cloud topics. Fresh first-message inspection of both bags confirms only /ouster1/points, frame ouster1_lidar, 48-byte Ouster-style records. Known project adapter outputs16-byte XYZI and preserves XYZ; upstream driver/republisher transformations still unknown.",
       "source": "ros-readme",
-      "next_action": "No original metadata/calibration topic in inspected primary bag"
+      "next_action": "Recover original Ouster driver launch/parameters on the other machine; recorded schema alone does not establish upstream XYZ transforms"
     },
     {
       "id": "G3",
@@ -576,7 +576,54 @@
       "answer": "User remembers a small downward mounting angle",
       "resolved": false,
       "scope": "Recollection only; angle not measured and no correction applied"
+    },
+    {
+      "date": "2026-12-01",
+      "item": "S3/T1",
+      "answer": "User thinks the clouds were recorded from point-cloud topics in this project",
+      "resolved": false,
+      "scope": "Recollection; exact recording command/producer configuration unavailable"
     }
   ],
-  "next_question": "Were these clouds recorded directly from the Ouster driver, or had another program transformed or levelled them?"
+  "next_question": "On the other machine, obtain the Ouster driver launch/configuration used for recording; do not infer levelling solely from the saved topic.",
+  "recording_topic_evidence": {
+    "inspection": "Fresh topic inventory and first PointCloud2 message in each primary MCAP; not a new whole-bag audit",
+    "recordings": [
+      "raw01",
+      "ouster1"
+    ],
+    "topic": "/ouster1/points",
+    "frame": "ouster1_lidar",
+    "point_step_bytes": 48,
+    "fields": [
+      "x",
+      "y",
+      "z",
+      "t",
+      "ring",
+      "range",
+      "signal",
+      "near_ir",
+      "reflectivity",
+      "flags"
+    ],
+    "known_adapter_output": {
+      "topic_default": "/point_cloud",
+      "point_step_bytes": 16,
+      "fields": [
+        "x",
+        "y",
+        "z",
+        "intensity"
+      ],
+      "xyz_behavior": "Byte copies, no rotation/levelling"
+    },
+    "reviewed_source_snapshots": {
+      "historical_commit": "5c969c8",
+      "historical_adapter_sha256": "9fdce161d6b3e8ed9614ac9637616d08a45e773b32a981e69fd597639ef7da52",
+      "current_adapter_sha256": "3120ff7faf541c8a5a849efa9f8de4227947807a3f3b50b0194fa5f0693776be"
+    },
+    "inference": "Consistent with pre-XYZI-adapter Ouster-style output; producer identity and upstream transforms are not proven by a topic name/schema",
+    "recording_command": "No ros2 bag record command found in the scoped project tools/docker search or matching git history search"
+  }
 }
