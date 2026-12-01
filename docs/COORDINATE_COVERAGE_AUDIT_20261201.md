@@ -109,3 +109,35 @@ For new clicks, run `tools/record_coordinate_landmarks.py --output /tmp/new-land
 Next, obtain a known floor patch/metadata and precise car direction before accepting a production extrinsic. For detection quality, compare balanced point selection against the current deterministic first32 on these same marked body regions, then evaluate on independently labeled scenes. Existing older unlabeled policy experiments did not establish an accuracy gain, so the new target must be preserved body coverage and matched-label performance, not maximizing confidence.
 
 Validation: four coordinate/range/plane controls, two ground controls and five transform controls passed (**11 tests**); Python compilation, data-consistency assertions and diff checks passed. Positive plane controls validate numerical fitting but explicitly do not claim physical calibration. Raw observations are local under `.recovery/verification/coordinate-coverage-20261130/`; the [machine-readable audit record](../config/coordinate_coverage_audit_20261201.json) preserves numerical results, provenance and limitations.
+
+## RViz visualization of the rotation comparison
+
+A separate saved-result comparison uses `rviz/frame_rotation_trial.rviz` and the existing publisher with `--topic-prefix /frame_rotation_trial`. It combines eleven raw01 and four marked ouster1 scans. The display is explicitly **Rz 180°, Z +0 m**, unlike the preceding −1.5 m Z experiment. All predictions are mapped back onto their original finite source cloud, with green baseline boxes, magenta rotated-input predictions and yellow partial user-marked body points where available. Labels show bag, source index, box counts and transform. Empty box sets are expected for some frames.
+
+The fifteen snapshots cycle every six seconds, starting with ouster1 scan1403, raw01 scan10 and raw01 scan794 to illustrate different outcomes. This display ordering is chosen for explanation, not unbiased accuracy estimation. `frame_index=-1` is automatic cycling; indices 0–14 freeze individual frames. The selection control was tested on the real node: index2 showed raw01 scan794 with zero baseline and two trial boxes; invalid index999 was rejected; -1 resumed cycling. One trial publisher and one RViz subscriber were verified. RViz startup/subscription and OpenGL4.6 were observed. Cloud hashes were rechecked after merging the saved results. No fresh inference was performed for this visualization.
+
+Freeze the first user-marked scan:
+
+```bash
+sudo docker exec pointpillars /entrypoint.sh ros2 param set /frame_rotation_trial_source frame_index 0
+```
+
+Show a frame with different published boxes:
+
+```bash
+sudo docker exec pointpillars /entrypoint.sh ros2 param set /frame_rotation_trial_source frame_index 2
+```
+
+Resume cycling:
+
+```bash
+sudo docker exec pointpillars /entrypoint.sh ros2 param set /frame_rotation_trial_source frame_index -1
+```
+
+The running publisher uses `/tmp/frame-rotation-view` inside the detector container. Its source saved-result bundle is `.recovery/verification/coordinate-coverage-20261130/rotation-view`; local frozen input files are required for reproduction. Start the publisher with `tools/view_z_offset_trial.py --report <bundle>/report.json --topic-prefix /frame_rotation_trial --period 6` in the matching ROS domain. Open RViz with:
+
+```bash
+RVIZ_CONFIG="$PWD/rviz/frame_rotation_trial.rviz" bash tools/visualize.sh bag
+```
+
+This view replaces the coordinate-click window for this session; the ordinary live viewer and detector/player remain separate. The [visualization verification record](../config/frame_rotation_rviz_20261201.json) records the fifteen-frame order, point-cloud identities and checks. The user-confirmed signs suggest a rotation hypothesis; the viewer is not labeled as an accepted model accuracy correction.
