@@ -625,5 +625,23 @@
     },
     "inference": "Consistent with pre-XYZI-adapter Ouster-style output; producer identity and upstream transforms are not proven by a topic name/schema",
     "recording_command": "No ros2 bag record command found in the scoped project tools/docker search or matching git history search"
+  },
+  "input_height_trial_20261201": {
+    "input_z_offset_m": 1.0,
+    "default": 0.0,
+    "scope": "Live raw01 experiment with inverse-mapped boxes, not measured mounting calibration or accepted accuracy repair",
+    "report": "docs/BOX_HEIGHT_ALIGNMENT_STUDY_20261201.md",
+    "test_vehicle_3d_tp_at_03": [
+      0,
+      4
+    ],
+    "test_vehicle_3d_fp_at_03": [
+      39,
+      58
+    ],
+    "test_pedestrian_tp": [
+      0,
+      0
+    ]
   }
 }

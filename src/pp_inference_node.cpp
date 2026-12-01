@@ -22,7 +22,7 @@
 
 #define BOOST_BIND_NO_PLACEHOLDERS
 
-#include <atomic>
+#include <mutex>
 #include <chrono>
 #include <memory>
 #include <iostream>
@@ -80,11 +80,19 @@ public:
 
     rcl_interfaces::msg::ParameterDescriptor rotation_descriptor;
     rotation_descriptor.description = "none or yaw_180: rotate packed XY before inference and map boxes back; no Z/intensity change.";
-    frame_rotation_.store(pp_infer::parse_input_frame_rotation(
-      declare_parameter<std::string>("input_frame_rotation", "none", rotation_descriptor)));
+    frame_rotation_ = pp_infer::parse_input_frame_rotation(
+      declare_parameter<std::string>("input_frame_rotation", "none", rotation_descriptor));
+    rotation_descriptor.description = "Experimental packed-input Z translation in metres; boxes are mapped back. Default zero. Not sensor calibration.";
+    input_z_offset_ = declare_parameter<double>("input_z_offset_m", 0.0, rotation_descriptor);
+    pp_infer::validate_input_z_offset(input_z_offset_);
     rotation_validator_ = add_on_set_parameters_callback([](const std::vector<rclcpp::Parameter>& parameters) {
       rcl_interfaces::msg::SetParametersResult result; result.successful = true;
       for (const auto& parameter : parameters) {
+        if (parameter.get_name() == "input_z_offset_m") {
+          try { pp_infer::validate_input_z_offset(parameter.as_double()); }
+          catch (const std::exception& error) { result.successful = false; result.reason = error.what(); }
+          continue;
+        }
         if (parameter.get_name() != "input_frame_rotation") continue;
         try {
           if (parameter.get_type() != rclcpp::ParameterType::PARAMETER_STRING)
@@ -97,12 +105,15 @@ public:
     // Update only after the entire parameter transaction commits. A different
     // validator can still reject a transaction containing this parameter.
     rotation_commit_ = add_post_set_parameters_callback([this](const std::vector<rclcpp::Parameter>& parameters) {
-      for (const auto& parameter : parameters) if (parameter.get_name() == "input_frame_rotation") {
-        frame_rotation_.store(pp_infer::parse_input_frame_rotation(parameter.as_string()));
+      std::lock_guard<std::mutex> lock(alignment_mutex_);
+      for (const auto& parameter : parameters) {
+        if (parameter.get_name() == "input_z_offset_m") input_z_offset_ = parameter.as_double();
+        if (parameter.get_name() != "input_frame_rotation") continue;
+        frame_rotation_ = pp_infer::parse_input_frame_rotation(parameter.as_string());
         RCLCPP_INFO(get_logger(), "Input frame rotation: %s; published boxes remain in the original cloud frame", parameter.as_string().c_str());
       }
     });
-    RCLCPP_INFO(get_logger(), "Input frame rotation: %s", pp_infer::input_frame_rotation_name(frame_rotation_.load()));
+    RCLCPP_INFO(get_logger(), "Input frame rotation: %s", pp_infer::input_frame_rotation_name(frame_rotation_));
 
     output = std::make_unique<pp_infer::DetectionOutput>(*this, class_names, processing_mode == "latest" ? 1 : 700);
     descriptor.description = "deterministic fixes voxel selection/reductions; nvidia retains the original backend.";
@@ -137,7 +148,9 @@ private:
   using Clock = std::chrono::steady_clock;
   std::string processing_mode;
   std::string voxelization_mode;
-  std::atomic<pp_infer::InputFrameRotation> frame_rotation_{pp_infer::InputFrameRotation::none};
+  std::mutex alignment_mutex_;
+  pp_infer::InputFrameRotation frame_rotation_{pp_infer::InputFrameRotation::none};
+  double input_z_offset_{0.0};
   rclcpp::Node::OnSetParametersCallbackHandle::SharedPtr rotation_validator_;
   rclcpp::Node::PostSetParametersCallbackHandle::SharedPtr rotation_commit_;
   pp_infer::LatestFrame<sensor_msgs::msg::PointCloud2::ConstSharedPtr> pending_;
@@ -146,7 +159,7 @@ private:
 
   void publish_performance(const std_msgs::msg::Header& header, const char* outcome,
       Clock::time_point received, Clock::time_point started, double pack_ms,
-      const InferenceTimings& timings, double publish_ms, pp_infer::InputFrameRotation rotation) {
+      const InferenceTimings& timings, double publish_ms, pp_infer::InputFrameRotation rotation, double z_offset) {
     diagnostic_msgs::msg::DiagnosticArray message;
     message.header = header;
     diagnostic_msgs::msg::DiagnosticStatus status;
@@ -161,6 +174,7 @@ private:
     add("processing_mode", processing_mode);
     add("voxelization_mode", voxelization_mode);
     add("input_frame_rotation", pp_infer::input_frame_rotation_name(rotation));
+    add("input_z_offset_m", std::to_string(z_offset));
     add("replaced_pending_frames_total", std::to_string(pending_.replaced()));
     add("queue_wait_ms", std::to_string(std::chrono::duration<double, std::milli>(started - received).count()));
     add("pack_ms", std::to_string(pack_ms));
@@ -192,7 +206,9 @@ private:
   void topic_callback(const sensor_msgs::msg::PointCloud2::ConstSharedPtr msg, Clock::time_point received)
   {
     const auto started = Clock::now();
-    const auto rotation = frame_rotation_.load();
+    pp_infer::InputFrameRotation rotation;
+    double z_offset;
+    { std::lock_guard<std::mutex> lock(alignment_mutex_); rotation = frame_rotation_; z_offset = input_z_offset_; }
     InferenceTimings timings;
     double pack_ms = 0;
     double publish_ms = 0;
@@ -201,12 +217,12 @@ private:
       valid_points = pp_infer::pack_xyzi(*msg,
         {pointpillar->getPointCapacity(), max_cloud_bytes, intensity_scale},
         cloud_scratch, packed_points);
-      pp_infer::rotate_input_xyzi(packed_points, rotation);
+      pp_infer::rotate_input_xyzi(packed_points, rotation, static_cast<float>(z_offset));
     } catch (const std::exception& error) {
       RCLCPP_WARN(this->get_logger(), "Dropping invalid point cloud: %s", error.what());
       output->report_failure(msg->header, pp_infer::FrameFailure::invalid_cloud);
       publish_performance(msg->header, "invalid_cloud", received, started,
-        std::chrono::duration<double, std::milli>(Clock::now() - started).count(), timings, publish_ms, rotation);
+        std::chrono::duration<double, std::milli>(Clock::now() - started).count(), timings, publish_ms, rotation, z_offset);
       return;
     }
     pack_ms = std::chrono::duration<double, std::milli>(Clock::now() - started).count();
@@ -215,15 +231,15 @@ private:
       if (valid_points != 0)
         detections = pointpillar->infer(packed_points.data(), valid_points,
           nms_iou_thresh, pre_nms_top_n, class_names.size(), do_profile, &timings);
-      pp_infer::undo_input_rotation(detections, rotation);
+      pp_infer::undo_input_rotation(detections, rotation, static_cast<float>(z_offset));
       const auto before_publish = Clock::now();
       output->publish(msg->header, detections);
       publish_ms = std::chrono::duration<double, std::milli>(Clock::now() - before_publish).count();
-      publish_performance(msg->header, "ok", received, started, pack_ms, timings, publish_ms, rotation);
+      publish_performance(msg->header, "ok", received, started, pack_ms, timings, publish_ms, rotation, z_offset);
     } catch (const std::exception& error) {
       RCLCPP_ERROR(this->get_logger(), "Inference failed; frame dropped: %s", error.what());
       output->report_failure(msg->header, pp_infer::FrameFailure::inference_error);
-      publish_performance(msg->header, "inference_error", received, started, pack_ms, timings, publish_ms, rotation);
+      publish_performance(msg->header, "inference_error", received, started, pack_ms, timings, publish_ms, rotation, z_offset);
     }
   }
 

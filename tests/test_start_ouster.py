@@ -119,6 +119,14 @@ if args[0] not in ('info', 'run'):
         self.assertEqual(result.returncode, 2)
         self.assertEqual(calls, [])
 
+    def test_height_offset_forwarding_and_validation(self):
+        result,calls=self.launch(('bag',),PP_INPUT_Z_OFFSET_M='1')
+        self.assertEqual(result.returncode,0,result.stderr)
+        self.assertIn('PP_INPUT_Z_OFFSET_M=1.0',calls[-1])
+        result,calls=self.launch(('bag',),PP_INPUT_Z_OFFSET_M='6')
+        self.assertEqual(result.returncode,2)
+        self.assertEqual(calls,[])
+
     def test_input_frame_rotation(self):
         for mode in ('none','yaw_180'):
             result,calls=self.launch(('bag',),PP_INPUT_FRAME_ROTATION=mode)

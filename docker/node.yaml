@@ -2,6 +2,7 @@
   ros__parameters:
     class_names: [class_0, class_1, class_2]
     input_frame_rotation: none
+    input_z_offset_m: 0.0
     voxelization_mode: deterministic
     intensity_scale: 1.0
     data_type: fp32

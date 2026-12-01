@@ -1,5 +1,7 @@
 # Docker deployment and engine storage
 
+**Later 1 December update:** [Input-height trial and floating-box investigation](../docs/BOX_HEIGHT_ALIGNMENT_STUDY_20261201.md). Optional `input_z_offset_m` defaults to 0.0. A live +1.0 m trial improves measured ground alignment, but changes detections and increases vehicle false positives on the labeled cross-check; calibration and accuracy remain unresolved.
+
 **1 December update:** [GPU pillar audit and optional frame rotation](../docs/GPU_PILLAR_AND_FRAME_ROTATION_20261201.md). Actual isolated GPU features match the reference; lower/foot point omission remains. `PP_INPUT_FRAME_ROTATION=yaw_180` enables a provisional horizontal half-turn, with boxes mapped back to the original cloud frame. Default: `none`; no Z shift or accepted accuracy gain.
 
 Reviewed 30 November 2026. Current source was verified natively; rebuild/start of the new Docker revision remains unverified. Use [startup and replay](../docs/STARTUP_AND_REPLAY.md) for the shortest Ouster workflow. This page explains image construction, persistence and overrides.

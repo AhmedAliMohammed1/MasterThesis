@@ -11,6 +11,9 @@ mode=${PP_PROCESSING_MODE:-all_frames}
 [[ $mode == latest || $mode == all_frames ]] || { echo 'PP_PROCESSING_MODE must be latest or all_frames' >&2; exit 2; }
 voxel_mode=${PP_VOXELIZATION_MODE:-deterministic}
 [[ $voxel_mode == deterministic || $voxel_mode == nvidia ]] || { echo 'PP_VOXELIZATION_MODE must be deterministic or nvidia' >&2; exit 2; }
+z_offset=${PP_INPUT_Z_OFFSET_M:-0.0}
+[[ $z_offset =~ ^-?([0-4]([.][0-9]+)?|5([.]0+)?|[.][0-9]+)$ ]] || { echo "PP_INPUT_Z_OFFSET_M must be numeric within [-5,5] metres" >&2; exit 2; }
+[[ $z_offset == *.* ]] || z_offset="$z_offset.0"
 rotation=${PP_INPUT_FRAME_ROTATION:-none}
 [[ $rotation == none || $rotation == yaw_180 ]] || { echo "PP_INPUT_FRAME_ROTATION must be none or yaw_180" >&2; exit 2; }
 mkdir -p /var/lib/pp_infer
@@ -60,6 +63,6 @@ if [[ -n ${PP_CONFIDENCE_THRESHOLD:-} ]]; then
   threshold_args=(-p "confidence_threshold:=$PP_CONFIDENCE_THRESHOLD")
 fi
 exec /workspace/install/pp_infer/lib/pp_infer/pp_infer --ros-args --params-file /opt/pp_infer/node.yaml \
-  -p "input_frame_rotation:=$rotation" -p "processing_mode:=$mode" -p "voxelization_mode:=$voxel_mode" -p "engine_path:=$engine" -r "__node:=pointpillars" \
+  -p "input_z_offset_m:=$z_offset" -p "input_frame_rotation:=$rotation" -p "processing_mode:=$mode" -p "voxelization_mode:=$voxel_mode" -p "engine_path:=$engine" -r "__node:=pointpillars" \
   "${threshold_args[@]}" \
   -r "/point_cloud:=${POINT_CLOUD_TOPIC:-/point_cloud}" -r "bbox:=${DETECTIONS_TOPIC:-/bbox}" "$@"

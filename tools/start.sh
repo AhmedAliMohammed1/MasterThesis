@@ -22,6 +22,7 @@ Settings (same defaults as deploy.sh):
   POINT_CLOUD_TOPIC        /point_cloud
   DETECTIONS_TOPIC         /bbox
   PP_CONFIDENCE_THRESHOLD  0.4
+  PP_INPUT_Z_OFFSET_M  0.0 (default); experimental input Z shift, inverse mapped boxes
   PP_INPUT_FRAME_ROTATION none (default) or yaw_180; dynamically adjustable via ROS parameter
   PP_VOXELIZATION_MODE  deterministic (default) or nvidia for comparison
   PP_PROCESSING_MODE       all_frames (or latest for live viewing)
@@ -35,6 +36,9 @@ EOF
 esac
 [[ $# -eq 0 ]] || { echo 'Unexpected arguments; use --help. Configure startup through environment variables.' >&2; exit 2; }
 
+z_offset=${PP_INPUT_Z_OFFSET_M:-0.0}
+[[ $z_offset =~ ^-?([0-4]([.][0-9]+)?|5([.]0+)?|[.][0-9]+)$ ]] || { echo "PP_INPUT_Z_OFFSET_M must be numeric within [-5,5] metres" >&2; exit 2; }
+[[ $z_offset == *.* ]] || z_offset="$z_offset.0"
 rotation=${PP_INPUT_FRAME_ROTATION:-none}
 [[ $rotation == none || $rotation == yaw_180 ]] || { echo "PP_INPUT_FRAME_ROTATION must be none or yaw_180" >&2; exit 2; }
 voxel_mode=${PP_VOXELIZATION_MODE:-deterministic}
@@ -61,6 +65,7 @@ pp_run_container --pull=never --rm --init --name "$container" \
   -e "POINT_CLOUD_TOPIC=${POINT_CLOUD_TOPIC:-/point_cloud}" \
   -e "DETECTIONS_TOPIC=${DETECTIONS_TOPIC:-/bbox}" \
   -e "PP_PROCESSING_MODE=${PP_PROCESSING_MODE:-all_frames}" \
+  -e "PP_INPUT_Z_OFFSET_M=$z_offset" \
   -e "PP_INPUT_FRAME_ROTATION=$rotation" \
   -e "PP_VOXELIZATION_MODE=${PP_VOXELIZATION_MODE:-deterministic}" \
   -e "PP_CONFIDENCE_THRESHOLD=${PP_CONFIDENCE_THRESHOLD:-0.4}" \
