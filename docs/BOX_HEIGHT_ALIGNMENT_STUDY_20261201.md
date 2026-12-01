@@ -156,3 +156,10 @@ After restart, a 12-second check received 241 successful reports at 20.02 Hz. Al
 
 An isolated rebuilt-image entrypoint smoke test with `PP_INPUT_Z_OFFSET_M=1`
 confirmed `Double value is: 1.0` on ROS domain119; that test container was stopped.
+
+Final independent review confirmed both fixes, reran all24 launcher checks and
+the native transform test, and reviewed both18-frame integration reports. No
+blocking correctness issue remained. The Docker result's originally hard-coded
+“native” scope label is corrected in the committed summary, retaining the
+original label; original local evidence remains unchanged. This corrects
+descriptive metadata only. Accuracy remains unaccepted.

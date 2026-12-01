@@ -5240,7 +5240,7 @@
         "-r",
         "bbox:=/rotation_audit/output"
       ],
-      "scope": "Isolated native ROS latest-mode integration, not Docker deployment or accuracy acceptance",
+      "scope": "Actual rebuilt pp-infer:jazzy-trt10 container; client and detector inside same container; isolated ROS domain118. No accuracy acceptance.",
       "height_translation_and_rollback_passed": true,
       "checks": [
         {
@@ -5428,7 +5428,9 @@
       "failed_atomic_transaction_preserved_mode": true,
       "default_none": true,
       "race_output_snapshot_consistent": true,
-      "child_exit_code": 0
+      "child_exit_code": 0,
+      "original_scope_label": "Isolated native ROS latest-mode integration, not Docker deployment or accuracy acceptance",
+      "scope_label_correction": "Corrected hard-coded native label after review in committed summary; original local evidence file retained unchanged. Inference checks unchanged."
     }
   },
   "evidence_sha256": {
@@ -8780,5 +8782,19 @@
     "output": "Double value is: 1.0",
     "domain": 119,
     "container_stopped": true
+  },
+  "runtime_source_sha256": {
+    "src/pp_inference_node.cpp": "9375aeaa7cab4ec5542e7d1b449e92b1ca2a6d8218fc51ee468cb7ac7449f226",
+    "include/pp_infer/frame_rotation.hpp": "8db04ee70f08f3892aa3a91ce0403d5b7d89397b61e74dfcd723d48701fa4bbb",
+    "docker/entrypoint.sh": "a520f7ec1c22a128c34b0aab5cf2e9b9e4d6f9c124724162c1e6e69c157e9c75",
+    "docker/node.yaml": "7ddd00a37f90883cf8b96dd76609e4104b6cbb738e4c5fdce1d657b6e1d7f18d"
+  },
+  "independent_review": {
+    "accepted_correctness": true,
+    "independently_passed_python_launcher_tests": 24,
+    "native_transform_test_passed": true,
+    "both_18_frame_reports_reviewed": true,
+    "integer_type_and_rollback_findings_fixed": true,
+    "accuracy_not_accepted": true
   }
 }
