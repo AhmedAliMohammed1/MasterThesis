@@ -88,7 +88,7 @@ Statuses distinguish numerical checks from physical calibration. The collection 
 | S2 | Firmware/acquisition mode | 1024 columns,128 rows; roughly20Hz bag stream observed | Firmware and configured scan mode; observations alone do not identify sensor |
 | S3 | Original metadata/driver | Frame `ouster1_lidar`; user confirms no metadata/config on this machine | Retrieve sensor JSON, driver version/config and transforms from the other machine |
 | G1 | Origin/units | LiDAR-centred convention documented; metre scale supported by range comparison | Actual recording origin offset from metadata |
-| G2 | Axes/mounting rotation | Front/front-left clicks support a rough180° reversal; body marks support approximate Z-up | Exact yaw/pitch/roll; no calibrated extrinsic accepted |
+| G2 | Axes/mounting rotation | Clicks support rough180° reversal; body marks support approximate Z-up; user recalls a small downward mounting tilt | Exact yaw/pitch/roll and whether driver already levelled XYZ; no calibrated extrinsic accepted |
 | G3 | Mounting height | Outside above windshield confirmed | Actual optical-centre measurement;1.58m remains an assumption; BMW model uncertain |
 | I1 | Intensity | reflectivity/255, detector divisor1, clipping off; numerical bounds verified | Physical mapping/training-feature equivalence |
 | P1 | ROI/pillars | Inspected values above; unshifted range coverage measured | Filled for contract; preserve export settings |
@@ -124,3 +124,7 @@ S1: **unknown**, explicitly supplied by the user on1December. The field remains 
 ### Acquisition condition supplied on1December
 
 The sensor is accessible on another machine. No sensor metadata JSON or original driver configuration is available on this machine. The user reports that the car was **stationary** during the recordings under discussion. This reduces concern about vehicle ego-motion distortion, but is not an independent motion measurement and does not rule out moving people, objects or sensor vibration. S1/S2/S3 remain pending; T1 is partly filled. Next ask whether the sensor was mounted approximately level, tilted downward or tilted upward; exact angle remains uncalibrated.
+
+### Mounting recollection supplied on1December
+
+The user recalls that the LiDAR was tilted downward by a small, unmeasured angle. This is provisional physical-mount information, not measured pitch or a known coordinate transform. A ground slope in the cloud could reflect mounting, road slope or other surfaces; the recollection does not validate previous candidate planes. No correction was applied. Before compensating, establish whether the recorded XYZ is sensor-native or has already been transformed/levelled by the driver or another program, to avoid applying compensation twice.

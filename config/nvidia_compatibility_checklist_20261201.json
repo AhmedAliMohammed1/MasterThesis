@@ -393,9 +393,9 @@
       "evidence_level": "framework_convention",
       "reference": "X forward, Y left, Z up; yaw CCW around Z",
       "status": "provisional",
-      "current_value": "Clicks support roughly 180-degree XY reversal; exact yaw/roll/pitch not calibrated",
+      "current_value": "Front/front-left clicks support roughly 180-degree XY reversal. User recalls a small downward mounting tilt; exact yaw/pitch/roll remain uncalibrated.",
       "source": "tao52",
-      "next_action": "Recover sensor/driver frame transform"
+      "next_action": "Identify how XYZ was generated: sensor-native frame or an already levelled vehicle/world frame; obtain metadata or measured angle before applying a correction"
     },
     {
       "id": "S1",
@@ -433,7 +433,7 @@
       "evidence_level": "our_collection_info",
       "reference": "Measured sensor optical centre and orientation",
       "status": "pending",
-      "current_value": "Outside above windshield confirmed; 1.58m only an assumption; car maybe X1",
+      "current_value": "Outside above windshield confirmed; user recalls a small downward tilt. Exact angle and optical-centre height unknown; 1.58m is only an assumption; BMW model uncertain.",
       "source": "our-session",
       "next_action": "No accepted floor plane or measured height"
     },
@@ -569,7 +569,14 @@
       "answer": "Car stationary",
       "resolved": false,
       "scope": "User-reported acquisition condition, not measured motion calibration"
+    },
+    {
+      "date": "2026-12-01",
+      "item": "G2/G3",
+      "answer": "User remembers a small downward mounting angle",
+      "resolved": false,
+      "scope": "Recollection only; angle not measured and no correction applied"
     }
   ],
-  "next_question": "Was the LiDAR mounted approximately level, tilted downward, or tilted upward?"
+  "next_question": "Were these clouds recorded directly from the Ouster driver, or had another program transformed or levelled them?"
 }
