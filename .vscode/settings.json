@@ -1,0 +1,26 @@
+{
+  "latex-workshop.latex.tools": [
+    {
+      "name": "thesis-xelatexmk",
+      "command": "latexmk",
+      "args": [
+        "-xelatex",
+        "-cd",
+        "-synctex=1",
+        "-interaction=nonstopmode",
+        "-file-line-error",
+        "-halt-on-error",
+        "%DOC%"
+      ]
+    }
+  ],
+  "latex-workshop.latex.recipes": [
+    {
+      "name": "Thesis: latexmk (XeLaTeX)",
+      "tools": [
+        "thesis-xelatexmk"
+      ]
+    }
+  ],
+  "latex-workshop.latex.recipe.default": "first"
+}

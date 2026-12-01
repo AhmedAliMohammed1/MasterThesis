@@ -53,3 +53,10 @@ __pycache__/
 *.avi
 *.part
 *.pending.mp4
+
+# Intermediate thesis build files; keep source and deliberate deliverables.
+/docs/*.fdb_latexmk
+/docs/*.fls
+/docs/*.lof
+/docs/*.lot
+/docs/*.xdv
