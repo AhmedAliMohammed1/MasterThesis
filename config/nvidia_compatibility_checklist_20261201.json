@@ -1,0 +1,562 @@
+{
+  "date": "2026-12-01",
+  "scope": "Public NVIDIA evidence collected before further user-side calibration; no runtime/inference changes",
+  "identity_checks": [
+    {
+      "file": "label.txt",
+      "size_bytes": 27,
+      "publisher_sha256": "0adaeb5a374421b61bf83b8fa4522e11abd68461f239a4c72cf5627de913b3da",
+      "local_sha256": "0adaeb5a374421b61bf83b8fa4522e11abd68461f239a4c72cf5627de913b3da",
+      "match": true
+    },
+    {
+      "file": "pointpillars_deployable.onnx",
+      "size_bytes": 5572374,
+      "publisher_sha256": "2dcabddc3a365e9608a112d7bbbb7db769a6dddeeaa59aa03611a83113326da1",
+      "local_sha256": "2dcabddc3a365e9608a112d7bbbb7db769a6dddeeaa59aa03611a83113326da1",
+      "match": true
+    }
+  ],
+  "exact_version": {
+    "version": "deployable_v1.1",
+    "description": "",
+    "files": [
+      {
+        "path": "label.txt",
+        "bytes": 27,
+        "sha256": "0adaeb5a374421b61bf83b8fa4522e11abd68461f239a4c72cf5627de913b3da"
+      },
+      {
+        "path": "pointpillars_deployable.onnx",
+        "bytes": 5572374,
+        "sha256": "2dcabddc3a365e9608a112d7bbbb7db769a6dddeeaa59aa03611a83113326da1"
+      }
+    ]
+  },
+  "actual_onnx_metadata": {
+    "path": "/media/ae/New Volume/MasterThesis/pointpillars_deployable.onnx",
+    "bytes": 5572374,
+    "sha256": "2dcabddc3a365e9608a112d7bbbb7db769a6dddeeaa59aa03611a83113326da1",
+    "ir_version": 8,
+    "producer": "",
+    "producer_version": "",
+    "opsets": [
+      {
+        "domain": "",
+        "version": 11
+      }
+    ],
+    "inputs": [
+      {
+        "name": "points",
+        "dtype_id": 1,
+        "dtype": "FLOAT32",
+        "shape": [
+          "batch",
+          204800,
+          4
+        ]
+      },
+      {
+        "name": "num_points",
+        "dtype_id": 6,
+        "dtype": "INT32",
+        "shape": [
+          "batch"
+        ]
+      }
+    ],
+    "outputs": [
+      {
+        "name": "output_boxes",
+        "dtype_id": 1,
+        "dtype": "FLOAT32",
+        "shape": [
+          "batch",
+          393216,
+          9
+        ]
+      },
+      {
+        "name": "num_boxes",
+        "dtype_id": 6,
+        "dtype": "INT32",
+        "shape": [
+          "batch"
+        ]
+      }
+    ],
+    "operators": {
+      "BatchNormalization": 4,
+      "Concat": 1,
+      "Conv": 19,
+      "ConvTranspose": 3,
+      "DecodeBbox3DPlugin": 1,
+      "MatMul": 1,
+      "MaxPool": 1,
+      "PillarScatterPlugin": 1,
+      "Relu": 20,
+      "Reshape": 2,
+      "Transpose": 5,
+      "VoxelGeneratorPlugin": 1
+    },
+    "plugin_or_custom_domain_nodes": [
+      {
+        "name": "VoxelGeneratorPlugin_0",
+        "op_type": "VoxelGeneratorPlugin",
+        "domain": "",
+        "inputs": [
+          "points",
+          "num_points"
+        ],
+        "outputs": [
+          "voxels",
+          "voxel_coords",
+          "num_pillar"
+        ],
+        "attributes": [
+          {
+            "name": "max_voxels",
+            "type_id": 2,
+            "value": 10000
+          },
+          {
+            "name": "max_num_points_per_voxel",
+            "type_id": 2,
+            "value": 32
+          },
+          {
+            "name": "voxel_feature_num",
+            "type_id": 2,
+            "value": 10
+          },
+          {
+            "name": "point_cloud_range",
+            "type_id": 6,
+            "value": [
+              -51.20000076293945,
+              -51.20000076293945,
+              -1.399999976158142,
+              51.20000076293945,
+              51.20000076293945,
+              4.400000095367432
+            ]
+          },
+          {
+            "name": "voxel_size",
+            "type_id": 6,
+            "value": [
+              0.20000000298023224,
+              0.20000000298023224,
+              5.800000190734863
+            ]
+          }
+        ]
+      },
+      {
+        "name": "PillarScatterPlugin_0",
+        "op_type": "PillarScatterPlugin",
+        "domain": "",
+        "inputs": [
+          "430",
+          "voxel_coords",
+          "num_pillar"
+        ],
+        "outputs": [
+          "493"
+        ],
+        "attributes": [
+          {
+            "name": "dense_shape",
+            "type_id": 7,
+            "value": [
+              512,
+              512
+            ]
+          }
+        ]
+      },
+      {
+        "name": "DecodeBbox3DPlugin_0",
+        "op_type": "DecodeBbox3DPlugin",
+        "domain": "",
+        "inputs": [
+          "cls_preds",
+          "box_preds",
+          "dir_cls_preds"
+        ],
+        "outputs": [
+          "output_boxes",
+          "num_boxes"
+        ],
+        "attributes": [
+          {
+            "name": "point_cloud_range",
+            "type_id": 6,
+            "value": [
+              -51.20000076293945,
+              -51.20000076293945,
+              -1.399999976158142,
+              51.20000076293945,
+              51.20000076293945,
+              4.400000095367432
+            ]
+          },
+          {
+            "name": "num_dir_bins",
+            "type_id": 2,
+            "value": 2
+          },
+          {
+            "name": "dir_offset",
+            "type_id": 1,
+            "value": 0.7853900194168091
+          },
+          {
+            "name": "dir_limit_offset",
+            "type_id": 1,
+            "value": 0.0
+          },
+          {
+            "name": "score_thresh",
+            "type_id": 1,
+            "value": 0.10000000149011612
+          },
+          {
+            "name": "anchor_bottom_height",
+            "type_id": 6,
+            "value": [
+              -1.7799999713897705,
+              -0.6000000238418579,
+              -0.6000000238418579
+            ]
+          },
+          {
+            "name": "anchors",
+            "type_id": 6,
+            "value": [
+              3.9000000953674316,
+              1.600000023841858,
+              1.559999942779541,
+              0.0,
+              3.9000000953674316,
+              1.600000023841858,
+              1.559999942779541,
+              1.5700000524520874,
+              0.800000011920929,
+              0.6000000238418579,
+              1.7300000190734863,
+              0.0,
+              0.800000011920929,
+              0.6000000238418579,
+              1.7300000190734863,
+              1.5700000524520874,
+              1.7599999904632568,
+              0.6000000238418579,
+              1.7300000190734863,
+              0.0,
+              1.7599999904632568,
+              0.6000000238418579,
+              1.7300000190734863,
+              1.5700000524520874
+            ]
+          }
+        ]
+      }
+    ],
+    "validation": "Metadata extraction only; not checked/executed by ONNX or TensorRT. Plugin-name detection is heuristic."
+  },
+  "official_sources": [
+    {
+      "key": "exact-version",
+      "url": "https://api.ngc.nvidia.com/v2/models/nvidia/tao/pointpillarnet/versions/deployable_v1.1",
+      "retrieved_utc": "2026-12-01T00:29:48.098864+00:00",
+      "status": 200,
+      "bytes": 17711,
+      "sha256": "2f70d404030cdf656a4e09ab584fa20fac87766a45924c4668ae2de01aad226c",
+      "content_type": "application/json",
+      "local_path": ".recovery/verification/nvidia-compatibility-20261201/exact-version.txt"
+    },
+    {
+      "key": "exact-files",
+      "url": "https://api.ngc.nvidia.com/v2/models/nvidia/tao/pointpillarnet/versions/deployable_v1.1/files",
+      "retrieved_utc": "2026-12-01T00:29:48.099611+00:00",
+      "status": 200,
+      "bytes": 852,
+      "sha256": "8d64a9dcfe5cd9ad92f1ebff4bc01083d4d2e6b3710717745d889d6f8c71ecbd",
+      "content_type": "application/json",
+      "local_path": ".recovery/verification/nvidia-compatibility-20261201/exact-files.txt"
+    },
+    {
+      "key": "exact-labels",
+      "url": "https://api.ngc.nvidia.com/v2/models/nvidia/tao/pointpillarnet/versions/deployable_v1.1/files/label.txt",
+      "retrieved_utc": "2026-12-01T00:29:48.100253+00:00",
+      "status": 200,
+      "bytes": 27,
+      "sha256": "0adaeb5a374421b61bf83b8fa4522e11abd68461f239a4c72cf5627de913b3da",
+      "content_type": "binary/octet-stream",
+      "local_path": ".recovery/verification/nvidia-compatibility-20261201/exact-labels.txt"
+    },
+    {
+      "key": "ros-readme",
+      "url": "https://raw.githubusercontent.com/NVIDIA-TAO/ros2_tao_pointpillars/main/README.md",
+      "retrieved_utc": "2026-12-01T00:29:48.100849+00:00",
+      "status": 200,
+      "bytes": 8106,
+      "sha256": "a382290a382297bf4a44c6435dcd511f4138c37030c6d23723190faa8db5829d",
+      "content_type": "text/plain; charset=utf-8",
+      "local_path": ".recovery/verification/nvidia-compatibility-20261201/ros-readme.txt"
+    },
+    {
+      "key": "ros-launch",
+      "url": "https://raw.githubusercontent.com/NVIDIA-TAO/ros2_tao_pointpillars/main/launch/pp_infer_launch.py",
+      "retrieved_utc": "2026-12-01T00:29:48.411520+00:00",
+      "status": 200,
+      "bytes": 1379,
+      "sha256": "4abced9614f2d025b41395a633b3e8a115c4d879f6206c9d6c59a765cd6b79ea",
+      "content_type": "text/plain; charset=utf-8",
+      "local_path": ".recovery/verification/nvidia-compatibility-20261201/ros-launch.txt"
+    },
+    {
+      "key": "tao52",
+      "url": "https://docs.nvidia.com/tao/tao-toolkit-archive/5.2.0/text/point_cloud/pointpillars.html",
+      "retrieved_utc": "2026-12-01T00:29:48.630028+00:00",
+      "status": 200,
+      "bytes": 188533,
+      "sha256": "48588631b722d325e6c3a22ca27389390404072ed8bf84ff85f13e9483e90f3d",
+      "content_type": "text/html;charset=UTF-8",
+      "local_path": ".recovery/verification/nvidia-compatibility-20261201/tao52.txt"
+    },
+    {
+      "key": "trt-sample",
+      "url": "https://raw.githubusercontent.com/NVIDIA-TAO/tao_toolkit_recipes/main/tao_pointpillars/tensorrt_sample/README.md",
+      "retrieved_utc": "2026-12-01T00:29:48.770086+00:00",
+      "status": 200,
+      "bytes": 1684,
+      "sha256": "e337aeca57497baec1f126280f9999ab1708f4190c2875029022a7877ccf3346",
+      "content_type": "text/plain; charset=utf-8",
+      "local_path": ".recovery/verification/nvidia-compatibility-20261201/trt-sample.txt"
+    },
+    {
+      "key": "trainable-files",
+      "url": "https://api.ngc.nvidia.com/v2/models/nvidia/tao/pointpillarnet/versions/trainable_v1.1/files",
+      "retrieved_utc": "2026-12-01T00:30:50.426039+00:00",
+      "status": 200,
+      "bytes": 788,
+      "sha256": "f6caba1406bf8427e30728b2f6e17f416d1ffcef1f1c2fb17689585d9414dcd5",
+      "local_path": ".recovery/verification/nvidia-compatibility-20261201/trainable-files.txt"
+    },
+    {
+      "key": "recipe-tree",
+      "url": "https://api.github.com/repos/NVIDIA-TAO/tao_toolkit_recipes/git/trees/main?recursive=1",
+      "retrieved_utc": "2026-12-01T00:30:51.027019+00:00",
+      "status": 200,
+      "bytes": 22651,
+      "sha256": "aec7c9ebcea22bec54ffa13cce7d3009ef445239258dcf78767a577369938583",
+      "local_path": ".recovery/verification/nvidia-compatibility-20261201/recipe-tree.txt"
+    }
+  ],
+  "checklist": [
+    {
+      "id": "M1",
+      "item": "Model identity",
+      "evidence_level": "exact_export",
+      "reference": "deployable_v1.1 + publisher SHA256",
+      "status": "verified",
+      "current_value": "2dcabddc3a365e9608a112d7bbbb7db769a6dddeeaa59aa03611a83113326da1",
+      "source": "exact-files",
+      "next_action": "Already filled by fresh hash comparison"
+    },
+    {
+      "id": "M2",
+      "item": "Input features and shape",
+      "evidence_level": "exact_export",
+      "reference": "FLOAT32 points [1,204800,4], INT32 num_points [1]",
+      "status": "verified",
+      "current_value": "XYZI and counts checked; inference uses batch1",
+      "source": "local-onnx",
+      "next_action": "Keep inspected export contract"
+    },
+    {
+      "id": "G1",
+      "item": "Coordinate origin and units",
+      "evidence_level": "framework_convention",
+      "reference": "LiDAR centre; metre geometry",
+      "status": "partly_verified",
+      "current_value": "LiDAR-centred recording assumed; numeric metres supported by range audit",
+      "source": "tao52",
+      "next_action": "Actual sensor/frame origin still needs metadata"
+    },
+    {
+      "id": "G2",
+      "item": "Axes and exact mounting transform",
+      "evidence_level": "framework_convention",
+      "reference": "X forward, Y left, Z up; yaw CCW around Z",
+      "status": "provisional",
+      "current_value": "Clicks support roughly 180-degree XY reversal; exact yaw/roll/pitch not calibrated",
+      "source": "tao52",
+      "next_action": "Recover sensor/driver frame transform"
+    },
+    {
+      "id": "S1",
+      "item": "Exact Ouster sensor model",
+      "evidence_level": "our_collection_info",
+      "reference": "Identify source sensor to assess same-sensor/configuration match",
+      "status": "pending",
+      "current_value": "Unknown \u2014 user explicitly answered unknown on 2026-12-01",
+      "source": "ros-readme",
+      "next_action": "Establish access to physical sensor, original sensor metadata or recording owner; do not infer OS series from channel count"
+    },
+    {
+      "id": "S2",
+      "item": "Firmware and acquisition mode",
+      "evidence_level": "our_collection_info",
+      "reference": "Record firmware and actual configured scan mode",
+      "status": "pending",
+      "current_value": "128 rows \u00d71024 columns measured; ~20Hz bag stream observed",
+      "source": "ros-readme",
+      "next_action": "Observation does not identify sensor/firmware or prove configured rate"
+    },
+    {
+      "id": "S3",
+      "item": "Sensor metadata and driver config",
+      "evidence_level": "our_collection_info",
+      "reference": "Recover beam/extrinsic metadata, driver version and applied transforms",
+      "status": "pending",
+      "current_value": null,
+      "source": "ros-readme",
+      "next_action": "No original metadata/calibration topic in inspected primary bag"
+    },
+    {
+      "id": "G3",
+      "item": "Actual mounting height / orientation",
+      "evidence_level": "our_collection_info",
+      "reference": "Measured sensor optical centre and orientation",
+      "status": "pending",
+      "current_value": "Outside above windshield confirmed; 1.58m only an assumption; car maybe X1",
+      "source": "our-session",
+      "next_action": "No accepted floor plane or measured height"
+    },
+    {
+      "id": "I1",
+      "item": "Intensity representation",
+      "evidence_level": "framework_convention",
+      "reference": "Floating reflectance in [0,1] with matching physical meaning",
+      "status": "partly_verified",
+      "current_value": "reflectivity/255, detector divisor1, no clipping; numeric checks passed",
+      "source": "tao52",
+      "next_action": "Exact original training calibration unavailable; matching range alone is insufficient"
+    },
+    {
+      "id": "P1",
+      "item": "Model range and voxel shape",
+      "evidence_level": "exact_export",
+      "reference": "XY [-51.2,51.2), Z [-1.4,4.4); voxel [0.2,0.2,5.8]",
+      "status": "verified",
+      "current_value": {
+        "max_voxels": 10000,
+        "max_num_points_per_voxel": 32,
+        "voxel_feature_num": 10,
+        "point_cloud_range": [
+          -51.20000076293945,
+          -51.20000076293945,
+          -1.399999976158142,
+          51.20000076293945,
+          51.20000076293945,
+          4.400000095367432
+        ],
+        "voxel_size": [
+          0.20000000298023224,
+          0.20000000298023224,
+          5.800000190734863
+        ]
+      },
+      "source": "local-onnx",
+      "next_action": "Do not substitute framework example settings"
+    },
+    {
+      "id": "P2",
+      "item": "Capacity / point selection",
+      "evidence_level": "exact_export",
+      "reference": "10000 pillars,32 points/pillar; original training selection parity unknown",
+      "status": "needs_evaluation",
+      "current_value": "Deterministic first32 is stable but omits marked lower-body points",
+      "source": "local-onnx",
+      "next_action": "Need labeled, coverage-aware comparison; do not infer retraining policy from shape"
+    },
+    {
+      "id": "P3",
+      "item": "Validity and feature packing",
+      "evidence_level": "our_runtime_check",
+      "reference": "Finite XYZI, correct count, capacity handling and padding",
+      "status": "verified",
+      "current_value": "Layout, exact conversion and complete replay checked",
+      "source": "our-audits",
+      "next_action": "No fresh runtime test in this research step"
+    },
+    {
+      "id": "T1",
+      "item": "Motion and preprocessing provenance",
+      "evidence_level": "our_collection_info",
+      "reference": "Record whether vehicle moved, frames were deskewed/filtered and how timing was used",
+      "status": "pending",
+      "current_value": null,
+      "source": "our-audits",
+      "next_action": "Supporting provenance, not a separately documented mandatory NVIDIA input field"
+    },
+    {
+      "id": "O1",
+      "item": "Output geometry and classes",
+      "evidence_level": "exact_export",
+      "reference": "Centre XYZ, L/W/H, yaw; Vehicle/Pedestrian/Cyclist",
+      "status": "verified",
+      "current_value": "Exact labels match publisher; decoder attrs inspected",
+      "source": "exact-labels",
+      "next_action": "Generic ROS class strings do not alter model classes"
+    },
+    {
+      "id": "O2",
+      "item": "Score and NMS settings",
+      "evidence_level": "example_not_requirement",
+      "reference": "Example NMS0.01/top4096; embedded export score floor~0.1",
+      "status": "recorded",
+      "current_value": "Live ROS gate0.4; independent of embedded floor",
+      "source": "ros-launch",
+      "next_action": "Examples are not calibrated accuracy-optimal Ouster settings"
+    },
+    {
+      "id": "E1",
+      "item": "Labeled evaluation and acceptance",
+      "evidence_level": "evaluation_needed",
+      "reference": "Independent labels, fixed matching/IoU, precision/recall and BEV/3D measures",
+      "status": "pending",
+      "current_value": "Partial user points exist; no accepted target-domain accuracy result",
+      "source": "shared-model-card",
+      "next_action": "Choose acceptance criteria before tuning; published proprietary metrics are not Ouster guarantees"
+    }
+  ],
+  "first_pending_user_item": "S1",
+  "not_found_in_reviewed_public_sources": [
+    "Exact deployable_v1.1 original sensor make/model and acquisition configuration",
+    "Original sensor mounting height and pitch/roll/yaw",
+    "Exact physical training reflectance mapping",
+    "Version-bound training preprocessing specification and trusted input/output fixture"
+  ],
+  "source_scope_cautions": [
+    "NGC shared card mentions v1.0/ETLT despite selected v1.1 ONNX",
+    "2022 Zvision demonstration does not prove exact 2024 export training identity",
+    "TAO example ROI and voxel values differ from this ONNX",
+    "Trainable v1.1 manifest contains only a TLT; its contents/loadability were not inspected here",
+    "No publisher outreach was performed; unresolved fields need owner metadata or an NVIDIA response"
+  ],
+  "live_settings_changed": false,
+  "user_answers": [
+    {
+      "date": "2026-12-01",
+      "item": "S1",
+      "answer": "unknown",
+      "resolved": false
+    }
+  ],
+  "next_question": "Is the physical sensor accessible, or are only recorded bag files available?"
+}

@@ -125,3 +125,5 @@ The [literal −1.5 m Z-offset trial](Z_OFFSET_TRIAL_20261130.md) records 66 det
 The [1 December coordinate and coverage audit](COORDINATE_COVERAGE_AUDIT_20261201.md) records user-confirmed landmark signs, 90 repeated rotation-trial inferences and CPU point-selection coverage. A horizontal reversal is qualitatively supported, but rotation alone did not repair nearby-person detections; marked lower-body points are in range yet omitted by first32 capacity selection. No live transform or new accuracy acceptance is claimed.
 
 The coordinate audit also includes a saved [RViz baseline-versus-rotation comparison](COORDINATE_COVERAGE_AUDIT_20261201.md#rviz-visualization-of-the-rotation-comparison): green baseline, magenta 180° trial with Z unchanged, yellow partial user references, and a frame-freeze control.
+
+Use the [NVIDIA requirements and working compatibility checklist](NVIDIA_COMPATIBILITY_CHECKLIST_20261201.md) for the next steps: freshly verified exact model identity, publisher conventions, explicit missing training metadata, and one-at-a-time user fields beginning with exact Ouster sensor model.
