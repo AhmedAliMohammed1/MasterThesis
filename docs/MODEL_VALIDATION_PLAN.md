@@ -80,3 +80,5 @@ Primary sources used for the recorded contract:
 - [Dur360BEV-Extended](https://huggingface.co/datasets/TomEeee/Dur360BEV-Extended) and its pinned loader/paper references in the channel report.
 
 Source identities are preserved in the inventories. This documentation update does not re-fetch or re-validate external publications.
+
+The [1 December coordinate and coverage audit](COORDINATE_COVERAGE_AUDIT_20261201.md) records user-confirmed landmark signs, 90 repeated rotation-trial inferences and CPU point-selection coverage. A horizontal reversal is qualitatively supported, but rotation alone did not repair nearby-person detections; marked lower-body points are in range yet omitted by first32 capacity selection. No live transform or new accuracy acceptance is claimed.

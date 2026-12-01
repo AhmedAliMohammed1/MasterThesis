@@ -1,0 +1,3718 @@
+{
+  "started_local_date": "2026-11-30",
+  "completed_local_date": "2026-12-01",
+  "cpu_geometry": {
+    "landmarks": [
+      {
+        "role": "front_landmark",
+        "frame": "ouster1_lidar",
+        "stamp": [
+          1796074156,
+          442381382
+        ],
+        "xyz": [
+          -2.973989248275757,
+          -0.30938178300857544,
+          -0.5986580848693848
+        ],
+        "received_unix_s": 1796074156.4430897
+      },
+      {
+        "role": "left_landmark",
+        "frame": "ouster1_lidar",
+        "stamp": [
+          1796074171,
+          765210731
+        ],
+        "xyz": [
+          -2.693743944168091,
+          -1.5983433723449707,
+          -1.168900728225708
+        ],
+        "received_unix_s": 1796074171.7656956
+      },
+      {
+        "role": "known_ground",
+        "frame": "ouster1_lidar",
+        "stamp": [
+          1796074190,
+          669665804
+        ],
+        "xyz": [
+          -2.6547884941101074,
+          -1.6163969039916992,
+          -1.1592788696289062
+        ],
+        "received_unix_s": 1796074190.6702049
+      }
+    ],
+    "attributes": {
+      "max_voxels": 10000,
+      "max_num_points_per_voxel": 32,
+      "voxel_feature_num": 10,
+      "point_cloud_range": [
+        -51.20000076293945,
+        -51.20000076293945,
+        -1.399999976158142,
+        51.20000076293945,
+        51.20000076293945,
+        4.400000095367432
+      ],
+      "voxel_size": [
+        0.20000000298023224,
+        0.20000000298023224,
+        5.800000190734863
+      ]
+    },
+    "frames": [
+      {
+        "clicked_reference_patch_fits": [
+          {
+            "radius_m": 0.5,
+            "points": 522,
+            "calibration_accepted": false,
+            "inliers": 131,
+            "normal_up": [
+              -0.16731140957262391,
+              -0.5449709452227021,
+              0.8215920892327874
+            ],
+            "d_m": -0.4937206308125486,
+            "plane_z_at_origin": 0.6009315781917897,
+            "plane_z_at_clicked_xy": -1.0118708952686273,
+            "plane_tilt_degrees": 34.755512981556635,
+            "seed_distance_m": 0.12110922562423465,
+            "median_residual_m": 0.012087824059145769,
+            "numerical_fit_passes": false,
+            "scope": "Local spatial association with a near-ground click, not verified floor or exact source-frame association"
+          },
+          {
+            "radius_m": 1.0,
+            "points": 751,
+            "calibration_accepted": false,
+            "inliers": 207,
+            "normal_up": [
+              -0.14791047295944196,
+              -0.4061173118489414,
+              0.9017711577808993
+            ],
+            "d_m": -0.11616232701374618,
+            "plane_z_at_origin": 0.12881574888644842,
+            "plane_z_at_clicked_xy": -1.034581170885155,
+            "plane_tilt_degrees": 25.608136445549505,
+            "seed_distance_m": 0.11244878816876613,
+            "median_residual_m": 0.011969861049186181,
+            "numerical_fit_passes": false,
+            "scope": "Local spatial association with a near-ground click, not verified floor or exact source-frame association"
+          },
+          {
+            "radius_m": 1.5,
+            "points": 993,
+            "calibration_accepted": false,
+            "inliers": 218,
+            "normal_up": [
+              -0.1095420138694768,
+              -0.14498523971438182,
+              0.9833513245338019
+            ],
+            "d_m": 0.5191401898989527,
+            "plane_z_at_origin": -0.5279295170981464,
+            "plane_z_at_clicked_xy": -1.0619854109976476,
+            "plane_tilt_degrees": 10.469642619121146,
+            "seed_distance_m": 0.09567365141352291,
+            "median_residual_m": 0.01240612916606676,
+            "numerical_fit_passes": false,
+            "scope": "Local spatial association with a near-ground click, not verified floor or exact source-frame association"
+          }
+        ],
+        "bag": "raw01",
+        "source_index": 0,
+        "input_sha256": "f539cde5060b5f7d49948f291809bbef8e2e3b132938c6dff153aae9444a74a8",
+        "coverage": {
+          "input_points": 123407,
+          "below_z_min": 357,
+          "above_z_max": 19,
+          "in_model_range": 123031,
+          "first32_selected": 37671,
+          "policy_audit": {
+            "policy": "first-encountered XY pillars, first points per retained pillar, stable scan order",
+            "arithmetic": "float32 floor((xy - lo_xy) / voxel_xy)",
+            "input_points": 123407,
+            "nonfinite_points": 0,
+            "zero_xyz_points": 0,
+            "out_of_range_points": 376,
+            "eligible_points": 123031,
+            "occupied_pillars_before": 3014,
+            "retained_pillars": 3014,
+            "pillar_limit_removed_points": 0,
+            "per_pillar_limit_removed_points": 85360,
+            "selected_points": 37671,
+            "max_pillars": 10000,
+            "max_per_pillar": 32
+          }
+        },
+        "candidate_planes": [
+          {
+            "lower_fraction": 0.05,
+            "accepted": true,
+            "search_points": 39642,
+            "lower_envelope_candidates": 2032,
+            "lower_envelope_fraction": 0.05,
+            "inliers": 599,
+            "inlier_fraction": 0.2947834645669291,
+            "occupied_1m_xy_cells": 25,
+            "plane_normal_up": [
+              -0.010803018103634774,
+              -0.08366891173039456,
+              0.9964350495690646
+            ],
+            "plane_d_m": 1.0093422075392555,
+            "perpendicular_origin_to_plane_m": 1.0093422075392555,
+            "vertical_height_above_plane_at_xy_origin_m": 1.0129533359708423,
+            "plane_tilt_from_xy_degrees": 4.83942186439362,
+            "median_inlier_residual_m": 0.013255161282809125,
+            "finite_min_z_m": -108.9011001586914
+          },
+          {
+            "lower_fraction": 0.15,
+            "accepted": true,
+            "search_points": 39642,
+            "lower_envelope_candidates": 5968,
+            "lower_envelope_fraction": 0.15,
+            "inliers": 1273,
+            "inlier_fraction": 0.21330428954423591,
+            "occupied_1m_xy_cells": 33,
+            "plane_normal_up": [
+              -0.025441295418747997,
+              -0.08675165660554662,
+              0.9959050610191764
+            ],
+            "plane_d_m": 0.9574022905847737,
+            "perpendicular_origin_to_plane_m": 0.9574022905847737,
+            "vertical_height_above_plane_at_xy_origin_m": 0.9613389147806918,
+            "plane_tilt_from_xy_degrees": 5.1869213138014505,
+            "median_inlier_residual_m": 0.014131464094844559,
+            "finite_min_z_m": -108.9011001586914
+          },
+          {
+            "lower_fraction": 0.25,
+            "accepted": false,
+            "search_points": 39642,
+            "lower_envelope_candidates": 9901,
+            "lower_envelope_fraction": 0.25,
+            "inliers": 1863,
+            "inlier_fraction": 0.18816281183718817,
+            "occupied_1m_xy_cells": 37,
+            "plane_normal_up": [
+              -0.05980541881822196,
+              -0.0011707099910548968,
+              0.99820936747663
+            ],
+            "plane_d_m": 0.8154445738215389,
+            "perpendicular_origin_to_plane_m": 0.8154445738215389,
+            "vertical_height_above_plane_at_xy_origin_m": 0.8169073546994439,
+            "plane_tilt_from_xy_degrees": 3.4293016691155804,
+            "median_inlier_residual_m": 0.014324231199163484,
+            "finite_min_z_m": -108.9011001586914
+          }
+        ],
+        "user_marked_points": []
+      },
+      {
+        "clicked_reference_patch_fits": [
+          {
+            "radius_m": 0.5,
+            "points": 532,
+            "calibration_accepted": false,
+            "inliers": 126,
+            "normal_up": [
+              -0.1764134601353191,
+              -0.5634719242501988,
+              0.8070797244788538
+            ],
+            "d_m": -0.5681654671823863,
+            "plane_z_at_origin": 0.7039768810315005,
+            "plane_z_at_clicked_xy": -1.004819234381009,
+            "plane_tilt_degrees": 36.18841398154741,
+            "seed_distance_m": 0.12466123985897726,
+            "median_residual_m": 0.0123616353757246,
+            "numerical_fit_passes": false,
+            "scope": "Local spatial association with a near-ground click, not verified floor or exact source-frame association"
+          },
+          {
+            "radius_m": 1.0,
+            "points": 781,
+            "calibration_accepted": false,
+            "inliers": 206,
+            "normal_up": [
+              -0.1486662311890525,
+              -0.3991984308434242,
+              0.90473143225832
+            ],
+            "d_m": -0.10453431905113486,
+            "plane_z_at_origin": 0.11554182304709415,
+            "plane_z_at_clicked_xy": -1.033904820053662,
+            "plane_tilt_degrees": 25.21286424158135,
+            "seed_distance_m": 0.11342984344023621,
+            "median_residual_m": 0.011438770163130385,
+            "numerical_fit_passes": false,
+            "scope": "Local spatial association with a near-ground click, not verified floor or exact source-frame association"
+          },
+          {
+            "radius_m": 1.5,
+            "points": 1023,
+            "calibration_accepted": false,
+            "inliers": 231,
+            "normal_up": [
+              -0.11433398524668079,
+              -0.158515755157018,
+              0.9807142780568723
+            ],
+            "d_m": 0.47452975674275777,
+            "plane_z_at_origin": -0.483861372634405,
+            "plane_z_at_clicked_xy": -1.0546259030513798,
+            "plane_tilt_degrees": 11.270833529466886,
+            "seed_distance_m": 0.102634658563589,
+            "median_residual_m": 0.01119243852812224,
+            "numerical_fit_passes": false,
+            "scope": "Local spatial association with a near-ground click, not verified floor or exact source-frame association"
+          }
+        ],
+        "bag": "raw01",
+        "source_index": 397,
+        "input_sha256": "f26d66bdcb0479c85685fbaaa8c2739fee48f2e321861cbb618e741b52ef892c",
+        "coverage": {
+          "input_points": 123569,
+          "below_z_min": 336,
+          "above_z_max": 10,
+          "in_model_range": 123223,
+          "first32_selected": 37818,
+          "policy_audit": {
+            "policy": "first-encountered XY pillars, first points per retained pillar, stable scan order",
+            "arithmetic": "float32 floor((xy - lo_xy) / voxel_xy)",
+            "input_points": 123569,
+            "nonfinite_points": 0,
+            "zero_xyz_points": 0,
+            "out_of_range_points": 346,
+            "eligible_points": 123223,
+            "occupied_pillars_before": 3026,
+            "retained_pillars": 3026,
+            "pillar_limit_removed_points": 0,
+            "per_pillar_limit_removed_points": 85405,
+            "selected_points": 37818,
+            "max_pillars": 10000,
+            "max_per_pillar": 32
+          }
+        },
+        "candidate_planes": [
+          {
+            "lower_fraction": 0.05,
+            "accepted": true,
+            "search_points": 39668,
+            "lower_envelope_candidates": 2033,
+            "lower_envelope_fraction": 0.05,
+            "inliers": 541,
+            "inlier_fraction": 0.2661091982292179,
+            "occupied_1m_xy_cells": 25,
+            "plane_normal_up": [
+              -0.024348201586573043,
+              -0.08101226476395935,
+              0.996415665291004
+            ],
+            "plane_d_m": 1.0018206369392155,
+            "perpendicular_origin_to_plane_m": 1.0018206369392155,
+            "vertical_height_above_plane_at_xy_origin_m": 1.005424414565615,
+            "plane_tilt_from_xy_degrees": 4.852568959716615,
+            "median_inlier_residual_m": 0.014409697038211489,
+            "finite_min_z_m": -125.7032241821289
+          },
+          {
+            "lower_fraction": 0.15,
+            "accepted": true,
+            "search_points": 39668,
+            "lower_envelope_candidates": 5960,
+            "lower_envelope_fraction": 0.15,
+            "inliers": 1278,
+            "inlier_fraction": 0.21442953020134228,
+            "occupied_1m_xy_cells": 29,
+            "plane_normal_up": [
+              -0.07155686611279553,
+              -0.025521213095692108,
+              0.9971099651463923
+            ],
+            "plane_d_m": 0.8660214661160975,
+            "perpendicular_origin_to_plane_m": 0.8660214661160975,
+            "vertical_height_above_plane_at_xy_origin_m": 0.8685315525744959,
+            "plane_tilt_from_xy_degrees": 4.3570628009448065,
+            "median_inlier_residual_m": 0.014796503555482343,
+            "finite_min_z_m": -125.7032241821289
+          },
+          {
+            "lower_fraction": 0.25,
+            "accepted": false,
+            "search_points": 39668,
+            "lower_envelope_candidates": 9905,
+            "lower_envelope_fraction": 0.25,
+            "inliers": 1899,
+            "inlier_fraction": 0.1917213528520949,
+            "occupied_1m_xy_cells": 36,
+            "plane_normal_up": [
+              -0.05644471626300509,
+              -0.00542505457454312,
+              0.9983909869329011
+            ],
+            "plane_d_m": 0.8082789775914963,
+            "perpendicular_origin_to_plane_m": 0.8082789775914963,
+            "vertical_height_above_plane_at_xy_origin_m": 0.8095816049727804,
+            "plane_tilt_from_xy_degrees": 3.2506908222253066,
+            "median_inlier_residual_m": 0.013619096874685543,
+            "finite_min_z_m": -125.7032241821289
+          }
+        ],
+        "user_marked_points": []
+      },
+      {
+        "clicked_reference_patch_fits": [
+          {
+            "radius_m": 0.5,
+            "points": 522,
+            "calibration_accepted": false,
+            "inliers": 140,
+            "normal_up": [
+              -0.16543258109975253,
+              -0.5698616681303679,
+              0.8049159833835753
+            ],
+            "d_m": -0.5463300654469205,
+            "plane_z_at_origin": 0.6787417279879905,
+            "plane_z_at_clicked_xy": -1.0112621693203678,
+            "plane_tilt_degrees": 36.3978578403716,
+            "seed_distance_m": 0.1191410078860391,
+            "median_residual_m": 0.011609616494555552,
+            "numerical_fit_passes": false,
+            "scope": "Local spatial association with a near-ground click, not verified floor or exact source-frame association"
+          },
+          {
+            "radius_m": 1.0,
+            "points": 747,
+            "calibration_accepted": false,
+            "inliers": 205,
+            "normal_up": [
+              -0.14779982823021512,
+              -0.42299811406461607,
+              0.8939954173668323
+            ],
+            "d_m": -0.15454710528777515,
+            "plane_z_at_origin": 0.17287236856647106,
+            "plane_z_at_clicked_xy": -1.0308364027323411,
+            "plane_tilt_degrees": 26.6203155345593,
+            "seed_distance_m": 0.11482697680082032,
+            "median_residual_m": 0.011420712166322788,
+            "numerical_fit_passes": false,
+            "scope": "Local spatial association with a near-ground click, not verified floor or exact source-frame association"
+          },
+          {
+            "radius_m": 1.5,
+            "points": 1012,
+            "calibration_accepted": false,
+            "inliers": 208,
+            "normal_up": [
+              -0.10499382111582418,
+              -0.13698563047031664,
+              0.9849930124483868
+            ],
+            "d_m": 0.5451602574865241,
+            "plane_z_at_origin": -0.5534661166087107,
+            "plane_z_at_clicked_xy": -1.0612458987122146,
+            "plane_tilt_degrees": 9.938686984558592,
+            "seed_distance_m": 0.0965617913424972,
+            "median_residual_m": 0.01341188220624534,
+            "numerical_fit_passes": false,
+            "scope": "Local spatial association with a near-ground click, not verified floor or exact source-frame association"
+          }
+        ],
+        "bag": "raw01",
+        "source_index": 794,
+        "input_sha256": "9072e3ffdfea2c5324ff1424322382e0520bd9bb867711723d5574e9ffba3c9f",
+        "coverage": {
+          "input_points": 123471,
+          "below_z_min": 335,
+          "above_z_max": 11,
+          "in_model_range": 123125,
+          "first32_selected": 37425,
+          "policy_audit": {
+            "policy": "first-encountered XY pillars, first points per retained pillar, stable scan order",
+            "arithmetic": "float32 floor((xy - lo_xy) / voxel_xy)",
+            "input_points": 123471,
+            "nonfinite_points": 0,
+            "zero_xyz_points": 0,
+            "out_of_range_points": 346,
+            "eligible_points": 123125,
+            "occupied_pillars_before": 2994,
+            "retained_pillars": 2994,
+            "pillar_limit_removed_points": 0,
+            "per_pillar_limit_removed_points": 85700,
+            "selected_points": 37425,
+            "max_pillars": 10000,
+            "max_per_pillar": 32
+          }
+        },
+        "candidate_planes": [
+          {
+            "lower_fraction": 0.05,
+            "accepted": true,
+            "search_points": 39759,
+            "lower_envelope_candidates": 2035,
+            "lower_envelope_fraction": 0.05,
+            "inliers": 617,
+            "inlier_fraction": 0.30319410319410317,
+            "occupied_1m_xy_cells": 27,
+            "plane_normal_up": [
+              -0.014094913266645399,
+              -0.08498369998221489,
+              0.9962826427060439
+            ],
+            "plane_d_m": 1.0109247493728002,
+            "perpendicular_origin_to_plane_m": 1.0109247493728002,
+            "vertical_height_above_plane_at_xy_origin_m": 1.0146967396992748,
+            "plane_tilt_from_xy_degrees": 4.941848306960068,
+            "median_inlier_residual_m": 0.01371952321109271,
+            "finite_min_z_m": -95.92547607421875
+          },
+          {
+            "lower_fraction": 0.15,
+            "accepted": true,
+            "search_points": 39759,
+            "lower_envelope_candidates": 5989,
+            "lower_envelope_fraction": 0.15,
+            "inliers": 1252,
+            "inlier_fraction": 0.20904992486224747,
+            "occupied_1m_xy_cells": 31,
+            "plane_normal_up": [
+              -0.029254988468823687,
+              -0.08345789247719504,
+              0.9960817867188185
+            ],
+            "plane_d_m": 0.952762607170436,
+            "perpendicular_origin_to_plane_m": 0.952762607170436,
+            "vertical_height_above_plane_at_xy_origin_m": 0.9565104189977415,
+            "plane_tilt_from_xy_degrees": 5.073685849817158,
+            "median_inlier_residual_m": 0.014794193689287471,
+            "finite_min_z_m": -95.92547607421875
+          },
+          {
+            "lower_fraction": 0.25,
+            "accepted": false,
+            "search_points": 39759,
+            "lower_envelope_candidates": 9943,
+            "lower_envelope_fraction": 0.25,
+            "inliers": 1776,
+            "inlier_fraction": 0.17861812330282612,
+            "occupied_1m_xy_cells": 42,
+            "plane_normal_up": [
+              0.018682777865036637,
+              -0.07912685182825026,
+              0.9966894677536208
+            ],
+            "plane_d_m": 0.8738458854548022,
+            "perpendicular_origin_to_plane_m": 0.8738458854548022,
+            "vertical_height_above_plane_at_xy_origin_m": 0.8767483892694398,
+            "plane_tilt_from_xy_degrees": 4.663440353796712,
+            "median_inlier_residual_m": 0.013489414975176972,
+            "finite_min_z_m": -95.92547607421875
+          }
+        ],
+        "user_marked_points": []
+      },
+      {
+        "clicked_reference_patch_fits": [
+          {
+            "radius_m": 0.5,
+            "points": 516,
+            "calibration_accepted": false,
+            "inliers": 127,
+            "normal_up": [
+              -0.1607063200020863,
+              -0.5390957754535988,
+              0.826770357233174
+            ],
+            "d_m": -0.4604199619696576,
+            "plane_z_at_origin": 0.5568897795398406,
+            "plane_z_at_clicked_xy": -1.013115748977714,
+            "plane_tilt_degrees": 34.231609041354005,
+            "seed_distance_m": 0.12084333547510162,
+            "median_residual_m": 0.012298969303849328,
+            "numerical_fit_passes": false,
+            "scope": "Local spatial association with a near-ground click, not verified floor or exact source-frame association"
+          },
+          {
+            "radius_m": 1.0,
+            "points": 766,
+            "calibration_accepted": false,
+            "inliers": 194,
+            "normal_up": [
+              -0.1416351166991802,
+              -0.32490498478652674,
+              0.9350808759559124
+            ],
+            "d_m": 0.07316576244897743,
+            "plane_z_at_origin": -0.07824538425532626,
+            "plane_z_at_clicked_xy": -1.0419980529793815,
+            "plane_tilt_degrees": 20.75878504756713,
+            "seed_distance_m": 0.1096670487654623,
+            "median_residual_m": 0.011728100915516737,
+            "numerical_fit_passes": false,
+            "scope": "Local spatial association with a near-ground click, not verified floor or exact source-frame association"
+          },
+          {
+            "radius_m": 1.5,
+            "points": 1018,
+            "calibration_accepted": false,
+            "inliers": 234,
+            "normal_up": [
+              -0.11750791607201669,
+              -0.16533401442681217,
+              0.9792122105723187
+            ],
+            "d_m": 0.45571259323298485,
+            "plane_z_at_origin": -0.4653869593462639,
+            "plane_z_at_clicked_xy": -1.0568869900294369,
+            "plane_tilt_degrees": 11.702994573526677,
+            "seed_distance_m": 0.10026337876725111,
+            "median_residual_m": 0.010526328907890958,
+            "numerical_fit_passes": false,
+            "scope": "Local spatial association with a near-ground click, not verified floor or exact source-frame association"
+          }
+        ],
+        "bag": "raw01",
+        "source_index": 1192,
+        "input_sha256": "a05e5278da8da35a00bdcac68499582ee9282e2558623f0ca02867202d2c5f16",
+        "coverage": {
+          "input_points": 123380,
+          "below_z_min": 324,
+          "above_z_max": 13,
+          "in_model_range": 123043,
+          "first32_selected": 37837,
+          "policy_audit": {
+            "policy": "first-encountered XY pillars, first points per retained pillar, stable scan order",
+            "arithmetic": "float32 floor((xy - lo_xy) / voxel_xy)",
+            "input_points": 123380,
+            "nonfinite_points": 0,
+            "zero_xyz_points": 0,
+            "out_of_range_points": 337,
+            "eligible_points": 123043,
+            "occupied_pillars_before": 3008,
+            "retained_pillars": 3008,
+            "pillar_limit_removed_points": 0,
+            "per_pillar_limit_removed_points": 85206,
+            "selected_points": 37837,
+            "max_pillars": 10000,
+            "max_per_pillar": 32
+          }
+        },
+        "candidate_planes": [
+          {
+            "lower_fraction": 0.05,
+            "accepted": true,
+            "search_points": 38163,
+            "lower_envelope_candidates": 1957,
+            "lower_envelope_fraction": 0.05,
+            "inliers": 557,
+            "inlier_fraction": 0.2846193152784875,
+            "occupied_1m_xy_cells": 25,
+            "plane_normal_up": [
+              -0.011951358331700551,
+              -0.0849041507256296,
+              0.9963174445043038
+            ],
+            "plane_d_m": 1.0082759508120533,
+            "perpendicular_origin_to_plane_m": 1.0082759508120533,
+            "vertical_height_above_plane_at_xy_origin_m": 1.0120027069421627,
+            "plane_tilt_from_xy_degrees": 4.9186469008552,
+            "median_inlier_residual_m": 0.013737104815926049,
+            "finite_min_z_m": -157.8989715576172
+          },
+          {
+            "lower_fraction": 0.15,
+            "accepted": true,
+            "search_points": 38163,
+            "lower_envelope_candidates": 5735,
+            "lower_envelope_fraction": 0.15,
+            "inliers": 1156,
+            "inlier_fraction": 0.2015693112467306,
+            "occupied_1m_xy_cells": 29,
+            "plane_normal_up": [
+              -0.08552336491048795,
+              -0.015839071698226903,
+              0.9962102578583127
+            ],
+            "plane_d_m": 0.824641854907787,
+            "perpendicular_origin_to_plane_m": 0.824641854907787,
+            "vertical_height_above_plane_at_xy_origin_m": 0.8277789235784728,
+            "plane_tilt_from_xy_degrees": 4.9897606239915815,
+            "median_inlier_residual_m": 0.014371941767059582,
+            "finite_min_z_m": -157.8989715576172
+          },
+          {
+            "lower_fraction": 0.25,
+            "accepted": false,
+            "search_points": 38163,
+            "lower_envelope_candidates": 9534,
+            "lower_envelope_fraction": 0.25,
+            "inliers": 1668,
+            "inlier_fraction": 0.1749528005034613,
+            "occupied_1m_xy_cells": 29,
+            "plane_normal_up": [
+              -0.12218513157309648,
+              0.001290579978680928,
+              0.9925064876492161
+            ],
+            "plane_d_m": 0.7292752971214875,
+            "perpendicular_origin_to_plane_m": 0.7292752971214875,
+            "vertical_height_above_plane_at_xy_origin_m": 0.7347813905466752,
+            "plane_tilt_from_xy_degrees": 7.018623021456171,
+            "median_inlier_residual_m": 0.014385430987973513,
+            "finite_min_z_m": -157.8989715576172
+          }
+        ],
+        "user_marked_points": []
+      },
+      {
+        "clicked_reference_patch_fits": [
+          {
+            "radius_m": 0.5,
+            "points": 534,
+            "calibration_accepted": false,
+            "inliers": 148,
+            "normal_up": [
+              -0.17336111476430288,
+              -0.5934622719095412,
+              0.7859697549573033
+            ],
+            "d_m": -0.6271417799544008,
+            "plane_z_at_origin": 0.7979210090450228,
+            "plane_z_at_clicked_xy": -1.0081378918219046,
+            "plane_tilt_degrees": 38.18954209889788,
+            "seed_distance_m": 0.11879223729097632,
+            "median_residual_m": 0.011943873529174032,
+            "numerical_fit_passes": false,
+            "scope": "Local spatial association with a near-ground click, not verified floor or exact source-frame association"
+          },
+          {
+            "radius_m": 1.0,
+            "points": 777,
+            "calibration_accepted": false,
+            "inliers": 193,
+            "normal_up": [
+              -0.13846372988143751,
+              -0.315098437585592,
+              0.9389040260529503
+            ],
+            "d_m": 0.10165095766264376,
+            "plane_z_at_origin": -0.1082655466820962,
+            "plane_z_at_clicked_xy": -1.0422439210141796,
+            "plane_tilt_degrees": 20.131690999937717,
+            "seed_distance_m": 0.10988458444326699,
+            "median_residual_m": 0.011681206085829898,
+            "numerical_fit_passes": false,
+            "scope": "Local spatial association with a near-ground click, not verified floor or exact source-frame association"
+          },
+          {
+            "radius_m": 1.5,
+            "points": 1016,
+            "calibration_accepted": false,
+            "inliers": 232,
+            "normal_up": [
+              -0.11557833990232283,
+              -0.15650151671812473,
+              0.9808919015928054
+            ],
+            "d_m": 0.479612733112596,
+            "plane_z_at_origin": -0.4889557476555619,
+            "plane_z_at_clicked_xy": -1.0596655405748288,
+            "plane_tilt_degrees": 11.218643447442277,
+            "seed_distance_m": 0.097709907759844,
+            "median_residual_m": 0.012002002978027615,
+            "numerical_fit_passes": false,
+            "scope": "Local spatial association with a near-ground click, not verified floor or exact source-frame association"
+          }
+        ],
+        "bag": "raw01",
+        "source_index": 1589,
+        "input_sha256": "e2f40d430beb079937e764bea63b3bb35c3fbbedfa4eaa00ff1669484e9d8545",
+        "coverage": {
+          "input_points": 123671,
+          "below_z_min": 310,
+          "above_z_max": 14,
+          "in_model_range": 123347,
+          "first32_selected": 37273,
+          "policy_audit": {
+            "policy": "first-encountered XY pillars, first points per retained pillar, stable scan order",
+            "arithmetic": "float32 floor((xy - lo_xy) / voxel_xy)",
+            "input_points": 123671,
+            "nonfinite_points": 0,
+            "zero_xyz_points": 0,
+            "out_of_range_points": 324,
+            "eligible_points": 123347,
+            "occupied_pillars_before": 3007,
+            "retained_pillars": 3007,
+            "pillar_limit_removed_points": 0,
+            "per_pillar_limit_removed_points": 86074,
+            "selected_points": 37273,
+            "max_pillars": 10000,
+            "max_per_pillar": 32
+          }
+        },
+        "candidate_planes": [
+          {
+            "lower_fraction": 0.05,
+            "accepted": true,
+            "search_points": 39673,
+            "lower_envelope_candidates": 2032,
+            "lower_envelope_fraction": 0.05,
+            "inliers": 588,
+            "inlier_fraction": 0.28937007874015747,
+            "occupied_1m_xy_cells": 23,
+            "plane_normal_up": [
+              -0.009033779689280989,
+              -0.08216303407463935,
+              0.9965779581428515
+            ],
+            "plane_d_m": 1.0071002586630782,
+            "perpendicular_origin_to_plane_m": 1.0071002586630782,
+            "vertical_height_above_plane_at_xy_origin_m": 1.0105584319161898,
+            "plane_tilt_from_xy_degrees": 4.7413740072520225,
+            "median_inlier_residual_m": 0.013446843145728637,
+            "finite_min_z_m": -88.74798583984375
+          },
+          {
+            "lower_fraction": 0.15,
+            "accepted": true,
+            "search_points": 39673,
+            "lower_envelope_candidates": 5964,
+            "lower_envelope_fraction": 0.15,
+            "inliers": 1265,
+            "inlier_fraction": 0.21210596914822266,
+            "occupied_1m_xy_cells": 31,
+            "plane_normal_up": [
+              -0.02636559448880039,
+              -0.08825984142423515,
+              0.9957484902418988
+            ],
+            "plane_d_m": 0.9580145924893034,
+            "perpendicular_origin_to_plane_m": 0.9580145924893034,
+            "vertical_height_above_plane_at_xy_origin_m": 0.9621049912479118,
+            "plane_tilt_from_xy_degrees": 5.285221678634841,
+            "median_inlier_residual_m": 0.014755551856105442,
+            "finite_min_z_m": -88.74798583984375
+          },
+          {
+            "lower_fraction": 0.25,
+            "accepted": false,
+            "search_points": 39673,
+            "lower_envelope_candidates": 9920,
+            "lower_envelope_fraction": 0.25,
+            "inliers": 1819,
+            "inlier_fraction": 0.18336693548387098,
+            "occupied_1m_xy_cells": 41,
+            "plane_normal_up": [
+              0.011138458682359366,
+              -0.0799546291195104,
+              0.9967362700436575
+            ],
+            "plane_d_m": 0.8770279550230541,
+            "perpendicular_origin_to_plane_m": 0.8770279550230541,
+            "vertical_height_above_plane_at_xy_origin_m": 0.8798997100653715,
+            "plane_tilt_from_xy_degrees": 4.630340493321035,
+            "median_inlier_residual_m": 0.01397841288551982,
+            "finite_min_z_m": -88.74798583984375
+          }
+        ],
+        "user_marked_points": []
+      },
+      {
+        "clicked_reference_patch_fits": [
+          {
+            "radius_m": 0.5,
+            "points": 526,
+            "calibration_accepted": false,
+            "inliers": 123,
+            "normal_up": [
+              -0.16755342072120105,
+              -0.558421980515641,
+              0.8124596869270584
+            ],
+            "d_m": -0.530150451189554,
+            "plane_z_at_origin": 0.6525252387533539,
+            "plane_z_at_clicked_xy": -1.0059576073337555,
+            "plane_tilt_degrees": 35.66304963679477,
+            "seed_distance_m": 0.12456734476357967,
+            "median_residual_m": 0.012202503160557265,
+            "numerical_fit_passes": false,
+            "scope": "Local spatial association with a near-ground click, not verified floor or exact source-frame association"
+          },
+          {
+            "radius_m": 1.0,
+            "points": 773,
+            "calibration_accepted": false,
+            "inliers": 187,
+            "normal_up": [
+              -0.13756735351777186,
+              -0.29521863064113774,
+              0.9454740521920674
+            ],
+            "d_m": 0.1455456325778559,
+            "plane_z_at_origin": -0.15393931990032994,
+            "plane_z_at_clicked_xy": -1.04492380107151,
+            "plane_tilt_degrees": 19.007833987784693,
+            "seed_distance_m": 0.10811975005766317,
+            "median_residual_m": 0.011701625994976261,
+            "numerical_fit_passes": false,
+            "scope": "Local spatial association with a near-ground click, not verified floor or exact source-frame association"
+          },
+          {
+            "radius_m": 1.5,
+            "points": 993,
+            "calibration_accepted": false,
+            "inliers": 235,
+            "normal_up": [
+              -0.11158578221752126,
+              -0.1620497594652348,
+              0.980453205749343
+            ],
+            "d_m": 0.4768448209919407,
+            "plane_z_at_origin": -0.4863514323740689,
+            "plane_z_at_clicked_xy": -1.0556528298874308,
+            "plane_tilt_degrees": 11.347112795417054,
+            "seed_distance_m": 0.10160048286363832,
+            "median_residual_m": 0.012267271232405008,
+            "numerical_fit_passes": false,
+            "scope": "Local spatial association with a near-ground click, not verified floor or exact source-frame association"
+          }
+        ],
+        "bag": "raw01",
+        "source_index": 1987,
+        "input_sha256": "c9e76f503a05ab7e580ff2bd56ad39571810e339fcf6df96d89ce7c60dcd6265",
+        "coverage": {
+          "input_points": 115541,
+          "below_z_min": 356,
+          "above_z_max": 12,
+          "in_model_range": 115173,
+          "first32_selected": 35847,
+          "policy_audit": {
+            "policy": "first-encountered XY pillars, first points per retained pillar, stable scan order",
+            "arithmetic": "float32 floor((xy - lo_xy) / voxel_xy)",
+            "input_points": 115541,
+            "nonfinite_points": 0,
+            "zero_xyz_points": 0,
+            "out_of_range_points": 368,
+            "eligible_points": 115173,
+            "occupied_pillars_before": 2892,
+            "retained_pillars": 2892,
+            "pillar_limit_removed_points": 0,
+            "per_pillar_limit_removed_points": 79326,
+            "selected_points": 35847,
+            "max_pillars": 10000,
+            "max_per_pillar": 32
+          }
+        },
+        "candidate_planes": [
+          {
+            "lower_fraction": 0.05,
+            "accepted": true,
+            "search_points": 33792,
+            "lower_envelope_candidates": 1734,
+            "lower_envelope_fraction": 0.05,
+            "inliers": 545,
+            "inlier_fraction": 0.31430219146482125,
+            "occupied_1m_xy_cells": 23,
+            "plane_normal_up": [
+              -0.016735015477569816,
+              -0.08555590267070301,
+              0.9961928160628175
+            ],
+            "plane_d_m": 1.0113377727584996,
+            "perpendicular_origin_to_plane_m": 1.0113377727584996,
+            "vertical_height_above_plane_at_xy_origin_m": 1.0152028366913328,
+            "plane_tilt_from_xy_degrees": 5.001237084406152,
+            "median_inlier_residual_m": 0.013135639875751615,
+            "finite_min_z_m": -71.79590606689453
+          },
+          {
+            "lower_fraction": 0.15,
+            "accepted": true,
+            "search_points": 33792,
+            "lower_envelope_candidates": 5082,
+            "lower_envelope_fraction": 0.15,
+            "inliers": 1205,
+            "inlier_fraction": 0.23711137347500985,
+            "occupied_1m_xy_cells": 32,
+            "plane_normal_up": [
+              -0.02521076573842912,
+              -0.08598607135129499,
+              0.9959773154165973
+            ],
+            "plane_d_m": 0.9524150746214727,
+            "perpendicular_origin_to_plane_m": 0.9524150746214727,
+            "vertical_height_above_plane_at_xy_origin_m": 0.9562618142794714,
+            "plane_tilt_from_xy_degrees": 5.140925544736037,
+            "median_inlier_residual_m": 0.013815281985087968,
+            "finite_min_z_m": -71.79590606689453
+          },
+          {
+            "lower_fraction": 0.25,
+            "accepted": false,
+            "search_points": 33792,
+            "lower_envelope_candidates": 8446,
+            "lower_envelope_fraction": 0.25,
+            "inliers": 1650,
+            "inlier_fraction": 0.19535874970400188,
+            "occupied_1m_xy_cells": 37,
+            "plane_normal_up": [
+              -0.028537291445151977,
+              -0.08300982593223172,
+              0.9961400462764637
+            ],
+            "plane_d_m": 0.9399895343376293,
+            "perpendicular_origin_to_plane_m": 0.9399895343376293,
+            "vertical_height_above_plane_at_xy_origin_m": 0.9436319098416703,
+            "plane_tilt_from_xy_degrees": 5.035800012674874,
+            "median_inlier_residual_m": 0.014275902428734444,
+            "finite_min_z_m": -71.79590606689453
+          }
+        ],
+        "user_marked_points": []
+      },
+      {
+        "clicked_reference_patch_fits": [
+          {
+            "radius_m": 0.5,
+            "points": 414,
+            "calibration_accepted": false,
+            "inliers": 114,
+            "normal_up": [
+              -0.11096602026083434,
+              -0.5971277754629646,
+              0.7944337367698603
+            ],
+            "d_m": -0.4717044987246193,
+            "plane_z_at_origin": 0.5937619173155375,
+            "plane_z_at_clicked_xy": -0.992005080060087,
+            "plane_tilt_degrees": 37.398196665018396,
+            "seed_distance_m": 0.1328879417108123,
+            "median_residual_m": 0.013157203061047895,
+            "numerical_fit_passes": false,
+            "scope": "Local spatial association with a near-ground click, not verified floor or exact source-frame association"
+          },
+          {
+            "radius_m": 1.0,
+            "points": 608,
+            "calibration_accepted": false,
+            "inliers": 155,
+            "normal_up": [
+              -0.13811023552600848,
+              -0.29757236138153165,
+              0.9446566850368285
+            ],
+            "d_m": 0.14048565638102506,
+            "plane_z_at_origin": -0.14871609824636775,
+            "plane_z_at_clicked_xy": -1.0460246350624116,
+            "plane_tilt_degrees": 19.151103095784425,
+            "seed_distance_m": 0.10698636979196818,
+            "median_residual_m": 0.012043445873166858,
+            "numerical_fit_passes": false,
+            "scope": "Local spatial association with a near-ground click, not verified floor or exact source-frame association"
+          },
+          {
+            "radius_m": 1.5,
+            "points": 877,
+            "calibration_accepted": false,
+            "inliers": 142,
+            "normal_up": [
+              -0.08193837295703026,
+              -0.13784276760282357,
+              0.987059002520492
+            ],
+            "d_m": 0.616298963053969,
+            "plane_z_at_origin": -0.624379050776323,
+            "plane_z_at_clicked_xy": -1.070489841943679,
+            "plane_tilt_degrees": 9.227646991785914,
+            "seed_distance_m": 0.08764000910174452,
+            "median_residual_m": 0.011359247062776079,
+            "numerical_fit_passes": false,
+            "scope": "Local spatial association with a near-ground click, not verified floor or exact source-frame association"
+          }
+        ],
+        "bag": "raw01",
+        "source_index": 2384,
+        "input_sha256": "b796043c0f33c4eb8dcb22af1e26a5057f6fef9047bb55f93078a6144e860c18",
+        "coverage": {
+          "input_points": 123654,
+          "below_z_min": 329,
+          "above_z_max": 8,
+          "in_model_range": 123317,
+          "first32_selected": 36628,
+          "policy_audit": {
+            "policy": "first-encountered XY pillars, first points per retained pillar, stable scan order",
+            "arithmetic": "float32 floor((xy - lo_xy) / voxel_xy)",
+            "input_points": 123654,
+            "nonfinite_points": 0,
+            "zero_xyz_points": 0,
+            "out_of_range_points": 337,
+            "eligible_points": 123317,
+            "occupied_pillars_before": 2911,
+            "retained_pillars": 2911,
+            "pillar_limit_removed_points": 0,
+            "per_pillar_limit_removed_points": 86689,
+            "selected_points": 36628,
+            "max_pillars": 10000,
+            "max_per_pillar": 32
+          }
+        },
+        "candidate_planes": [
+          {
+            "lower_fraction": 0.05,
+            "accepted": true,
+            "search_points": 39754,
+            "lower_envelope_candidates": 2033,
+            "lower_envelope_fraction": 0.05,
+            "inliers": 645,
+            "inlier_fraction": 0.3172651254303984,
+            "occupied_1m_xy_cells": 25,
+            "plane_normal_up": [
+              -0.008337910873726463,
+              -0.08272581873059384,
+              0.9965374645027726
+            ],
+            "plane_d_m": 1.004773720672598,
+            "perpendicular_origin_to_plane_m": 1.004773720672598,
+            "vertical_height_above_plane_at_xy_origin_m": 1.008264873588004,
+            "plane_tilt_from_xy_degrees": 4.76936038865667,
+            "median_inlier_residual_m": 0.013198902092890208,
+            "finite_min_z_m": -157.6981658935547
+          },
+          {
+            "lower_fraction": 0.15,
+            "accepted": true,
+            "search_points": 39754,
+            "lower_envelope_candidates": 5978,
+            "lower_envelope_fraction": 0.15,
+            "inliers": 1205,
+            "inlier_fraction": 0.20157243225158916,
+            "occupied_1m_xy_cells": 31,
+            "plane_normal_up": [
+              -0.016735512015862083,
+              -0.08617004344016457,
+              0.9961398728346773
+            ],
+            "plane_d_m": 0.9451685610339876,
+            "perpendicular_origin_to_plane_m": 0.9451685610339876,
+            "vertical_height_above_plane_at_xy_origin_m": 0.9488311700086429,
+            "plane_tilt_from_xy_degrees": 5.035913222716087,
+            "median_inlier_residual_m": 0.01455487331405192,
+            "finite_min_z_m": -157.6981658935547
+          },
+          {
+            "lower_fraction": 0.25,
+            "accepted": false,
+            "search_points": 39754,
+            "lower_envelope_candidates": 9931,
+            "lower_envelope_fraction": 0.25,
+            "inliers": 1910,
+            "inlier_fraction": 0.19232705669116906,
+            "occupied_1m_xy_cells": 35,
+            "plane_normal_up": [
+              -0.05627398455791795,
+              -0.00419310760194902,
+              0.9984065587277628
+            ],
+            "plane_d_m": 0.799557987069994,
+            "perpendicular_origin_to_plane_m": 0.799557987069994,
+            "vertical_height_above_plane_at_xy_origin_m": 0.8008340691279562,
+            "plane_tilt_from_xy_degrees": 3.234918521951341,
+            "median_inlier_residual_m": 0.014035007629584761,
+            "finite_min_z_m": -157.6981658935547
+          }
+        ],
+        "user_marked_points": []
+      },
+      {
+        "clicked_reference_patch_fits": [
+          {
+            "radius_m": 0.5,
+            "points": 517,
+            "calibration_accepted": false,
+            "inliers": 127,
+            "normal_up": [
+              -0.17201602660348642,
+              -0.5710943590385091,
+              0.8026591553492326
+            ],
+            "d_m": -0.5676612722913669,
+            "plane_z_at_origin": 0.7072258112403647,
+            "plane_z_at_clicked_xy": -1.0117869389052543,
+            "plane_tilt_degrees": 36.61521143809876,
+            "seed_distance_m": 0.11838574853547401,
+            "median_residual_m": 0.012745796178193713,
+            "numerical_fit_passes": false,
+            "scope": "Local spatial association with a near-ground click, not verified floor or exact source-frame association"
+          },
+          {
+            "radius_m": 1.0,
+            "points": 760,
+            "calibration_accepted": false,
+            "inliers": 192,
+            "normal_up": [
+              -0.14078270039855373,
+              -0.31738874089181157,
+              0.9377870858694961
+            ],
+            "d_m": 0.09170247086283312,
+            "plane_z_at_origin": -0.09778602440212594,
+            "plane_z_at_clicked_xy": -1.0433892265457985,
+            "plane_tilt_degrees": 20.316813462131787,
+            "seed_distance_m": 0.10867981066936372,
+            "median_residual_m": 0.011870368331678816,
+            "numerical_fit_passes": false,
+            "scope": "Local spatial association with a near-ground click, not verified floor or exact source-frame association"
+          },
+          {
+            "radius_m": 1.5,
+            "points": 999,
+            "calibration_accepted": false,
+            "inliers": 231,
+            "normal_up": [
+              -0.11199757235725885,
+              -0.15780559565542018,
+              0.9810983323632338
+            ],
+            "d_m": 0.4859685981787082,
+            "plane_z_at_origin": -0.49533118358087996,
+            "plane_z_at_clicked_xy": -1.0583800895775766,
+            "plane_tilt_degrees": 11.157686339504114,
+            "seed_distance_m": 0.09899162484584445,
+            "median_residual_m": 0.01260926843686827,
+            "numerical_fit_passes": false,
+            "scope": "Local spatial association with a near-ground click, not verified floor or exact source-frame association"
+          }
+        ],
+        "bag": "raw01",
+        "source_index": 2782,
+        "input_sha256": "c105da1162eb87c5bf698dcd76508ac7733e80c2bc93a75b77ff402e1552575c",
+        "coverage": {
+          "input_points": 123268,
+          "below_z_min": 321,
+          "above_z_max": 14,
+          "in_model_range": 122933,
+          "first32_selected": 37668,
+          "policy_audit": {
+            "policy": "first-encountered XY pillars, first points per retained pillar, stable scan order",
+            "arithmetic": "float32 floor((xy - lo_xy) / voxel_xy)",
+            "input_points": 123268,
+            "nonfinite_points": 0,
+            "zero_xyz_points": 0,
+            "out_of_range_points": 335,
+            "eligible_points": 122933,
+            "occupied_pillars_before": 3035,
+            "retained_pillars": 3035,
+            "pillar_limit_removed_points": 0,
+            "per_pillar_limit_removed_points": 85265,
+            "selected_points": 37668,
+            "max_pillars": 10000,
+            "max_per_pillar": 32
+          }
+        },
+        "candidate_planes": [
+          {
+            "lower_fraction": 0.05,
+            "accepted": true,
+            "search_points": 39592,
+            "lower_envelope_candidates": 2029,
+            "lower_envelope_fraction": 0.05,
+            "inliers": 581,
+            "inlier_fraction": 0.2863479546574667,
+            "occupied_1m_xy_cells": 25,
+            "plane_normal_up": [
+              -0.014054651494179306,
+              -0.08474573402492791,
+              0.9963034815436276
+            ],
+            "plane_d_m": 1.0117461837689175,
+            "perpendicular_origin_to_plane_m": 1.0117461837689175,
+            "vertical_height_above_plane_at_xy_origin_m": 1.0154999982549129,
+            "plane_tilt_from_xy_degrees": 4.927968713423201,
+            "median_inlier_residual_m": 0.013013105688960414,
+            "finite_min_z_m": -150.08128356933594
+          },
+          {
+            "lower_fraction": 0.15,
+            "accepted": true,
+            "search_points": 39592,
+            "lower_envelope_candidates": 5956,
+            "lower_envelope_fraction": 0.15,
+            "inliers": 1267,
+            "inlier_fraction": 0.21272666218938885,
+            "occupied_1m_xy_cells": 31,
+            "plane_normal_up": [
+              -0.02432701047548464,
+              -0.08686329474528787,
+              0.9959231720305131
+            ],
+            "plane_d_m": 0.9541312821889392,
+            "perpendicular_origin_to_plane_m": 0.9541312821889392,
+            "vertical_height_above_plane_at_xy_origin_m": 0.9580370343664486,
+            "plane_tilt_from_xy_degrees": 5.175430476175886,
+            "median_inlier_residual_m": 0.01395990385952628,
+            "finite_min_z_m": -150.08128356933594
+          },
+          {
+            "lower_fraction": 0.25,
+            "accepted": false,
+            "search_points": 39592,
+            "lower_envelope_candidates": 9890,
+            "lower_envelope_fraction": 0.25,
+            "inliers": 1775,
+            "inlier_fraction": 0.179474216380182,
+            "occupied_1m_xy_cells": 42,
+            "plane_normal_up": [
+              0.005864400082972357,
+              -0.07673717908358993,
+              0.9970341088237453
+            ],
+            "plane_d_m": 0.8811419640263134,
+            "perpendicular_origin_to_plane_m": 0.8811419640263134,
+            "vertical_height_above_plane_at_xy_origin_m": 0.8837631092338896,
+            "plane_tilt_from_xy_degrees": 4.413901464784218,
+            "median_inlier_residual_m": 0.013658888572002592,
+            "finite_min_z_m": -150.08128356933594
+          }
+        ],
+        "user_marked_points": []
+      },
+      {
+        "clicked_reference_patch_fits": [],
+        "bag": "ouster1",
+        "source_index": 1138,
+        "input_sha256": "06e16f3e5599887746afe01c38bc5343a091c8e3c454ef0e20757926a57cad25",
+        "coverage": {
+          "input_points": 123370,
+          "below_z_min": 242,
+          "above_z_max": 0,
+          "in_model_range": 123128,
+          "first32_selected": 37545,
+          "policy_audit": {
+            "policy": "first-encountered XY pillars, first points per retained pillar, stable scan order",
+            "arithmetic": "float32 floor((xy - lo_xy) / voxel_xy)",
+            "input_points": 123370,
+            "nonfinite_points": 0,
+            "zero_xyz_points": 0,
+            "out_of_range_points": 242,
+            "eligible_points": 123128,
+            "occupied_pillars_before": 3018,
+            "retained_pillars": 3018,
+            "pillar_limit_removed_points": 0,
+            "per_pillar_limit_removed_points": 85583,
+            "selected_points": 37545,
+            "max_pillars": 10000,
+            "max_per_pillar": 32
+          },
+          "diagnostic_neighborhood": {
+            "center_xy": [
+              -4.276792526245117,
+              0.92987060546875
+            ],
+            "radius_m": 0.5,
+            "z_search_m": [
+              -2.2,
+              2.0
+            ],
+            "points": 423,
+            "range_rejected": 0,
+            "selected": 236,
+            "range_eligible_lost_to_capacity": 187,
+            "z_1_50_99_percentiles": [
+              -1.2182108116149903,
+              -0.6351428031921387,
+              -0.2014855960011483
+            ],
+            "selected_z_1_50_99_percentiles": [
+              -1.222758811712265,
+              -0.4810195416212082,
+              -0.20061034411191941
+            ],
+            "scope": "Coarse XY cylinder around user-marked point(s); includes background, not a segmented object or full GT box"
+          }
+        },
+        "candidate_planes": [
+          {
+            "lower_fraction": 0.05,
+            "accepted": true,
+            "search_points": 37928,
+            "lower_envelope_candidates": 1941,
+            "lower_envelope_fraction": 0.05,
+            "inliers": 526,
+            "inlier_fraction": 0.270994332818135,
+            "occupied_1m_xy_cells": 23,
+            "plane_normal_up": [
+              -0.013505138142062494,
+              -0.08479950564631589,
+              0.99630650659619
+            ],
+            "plane_d_m": 1.0119806954502462,
+            "perpendicular_origin_to_plane_m": 1.0119806954502462,
+            "vertical_height_above_plane_at_xy_origin_m": 1.0157322959855053,
+            "plane_tilt_from_xy_degrees": 4.925950651211724,
+            "median_inlier_residual_m": 0.013976748728648625,
+            "finite_min_z_m": -38.108699798583984
+          },
+          {
+            "lower_fraction": 0.15,
+            "accepted": true,
+            "search_points": 37928,
+            "lower_envelope_candidates": 5703,
+            "lower_envelope_fraction": 0.15,
+            "inliers": 1166,
+            "inlier_fraction": 0.204453796247589,
+            "occupied_1m_xy_cells": 22,
+            "plane_normal_up": [
+              -0.0788116943017761,
+              -0.014305098945120998,
+              0.9967868784175751
+            ],
+            "plane_d_m": 0.8330211560872061,
+            "perpendicular_origin_to_plane_m": 0.8330211560872061,
+            "vertical_height_above_plane_at_xy_origin_m": 0.8357063823007469,
+            "plane_tilt_from_xy_degrees": 4.594281113913652,
+            "median_inlier_residual_m": 0.01466816992954001,
+            "finite_min_z_m": -38.108699798583984
+          },
+          {
+            "lower_fraction": 0.25,
+            "accepted": false,
+            "search_points": 37928,
+            "lower_envelope_candidates": 9481,
+            "lower_envelope_fraction": 0.25,
+            "inliers": 1797,
+            "inlier_fraction": 0.18953696867419048,
+            "occupied_1m_xy_cells": 35,
+            "plane_normal_up": [
+              -0.05992242798466178,
+              -0.0016356794539074127,
+              0.9982016966410884
+            ],
+            "plane_d_m": 0.8114207368600357,
+            "perpendicular_origin_to_plane_m": 0.8114207368600357,
+            "vertical_height_above_plane_at_xy_origin_m": 0.8128825462733997,
+            "plane_tilt_from_xy_degrees": 3.43664135749727,
+            "median_inlier_residual_m": 0.013943212867622234,
+            "finite_min_z_m": -38.108699798583984
+          }
+        ],
+        "user_marked_points": [
+          {
+            "name": "feet_other_position",
+            "xyz": [
+              -4.276792526245117,
+              0.92987060546875,
+              -1.1584758758544922
+            ],
+            "packed_indices": [
+              104680
+            ],
+            "inside_model_range": true,
+            "retained_by_first32_reference": false
+          }
+        ]
+      },
+      {
+        "clicked_reference_patch_fits": [],
+        "bag": "ouster1",
+        "source_index": 1286,
+        "input_sha256": "6316164b9b1453eec542c01cc78c32fbb700411533c5d1e31c414dad7d0587d1",
+        "coverage": {
+          "input_points": 123407,
+          "below_z_min": 256,
+          "above_z_max": 0,
+          "in_model_range": 123151,
+          "first32_selected": 36174,
+          "policy_audit": {
+            "policy": "first-encountered XY pillars, first points per retained pillar, stable scan order",
+            "arithmetic": "float32 floor((xy - lo_xy) / voxel_xy)",
+            "input_points": 123407,
+            "nonfinite_points": 0,
+            "zero_xyz_points": 0,
+            "out_of_range_points": 256,
+            "eligible_points": 123151,
+            "occupied_pillars_before": 2904,
+            "retained_pillars": 2904,
+            "pillar_limit_removed_points": 0,
+            "per_pillar_limit_removed_points": 86977,
+            "selected_points": 36174,
+            "max_pillars": 10000,
+            "max_per_pillar": 32
+          },
+          "diagnostic_neighborhood": {
+            "center_xy": [
+              -2.6842617988586426,
+              -1.0541019439697266
+            ],
+            "radius_m": 0.5,
+            "z_search_m": [
+              -2.2,
+              2.0
+            ],
+            "points": 2904,
+            "range_rejected": 0,
+            "selected": 367,
+            "range_eligible_lost_to_capacity": 2537,
+            "z_1_50_99_percentiles": [
+              -0.995304137468338,
+              -0.1534883752465248,
+              1.1445262622833252
+            ],
+            "selected_z_1_50_99_percentiles": [
+              -0.9447399592399597,
+              0.4172442555427551,
+              1.2238454365730285
+            ],
+            "scope": "Coarse XY cylinder around user-marked point(s); includes background, not a segmented object or full GT box"
+          }
+        },
+        "candidate_planes": [
+          {
+            "lower_fraction": 0.05,
+            "accepted": true,
+            "search_points": 39703,
+            "lower_envelope_candidates": 2036,
+            "lower_envelope_fraction": 0.05,
+            "inliers": 651,
+            "inlier_fraction": 0.3197445972495088,
+            "occupied_1m_xy_cells": 27,
+            "plane_normal_up": [
+              -0.009821398180970666,
+              -0.08324859679813501,
+              0.9964804118842038
+            ],
+            "plane_d_m": 1.0047140131092793,
+            "perpendicular_origin_to_plane_m": 1.0047140131092793,
+            "vertical_height_above_plane_at_xy_origin_m": 1.0082626824640808,
+            "plane_tilt_from_xy_degrees": 4.808515407463883,
+            "median_inlier_residual_m": 0.013979971000452673,
+            "finite_min_z_m": -17.820335388183594
+          },
+          {
+            "lower_fraction": 0.15,
+            "accepted": true,
+            "search_points": 39703,
+            "lower_envelope_candidates": 5977,
+            "lower_envelope_fraction": 0.15,
+            "inliers": 1231,
+            "inlier_fraction": 0.20595616530031788,
+            "occupied_1m_xy_cells": 31,
+            "plane_normal_up": [
+              -0.014272151589552152,
+              -0.0852198990869873,
+              0.9962599432319903
+            ],
+            "plane_d_m": 0.9470530923708097,
+            "perpendicular_origin_to_plane_m": 0.9470530923708097,
+            "vertical_height_above_plane_at_xy_origin_m": 0.9506084218326117,
+            "plane_tilt_from_xy_degrees": 4.956923053467098,
+            "median_inlier_residual_m": 0.014247392867040243,
+            "finite_min_z_m": -17.820335388183594
+          },
+          {
+            "lower_fraction": 0.25,
+            "accepted": false,
+            "search_points": 39703,
+            "lower_envelope_candidates": 9937,
+            "lower_envelope_fraction": 0.25,
+            "inliers": 1969,
+            "inlier_fraction": 0.1981483345073966,
+            "occupied_1m_xy_cells": 36,
+            "plane_normal_up": [
+              -0.05347263021463181,
+              -0.003553561552994189,
+              0.9985629925138517
+            ],
+            "plane_d_m": 0.8052781467688052,
+            "perpendicular_origin_to_plane_m": 0.8052781467688052,
+            "vertical_height_above_plane_at_xy_origin_m": 0.8064370027789054,
+            "plane_tilt_from_xy_degrees": 3.071985534153282,
+            "median_inlier_residual_m": 0.013767536078544862,
+            "finite_min_z_m": -17.820335388183594
+          }
+        ],
+        "user_marked_points": [
+          {
+            "name": "head_original",
+            "xyz": [
+              -2.6842617988586426,
+              -1.0541019439697266,
+              0.4505139887332916
+            ],
+            "packed_indices": [
+              37772
+            ],
+            "inside_model_range": true,
+            "retained_by_first32_reference": true
+          }
+        ]
+      },
+      {
+        "clicked_reference_patch_fits": [],
+        "bag": "ouster1",
+        "source_index": 1393,
+        "input_sha256": "e432778fdd0164a7be1b610641879cfefc6ea13df09ec636ca6ea05a6f8eafd6",
+        "coverage": {
+          "input_points": 123329,
+          "below_z_min": 257,
+          "above_z_max": 0,
+          "in_model_range": 123072,
+          "first32_selected": 37185,
+          "policy_audit": {
+            "policy": "first-encountered XY pillars, first points per retained pillar, stable scan order",
+            "arithmetic": "float32 floor((xy - lo_xy) / voxel_xy)",
+            "input_points": 123329,
+            "nonfinite_points": 0,
+            "zero_xyz_points": 0,
+            "out_of_range_points": 257,
+            "eligible_points": 123072,
+            "occupied_pillars_before": 2995,
+            "retained_pillars": 2995,
+            "pillar_limit_removed_points": 0,
+            "per_pillar_limit_removed_points": 85887,
+            "selected_points": 37185,
+            "max_pillars": 10000,
+            "max_per_pillar": 32
+          },
+          "diagnostic_neighborhood": {
+            "center_xy": [
+              -4.276792526245117,
+              0.92987060546875
+            ],
+            "radius_m": 0.5,
+            "z_search_m": [
+              -2.2,
+              2.0
+            ],
+            "points": 163,
+            "range_rejected": 0,
+            "selected": 123,
+            "range_eligible_lost_to_capacity": 40,
+            "z_1_50_99_percentiles": [
+              -1.2213358354568482,
+              -0.7972188591957092,
+              -0.23370440304279327
+            ],
+            "selected_z_1_50_99_percentiles": [
+              -1.2222280931472778,
+              -0.7304443120956421,
+              -0.23370440304279327
+            ],
+            "scope": "Coarse XY cylinder around user-marked point(s); includes background, not a segmented object or full GT box"
+          }
+        },
+        "candidate_planes": [
+          {
+            "lower_fraction": 0.05,
+            "accepted": true,
+            "search_points": 39579,
+            "lower_envelope_candidates": 2033,
+            "lower_envelope_fraction": 0.05,
+            "inliers": 588,
+            "inlier_fraction": 0.2892277422528283,
+            "occupied_1m_xy_cells": 22,
+            "plane_normal_up": [
+              -0.012561879383561297,
+              -0.08400118033327908,
+              0.9963864716509196
+            ],
+            "plane_d_m": 1.009240067202101,
+            "perpendicular_origin_to_plane_m": 1.009240067202101,
+            "vertical_height_above_plane_at_xy_origin_m": 1.01290021082872,
+            "plane_tilt_from_xy_degrees": 4.872302321811254,
+            "median_inlier_residual_m": 0.013835710297099846,
+            "finite_min_z_m": -69.10897827148438
+          },
+          {
+            "lower_fraction": 0.15,
+            "accepted": true,
+            "search_points": 39579,
+            "lower_envelope_candidates": 5961,
+            "lower_envelope_fraction": 0.15,
+            "inliers": 1247,
+            "inlier_fraction": 0.20919308840798523,
+            "occupied_1m_xy_cells": 30,
+            "plane_normal_up": [
+              -0.027601300796050044,
+              -0.08760451804586433,
+              0.9957728740090874
+            ],
+            "plane_d_m": 0.9580913037314635,
+            "perpendicular_origin_to_plane_m": 0.9580913037314635,
+            "vertical_height_above_plane_at_xy_origin_m": 0.9621584688023144,
+            "plane_tilt_from_xy_degrees": 5.2700329416569325,
+            "median_inlier_residual_m": 0.013937331148423882,
+            "finite_min_z_m": -69.10897827148438
+          },
+          {
+            "lower_fraction": 0.25,
+            "accepted": false,
+            "search_points": 39579,
+            "lower_envelope_candidates": 9900,
+            "lower_envelope_fraction": 0.25,
+            "inliers": 1826,
+            "inlier_fraction": 0.18444444444444444,
+            "occupied_1m_xy_cells": 44,
+            "plane_normal_up": [
+              0.01196773192604804,
+              -0.07832944626624373,
+              0.9968556922845803
+            ],
+            "plane_d_m": 0.8774814929068109,
+            "perpendicular_origin_to_plane_m": 0.8774814929068109,
+            "vertical_height_above_plane_at_xy_origin_m": 0.8802492674700094,
+            "plane_tilt_from_xy_degrees": 4.544792011197188,
+            "median_inlier_residual_m": 0.013799758155467134,
+            "finite_min_z_m": -69.10897827148438
+          }
+        ],
+        "user_marked_points": [
+          {
+            "name": "feet_other_position",
+            "xyz": [
+              -4.276792526245117,
+              0.92987060546875,
+              -1.1584758758544922
+            ],
+            "packed_indices": [
+              104689
+            ],
+            "inside_model_range": true,
+            "retained_by_first32_reference": false
+          }
+        ]
+      },
+      {
+        "clicked_reference_patch_fits": [],
+        "bag": "ouster1",
+        "source_index": 1403,
+        "input_sha256": "4407fce47d7c7004d00271d2a94ad7f7916248337e00e7e881af3e2a5a4fbfff",
+        "coverage": {
+          "input_points": 123369,
+          "below_z_min": 244,
+          "above_z_max": 0,
+          "in_model_range": 123125,
+          "first32_selected": 36890,
+          "policy_audit": {
+            "policy": "first-encountered XY pillars, first points per retained pillar, stable scan order",
+            "arithmetic": "float32 floor((xy - lo_xy) / voxel_xy)",
+            "input_points": 123369,
+            "nonfinite_points": 0,
+            "zero_xyz_points": 0,
+            "out_of_range_points": 244,
+            "eligible_points": 123125,
+            "occupied_pillars_before": 2975,
+            "retained_pillars": 2975,
+            "pillar_limit_removed_points": 0,
+            "per_pillar_limit_removed_points": 86235,
+            "selected_points": 36890,
+            "max_pillars": 10000,
+            "max_per_pillar": 32
+          },
+          "diagnostic_neighborhood": {
+            "center_xy": [
+              -2.657764196395874,
+              0.46893662214279175
+            ],
+            "radius_m": 0.5,
+            "z_search_m": [
+              -2.2,
+              2.0
+            ],
+            "points": 3911,
+            "range_rejected": 0,
+            "selected": 378,
+            "range_eligible_lost_to_capacity": 3533,
+            "z_1_50_99_percentiles": [
+              -0.8969301521778107,
+              -0.13130417466163635,
+              1.039895224571228
+            ],
+            "selected_z_1_50_99_percentiles": [
+              -0.38112777799367903,
+              0.46723127365112305,
+              1.098187209367752
+            ],
+            "scope": "Coarse XY cylinder around user-marked point(s); includes background, not a segmented object or full GT box"
+          }
+        },
+        "candidate_planes": [
+          {
+            "lower_fraction": 0.05,
+            "accepted": true,
+            "search_points": 39594,
+            "lower_envelope_candidates": 2028,
+            "lower_envelope_fraction": 0.05,
+            "inliers": 593,
+            "inlier_fraction": 0.29240631163708086,
+            "occupied_1m_xy_cells": 24,
+            "plane_normal_up": [
+              -0.01516238079944104,
+              -0.08497398208197271,
+              0.9962677976215156
+            ],
+            "plane_d_m": 1.010207194674411,
+            "perpendicular_origin_to_plane_m": 1.010207194674411,
+            "vertical_height_above_plane_at_xy_origin_m": 1.01399161659764,
+            "plane_tilt_from_xy_degrees": 4.95171212406087,
+            "median_inlier_residual_m": 0.014502702591906225,
+            "finite_min_z_m": -28.952192306518555
+          },
+          {
+            "lower_fraction": 0.15,
+            "accepted": true,
+            "search_points": 39594,
+            "lower_envelope_candidates": 5961,
+            "lower_envelope_fraction": 0.15,
+            "inliers": 1265,
+            "inlier_fraction": 0.21221271598725047,
+            "occupied_1m_xy_cells": 28,
+            "plane_normal_up": [
+              -0.025288972294036823,
+              -0.08678788701025042,
+              0.9959057839718612
+            ],
+            "plane_d_m": 0.9590753333877935,
+            "perpendicular_origin_to_plane_m": 0.9590753333877935,
+            "vertical_height_above_plane_at_xy_origin_m": 0.9630181376824815,
+            "plane_tilt_from_xy_degrees": 5.186463110746244,
+            "median_inlier_residual_m": 0.0142859916808874,
+            "finite_min_z_m": -28.952192306518555
+          },
+          {
+            "lower_fraction": 0.25,
+            "accepted": false,
+            "search_points": 39594,
+            "lower_envelope_candidates": 9905,
+            "lower_envelope_fraction": 0.25,
+            "inliers": 1772,
+            "inlier_fraction": 0.178899545683998,
+            "occupied_1m_xy_cells": 41,
+            "plane_normal_up": [
+              0.011906329907214009,
+              -0.08392921997719509,
+              0.996400584776103
+            ],
+            "plane_d_m": 0.8835302657547834,
+            "perpendicular_origin_to_plane_m": 0.8835302657547834,
+            "vertical_height_above_plane_at_xy_origin_m": 0.8867219462273979,
+            "plane_tilt_from_xy_degrees": 4.8627725678640115,
+            "median_inlier_residual_m": 0.013543783729767389,
+            "finite_min_z_m": -28.952192306518555
+          }
+        ],
+        "user_marked_points": [
+          {
+            "name": "head_partial",
+            "xyz": [
+              -2.572887897491455,
+              0.28831589221954346,
+              0.37342631816864014
+            ],
+            "packed_indices": [
+              39860
+            ],
+            "inside_model_range": true,
+            "retained_by_first32_reference": true
+          },
+          {
+            "name": "lower_partial",
+            "xyz": [
+              -2.742640495300293,
+              0.64955735206604,
+              -0.8817899227142334
+            ],
+            "packed_indices": [
+              111712
+            ],
+            "inside_model_range": true,
+            "retained_by_first32_reference": false
+          }
+        ]
+      }
+    ],
+    "scope": "New CPU geometry measurements on pinned finite source inputs; no new model inference or production changes",
+    "axes_status": {
+      "origin": "LiDAR centre is the NVIDIA convention; actual recording origin not externally calibrated",
+      "x_forward": "requires physical landmark confirmation",
+      "y_left": "requires physical landmark confirmation",
+      "z_up": "Partial user-marked head/lower point supports positive Z upward; ground fitting itself assumes approximate Z-up"
+    },
+    "limits": [
+      "Candidate planes are not independently labeled ground",
+      "Four ouster1 frames are selected around earlier user-marked points, not uniform whole-recording samples",
+      "First32 CPU reference follows current deterministic policy but is not fresh GPU readback",
+      "Neighborhood counts include background and are not object recall"
+    ]
+  },
+  "landmark_confirmation": {
+    "user_confirmed_first": "physically in front of car",
+    "user_confirmed_second": "physically front-left of car",
+    "third_clarification": "near-ground point at the same place, not confirmed floor",
+    "status": "Qualitative 180-degree horizontal reversal supported; exact yaw/roll/pitch and origin offset not calibrated"
+  },
+  "rotation_trials": {
+    "rotation-180": {
+      "literal_transform": "Z translation plus optional exact 180-degree XY rotation; intensity unchanged",
+      "offset_m": 0.0,
+      "rotation_z_degrees": 180,
+      "engine_sha256": "97ece7c15dbccedaf95693950a5a772e37361d74dd9dd366655a0ec7efae8e14",
+      "runtime_sha256": "8367665a801c85d9c4316af576e09429dcc5c7823f14a0075e4f62ce04764f7d",
+      "recipes": [
+        {
+          "path": "/media/ae/New Volume/MasterThesis/.recovery/verification/repeatability-20261128/recipe.json",
+          "sha256": "850e3b393c2281c2a8949aac6dfb1d3aa52669099adac1a5af5fceb85604a5ab",
+          "selection": "Evenly spaced source scan indices including first/last; no selection by output"
+        },
+        {
+          "path": "/media/ae/New Volume/MasterThesis/.recovery/verification/repeatability-20261128/threshold-cases/recipe.json",
+          "sha256": "7e00d7de977618f6d7beab489c82631fd29be4bf00ed61d411a643a34c47dfd0",
+          "selection": "First three scans with nonempty production-NMS output at confidence >=0.5, screened in recording order. Output-selected diagnostic, not representative sampling."
+        }
+      ],
+      "repeats": 3,
+      "frames": [
+        {
+          "source_index": 0,
+          "source_sha256": "f539cde5060b5f7d49948f291809bbef8e2e3b132938c6dff153aae9444a74a8",
+          "source_points": 123407,
+          "variants": {
+            "baseline": {
+              "id": "000000",
+              "offset_m": 0.0,
+              "rotation_z_degrees": 0,
+              "input_sha256": "f539cde5060b5f7d49948f291809bbef8e2e3b132938c6dff153aae9444a74a8",
+              "in_model_range_points": 123031,
+              "below_model_z_points": 357,
+              "repeats_identical": true,
+              "post_nms_count": 34,
+              "count_ge_04": 0,
+              "count_ge_05": 0,
+              "maximum_score": 0.3611041009426117,
+              "boxes_ge_04_shifted_frame": [],
+              "boxes_ge_04_original_frame": []
+            },
+            "shifted": {
+              "id": "000001",
+              "offset_m": 0.0,
+              "rotation_z_degrees": 180,
+              "input_sha256": "d12a169cf9abcdac409ec62a1cd954e0240dc129d97ac1cfe2511898ac53c18b",
+              "in_model_range_points": 123031,
+              "below_model_z_points": 357,
+              "repeats_identical": true,
+              "post_nms_count": 33,
+              "count_ge_04": 1,
+              "count_ge_05": 0,
+              "maximum_score": 0.4257906377315521,
+              "boxes_ge_04_shifted_frame": [
+                [
+                  -8.028156280517578,
+                  -1.1062772274017334,
+                  0.6818777322769165,
+                  4.3541765213012695,
+                  1.9397296905517578,
+                  1.6745685338974,
+                  3.0824337005615234,
+                  0.0,
+                  0.4257906377315521
+                ]
+              ],
+              "boxes_ge_04_original_frame": [
+                [
+                  8.028156280517578,
+                  1.1062772274017334,
+                  0.6818777322769165,
+                  4.3541765213012695,
+                  1.9397296905517578,
+                  1.6745685338974,
+                  -0.059159040451049805,
+                  0.0,
+                  0.4257906377315521
+                ]
+              ]
+            }
+          }
+        },
+        {
+          "source_index": 397,
+          "source_sha256": "f26d66bdcb0479c85685fbaaa8c2739fee48f2e321861cbb618e741b52ef892c",
+          "source_points": 123569,
+          "variants": {
+            "baseline": {
+              "id": "000002",
+              "offset_m": 0.0,
+              "rotation_z_degrees": 0,
+              "input_sha256": "f26d66bdcb0479c85685fbaaa8c2739fee48f2e321861cbb618e741b52ef892c",
+              "in_model_range_points": 123223,
+              "below_model_z_points": 336,
+              "repeats_identical": true,
+              "post_nms_count": 34,
+              "count_ge_04": 0,
+              "count_ge_05": 0,
+              "maximum_score": 0.3962993919849396,
+              "boxes_ge_04_shifted_frame": [],
+              "boxes_ge_04_original_frame": []
+            },
+            "shifted": {
+              "id": "000003",
+              "offset_m": 0.0,
+              "rotation_z_degrees": 180,
+              "input_sha256": "623af20df2dcfdcd6e55e1adf5640c7c54bebfe3a33984b629d90f70bf210eb3",
+              "in_model_range_points": 123223,
+              "below_model_z_points": 336,
+              "repeats_identical": true,
+              "post_nms_count": 34,
+              "count_ge_04": 1,
+              "count_ge_05": 0,
+              "maximum_score": 0.4366133511066437,
+              "boxes_ge_04_shifted_frame": [
+                [
+                  -8.044325828552246,
+                  -1.0864428281784058,
+                  0.6792848110198975,
+                  4.341432094573975,
+                  1.9333075284957886,
+                  1.6675752401351929,
+                  3.0776891708374023,
+                  0.0,
+                  0.4366133511066437
+                ]
+              ],
+              "boxes_ge_04_original_frame": [
+                [
+                  8.044325828552246,
+                  1.0864428281784058,
+                  0.6792848110198975,
+                  4.341432094573975,
+                  1.9333075284957886,
+                  1.6675752401351929,
+                  -0.0639035701751709,
+                  0.0,
+                  0.4366133511066437
+                ]
+              ]
+            }
+          }
+        },
+        {
+          "source_index": 794,
+          "source_sha256": "9072e3ffdfea2c5324ff1424322382e0520bd9bb867711723d5574e9ffba3c9f",
+          "source_points": 123471,
+          "variants": {
+            "baseline": {
+              "id": "000004",
+              "offset_m": 0.0,
+              "rotation_z_degrees": 0,
+              "input_sha256": "9072e3ffdfea2c5324ff1424322382e0520bd9bb867711723d5574e9ffba3c9f",
+              "in_model_range_points": 123125,
+              "below_model_z_points": 335,
+              "repeats_identical": true,
+              "post_nms_count": 32,
+              "count_ge_04": 0,
+              "count_ge_05": 0,
+              "maximum_score": 0.3338390290737152,
+              "boxes_ge_04_shifted_frame": [],
+              "boxes_ge_04_original_frame": []
+            },
+            "shifted": {
+              "id": "000005",
+              "offset_m": 0.0,
+              "rotation_z_degrees": 180,
+              "input_sha256": "f71bbfe81d5338c9b949c676a12ed7ed57ed1e04aad4c7d684035e640ba232ac",
+              "in_model_range_points": 123125,
+              "below_model_z_points": 335,
+              "repeats_identical": true,
+              "post_nms_count": 33,
+              "count_ge_04": 2,
+              "count_ge_05": 0,
+              "maximum_score": 0.41063880920410156,
+              "boxes_ge_04_shifted_frame": [
+                [
+                  10.23980712890625,
+                  -1.008628249168396,
+                  0.8337149024009705,
+                  2.1142385005950928,
+                  0.759419322013855,
+                  1.643507719039917,
+                  4.746211051940918,
+                  2.0,
+                  0.41063880920410156
+                ],
+                [
+                  -8.016520500183105,
+                  -1.0807247161865234,
+                  0.6673373579978943,
+                  4.3405914306640625,
+                  1.9366625547409058,
+                  1.6691632270812988,
+                  3.08382511138916,
+                  0.0,
+                  0.40616804361343384
+                ]
+              ],
+              "boxes_ge_04_original_frame": [
+                [
+                  -10.23980712890625,
+                  1.008628249168396,
+                  0.8337149024009705,
+                  2.1142385005950928,
+                  0.759419322013855,
+                  1.643507719039917,
+                  1.6046183109283447,
+                  2.0,
+                  0.41063880920410156
+                ],
+                [
+                  8.016520500183105,
+                  1.0807247161865234,
+                  0.6673373579978943,
+                  4.3405914306640625,
+                  1.9366625547409058,
+                  1.6691632270812988,
+                  -0.057767629623413086,
+                  0.0,
+                  0.40616804361343384
+                ]
+              ]
+            }
+          }
+        },
+        {
+          "source_index": 1192,
+          "source_sha256": "a05e5278da8da35a00bdcac68499582ee9282e2558623f0ca02867202d2c5f16",
+          "source_points": 123380,
+          "variants": {
+            "baseline": {
+              "id": "000006",
+              "offset_m": 0.0,
+              "rotation_z_degrees": 0,
+              "input_sha256": "a05e5278da8da35a00bdcac68499582ee9282e2558623f0ca02867202d2c5f16",
+              "in_model_range_points": 123043,
+              "below_model_z_points": 324,
+              "repeats_identical": true,
+              "post_nms_count": 31,
+              "count_ge_04": 0,
+              "count_ge_05": 0,
+              "maximum_score": 0.39051124453544617,
+              "boxes_ge_04_shifted_frame": [],
+              "boxes_ge_04_original_frame": []
+            },
+            "shifted": {
+              "id": "000007",
+              "offset_m": 0.0,
+              "rotation_z_degrees": 180,
+              "input_sha256": "78ec71264bb2b5067cb87ae8f1c68842c6199db6ba015535f945ccbd6acc05c7",
+              "in_model_range_points": 123043,
+              "below_model_z_points": 324,
+              "repeats_identical": true,
+              "post_nms_count": 35,
+              "count_ge_04": 2,
+              "count_ge_05": 0,
+              "maximum_score": 0.41027238965034485,
+              "boxes_ge_04_shifted_frame": [
+                [
+                  10.634767532348633,
+                  -0.8549891710281372,
+                  0.8413515090942383,
+                  2.734088182449341,
+                  1.259353518486023,
+                  1.522639274597168,
+                  4.750056266784668,
+                  2.0,
+                  0.41027238965034485
+                ],
+                [
+                  10.85289192199707,
+                  2.2555410861968994,
+                  0.7804322242736816,
+                  1.7840923070907593,
+                  0.7370833158493042,
+                  1.5066195726394653,
+                  6.706002235412598,
+                  2.0,
+                  0.40138301253318787
+                ]
+              ],
+              "boxes_ge_04_original_frame": [
+                [
+                  -10.634767532348633,
+                  0.8549891710281372,
+                  0.8413515090942383,
+                  2.734088182449341,
+                  1.259353518486023,
+                  1.522639274597168,
+                  1.6084635257720947,
+                  2.0,
+                  0.41027238965034485
+                ],
+                [
+                  -10.85289192199707,
+                  -2.2555410861968994,
+                  0.7804322242736816,
+                  1.7840923070907593,
+                  0.7370833158493042,
+                  1.5066195726394653,
+                  3.5644094944000244,
+                  2.0,
+                  0.40138301253318787
+                ]
+              ]
+            }
+          }
+        },
+        {
+          "source_index": 1589,
+          "source_sha256": "e2f40d430beb079937e764bea63b3bb35c3fbbedfa4eaa00ff1669484e9d8545",
+          "source_points": 123671,
+          "variants": {
+            "baseline": {
+              "id": "000008",
+              "offset_m": 0.0,
+              "rotation_z_degrees": 0,
+              "input_sha256": "e2f40d430beb079937e764bea63b3bb35c3fbbedfa4eaa00ff1669484e9d8545",
+              "in_model_range_points": 123347,
+              "below_model_z_points": 310,
+              "repeats_identical": true,
+              "post_nms_count": 29,
+              "count_ge_04": 1,
+              "count_ge_05": 0,
+              "maximum_score": 0.49400871992111206,
+              "boxes_ge_04_shifted_frame": [
+                [
+                  -10.128721237182617,
+                  0.6213176250457764,
+                  0.8066090941429138,
+                  0.5746836066246033,
+                  0.783635675907135,
+                  1.7343801259994507,
+                  6.353916168212891,
+                  1.0,
+                  0.49400871992111206
+                ]
+              ],
+              "boxes_ge_04_original_frame": [
+                [
+                  -10.128721237182617,
+                  0.6213176250457764,
+                  0.8066090941429138,
+                  0.5746836066246033,
+                  0.783635675907135,
+                  1.7343801259994507,
+                  6.353916168212891,
+                  1.0,
+                  0.49400871992111206
+                ]
+              ]
+            },
+            "shifted": {
+              "id": "000009",
+              "offset_m": 0.0,
+              "rotation_z_degrees": 180,
+              "input_sha256": "02c2bc2c5a1b9e351b61a80183f3306d66422d9cc46466d691b91b7c73a94d53",
+              "in_model_range_points": 123347,
+              "below_model_z_points": 310,
+              "repeats_identical": true,
+              "post_nms_count": 31,
+              "count_ge_04": 2,
+              "count_ge_05": 0,
+              "maximum_score": 0.40881645679473877,
+              "boxes_ge_04_shifted_frame": [
+                [
+                  10.284205436706543,
+                  -0.9350865483283997,
+                  0.8599563837051392,
+                  1.9926644563674927,
+                  0.7150377035140991,
+                  1.5727366209030151,
+                  4.640691757202148,
+                  2.0,
+                  0.40881645679473877
+                ],
+                [
+                  -8.02596378326416,
+                  -1.1100176572799683,
+                  0.66676926612854,
+                  4.311287879943848,
+                  1.9035568237304688,
+                  1.6711115837097168,
+                  3.0872955322265625,
+                  0.0,
+                  0.40510502457618713
+                ]
+              ],
+              "boxes_ge_04_original_frame": [
+                [
+                  -10.284205436706543,
+                  0.9350865483283997,
+                  0.8599563837051392,
+                  1.9926644563674927,
+                  0.7150377035140991,
+                  1.5727366209030151,
+                  1.4990990161895752,
+                  2.0,
+                  0.40881645679473877
+                ],
+                [
+                  8.02596378326416,
+                  1.1100176572799683,
+                  0.66676926612854,
+                  4.311287879943848,
+                  1.9035568237304688,
+                  1.6711115837097168,
+                  -0.05429720878601074,
+                  0.0,
+                  0.40510502457618713
+                ]
+              ]
+            }
+          }
+        },
+        {
+          "source_index": 1987,
+          "source_sha256": "c9e76f503a05ab7e580ff2bd56ad39571810e339fcf6df96d89ce7c60dcd6265",
+          "source_points": 115541,
+          "variants": {
+            "baseline": {
+              "id": "000010",
+              "offset_m": 0.0,
+              "rotation_z_degrees": 0,
+              "input_sha256": "c9e76f503a05ab7e580ff2bd56ad39571810e339fcf6df96d89ce7c60dcd6265",
+              "in_model_range_points": 115173,
+              "below_model_z_points": 356,
+              "repeats_identical": true,
+              "post_nms_count": 37,
+              "count_ge_04": 1,
+              "count_ge_05": 0,
+              "maximum_score": 0.4276764392852783,
+              "boxes_ge_04_shifted_frame": [
+                [
+                  -10.149112701416016,
+                  0.5540279746055603,
+                  0.8262922167778015,
+                  0.5598026514053345,
+                  0.7977378964424133,
+                  1.728521466255188,
+                  6.237470626831055,
+                  1.0,
+                  0.4276764392852783
+                ]
+              ],
+              "boxes_ge_04_original_frame": [
+                [
+                  -10.149112701416016,
+                  0.5540279746055603,
+                  0.8262922167778015,
+                  0.5598026514053345,
+                  0.7977378964424133,
+                  1.728521466255188,
+                  6.237470626831055,
+                  1.0,
+                  0.4276764392852783
+                ]
+              ]
+            },
+            "shifted": {
+              "id": "000011",
+              "offset_m": 0.0,
+              "rotation_z_degrees": 180,
+              "input_sha256": "69a9d0df4d79fdf30bd845ef2cb64263b3e7a976cf83500834c8b45bb708b137",
+              "in_model_range_points": 115173,
+              "below_model_z_points": 356,
+              "repeats_identical": true,
+              "post_nms_count": 33,
+              "count_ge_04": 1,
+              "count_ge_05": 0,
+              "maximum_score": 0.4233720898628235,
+              "boxes_ge_04_shifted_frame": [
+                [
+                  10.240676879882812,
+                  -0.9371194839477539,
+                  0.8171539902687073,
+                  2.144258975982666,
+                  0.7386925220489502,
+                  1.5942425727844238,
+                  4.76785945892334,
+                  2.0,
+                  0.4233720898628235
+                ]
+              ],
+              "boxes_ge_04_original_frame": [
+                [
+                  -10.240676879882812,
+                  0.9371194839477539,
+                  0.8171539902687073,
+                  2.144258975982666,
+                  0.7386925220489502,
+                  1.5942425727844238,
+                  1.6262667179107666,
+                  2.0,
+                  0.4233720898628235
+                ]
+              ]
+            }
+          }
+        },
+        {
+          "source_index": 2384,
+          "source_sha256": "b796043c0f33c4eb8dcb22af1e26a5057f6fef9047bb55f93078a6144e860c18",
+          "source_points": 123654,
+          "variants": {
+            "baseline": {
+              "id": "000012",
+              "offset_m": 0.0,
+              "rotation_z_degrees": 0,
+              "input_sha256": "b796043c0f33c4eb8dcb22af1e26a5057f6fef9047bb55f93078a6144e860c18",
+              "in_model_range_points": 123317,
+              "below_model_z_points": 329,
+              "repeats_identical": true,
+              "post_nms_count": 30,
+              "count_ge_04": 1,
+              "count_ge_05": 0,
+              "maximum_score": 0.4655880928039551,
+              "boxes_ge_04_shifted_frame": [
+                [
+                  -10.142001152038574,
+                  0.578112781047821,
+                  0.7873625159263611,
+                  0.5394584536552429,
+                  0.8117459416389465,
+                  1.740105390548706,
+                  6.296991348266602,
+                  1.0,
+                  0.4655880928039551
+                ]
+              ],
+              "boxes_ge_04_original_frame": [
+                [
+                  -10.142001152038574,
+                  0.578112781047821,
+                  0.7873625159263611,
+                  0.5394584536552429,
+                  0.8117459416389465,
+                  1.740105390548706,
+                  6.296991348266602,
+                  1.0,
+                  0.4655880928039551
+                ]
+              ]
+            },
+            "shifted": {
+              "id": "000013",
+              "offset_m": 0.0,
+              "rotation_z_degrees": 180,
+              "input_sha256": "bf5464331e26e50ce888eb28a23c3f052b18228aa64f341513e8816b615dbf82",
+              "in_model_range_points": 123317,
+              "below_model_z_points": 329,
+              "repeats_identical": true,
+              "post_nms_count": 32,
+              "count_ge_04": 1,
+              "count_ge_05": 0,
+              "maximum_score": 0.40067431330680847,
+              "boxes_ge_04_shifted_frame": [
+                [
+                  -8.044751167297363,
+                  -1.0865379571914673,
+                  0.6704002618789673,
+                  4.342062473297119,
+                  1.9363974332809448,
+                  1.6683393716812134,
+                  3.0848803520202637,
+                  0.0,
+                  0.40067431330680847
+                ]
+              ],
+              "boxes_ge_04_original_frame": [
+                [
+                  8.044751167297363,
+                  1.0865379571914673,
+                  0.6704002618789673,
+                  4.342062473297119,
+                  1.9363974332809448,
+                  1.6683393716812134,
+                  -0.05671238899230957,
+                  0.0,
+                  0.40067431330680847
+                ]
+              ]
+            }
+          }
+        },
+        {
+          "source_index": 2782,
+          "source_sha256": "c105da1162eb87c5bf698dcd76508ac7733e80c2bc93a75b77ff402e1552575c",
+          "source_points": 123268,
+          "variants": {
+            "baseline": {
+              "id": "000014",
+              "offset_m": 0.0,
+              "rotation_z_degrees": 0,
+              "input_sha256": "c105da1162eb87c5bf698dcd76508ac7733e80c2bc93a75b77ff402e1552575c",
+              "in_model_range_points": 122933,
+              "below_model_z_points": 321,
+              "repeats_identical": true,
+              "post_nms_count": 33,
+              "count_ge_04": 1,
+              "count_ge_05": 0,
+              "maximum_score": 0.4448894262313843,
+              "boxes_ge_04_shifted_frame": [
+                [
+                  -10.158594131469727,
+                  0.5604763627052307,
+                  0.8145896196365356,
+                  0.5466378331184387,
+                  0.766156792640686,
+                  1.704372763633728,
+                  6.222153663635254,
+                  1.0,
+                  0.4448894262313843
+                ]
+              ],
+              "boxes_ge_04_original_frame": [
+                [
+                  -10.158594131469727,
+                  0.5604763627052307,
+                  0.8145896196365356,
+                  0.5466378331184387,
+                  0.766156792640686,
+                  1.704372763633728,
+                  6.222153663635254,
+                  1.0,
+                  0.4448894262313843
+                ]
+              ]
+            },
+            "shifted": {
+              "id": "000015",
+              "offset_m": 0.0,
+              "rotation_z_degrees": 180,
+              "input_sha256": "4bff92c15cf6cc0f7b87315d6c087b9589f39f4b4888270fedaa9b97aae55f58",
+              "in_model_range_points": 122933,
+              "below_model_z_points": 321,
+              "repeats_identical": true,
+              "post_nms_count": 37,
+              "count_ge_04": 0,
+              "count_ge_05": 0,
+              "maximum_score": 0.38691648840904236,
+              "boxes_ge_04_shifted_frame": [],
+              "boxes_ge_04_original_frame": []
+            }
+          }
+        },
+        {
+          "source_index": 10,
+          "source_sha256": "6c5e83219164f0a47c67bd35a2dc7fb4a1f3b90a1ead098df20330e185cad24b",
+          "source_points": 123532,
+          "variants": {
+            "baseline": {
+              "id": "000016",
+              "offset_m": 0.0,
+              "rotation_z_degrees": 0,
+              "input_sha256": "6c5e83219164f0a47c67bd35a2dc7fb4a1f3b90a1ead098df20330e185cad24b",
+              "in_model_range_points": 123210,
+              "below_model_z_points": 303,
+              "repeats_identical": true,
+              "post_nms_count": 32,
+              "count_ge_04": 1,
+              "count_ge_05": 1,
+              "maximum_score": 0.5028420686721802,
+              "boxes_ge_04_shifted_frame": [
+                [
+                  -10.131649017333984,
+                  0.5920710563659668,
+                  0.7792219519615173,
+                  0.5546430945396423,
+                  0.8021405935287476,
+                  1.7509868144989014,
+                  6.3220109939575195,
+                  1.0,
+                  0.5028420686721802
+                ]
+              ],
+              "boxes_ge_04_original_frame": [
+                [
+                  -10.131649017333984,
+                  0.5920710563659668,
+                  0.7792219519615173,
+                  0.5546430945396423,
+                  0.8021405935287476,
+                  1.7509868144989014,
+                  6.3220109939575195,
+                  1.0,
+                  0.5028420686721802
+                ]
+              ]
+            },
+            "shifted": {
+              "id": "000017",
+              "offset_m": 0.0,
+              "rotation_z_degrees": 180,
+              "input_sha256": "e776c09cbc55845f38903044bad1aa384cadfc63a2338d956554b00b65f6356e",
+              "in_model_range_points": 123210,
+              "below_model_z_points": 303,
+              "repeats_identical": true,
+              "post_nms_count": 31,
+              "count_ge_04": 0,
+              "count_ge_05": 0,
+              "maximum_score": 0.39276695251464844,
+              "boxes_ge_04_shifted_frame": [],
+              "boxes_ge_04_original_frame": []
+            }
+          }
+        },
+        {
+          "source_index": 16,
+          "source_sha256": "f17ebe0ad7be0a730def8ec1db2f214ba030f766b4e0b177afaaa3fd673b8aa8",
+          "source_points": 123460,
+          "variants": {
+            "baseline": {
+              "id": "000018",
+              "offset_m": 0.0,
+              "rotation_z_degrees": 0,
+              "input_sha256": "f17ebe0ad7be0a730def8ec1db2f214ba030f766b4e0b177afaaa3fd673b8aa8",
+              "in_model_range_points": 123146,
+              "below_model_z_points": 310,
+              "repeats_identical": true,
+              "post_nms_count": 29,
+              "count_ge_04": 1,
+              "count_ge_05": 1,
+              "maximum_score": 0.5367257595062256,
+              "boxes_ge_04_shifted_frame": [
+                [
+                  -10.133098602294922,
+                  0.5810681581497192,
+                  0.7766643762588501,
+                  0.5698695182800293,
+                  0.8220123648643494,
+                  1.7511698007583618,
+                  6.309045791625977,
+                  1.0,
+                  0.5367257595062256
+                ]
+              ],
+              "boxes_ge_04_original_frame": [
+                [
+                  -10.133098602294922,
+                  0.5810681581497192,
+                  0.7766643762588501,
+                  0.5698695182800293,
+                  0.8220123648643494,
+                  1.7511698007583618,
+                  6.309045791625977,
+                  1.0,
+                  0.5367257595062256
+                ]
+              ]
+            },
+            "shifted": {
+              "id": "000019",
+              "offset_m": 0.0,
+              "rotation_z_degrees": 180,
+              "input_sha256": "06feb2e5efdfd3df44a5215f2248e1dcf728b30c9309af8a9d2e9086fc4d2a28",
+              "in_model_range_points": 123146,
+              "below_model_z_points": 310,
+              "repeats_identical": true,
+              "post_nms_count": 35,
+              "count_ge_04": 1,
+              "count_ge_05": 0,
+              "maximum_score": 0.4297511875629425,
+              "boxes_ge_04_shifted_frame": [
+                [
+                  10.24876880645752,
+                  -0.9144803285598755,
+                  0.8034302592277527,
+                  1.9869446754455566,
+                  0.6842563152313232,
+                  1.5797309875488281,
+                  4.858150959014893,
+                  2.0,
+                  0.4297511875629425
+                ]
+              ],
+              "boxes_ge_04_original_frame": [
+                [
+                  -10.24876880645752,
+                  0.9144803285598755,
+                  0.8034302592277527,
+                  1.9869446754455566,
+                  0.6842563152313232,
+                  1.5797309875488281,
+                  1.7165582180023193,
+                  2.0,
+                  0.4297511875629425
+                ]
+              ]
+            }
+          }
+        },
+        {
+          "source_index": 25,
+          "source_sha256": "2fe3297c57693ba0abe8c8f1153825579a1899f844a728074268c7e82b67830d",
+          "source_points": 123327,
+          "variants": {
+            "baseline": {
+              "id": "000020",
+              "offset_m": 0.0,
+              "rotation_z_degrees": 0,
+              "input_sha256": "2fe3297c57693ba0abe8c8f1153825579a1899f844a728074268c7e82b67830d",
+              "in_model_range_points": 122984,
+              "below_model_z_points": 334,
+              "repeats_identical": true,
+              "post_nms_count": 32,
+              "count_ge_04": 1,
+              "count_ge_05": 1,
+              "maximum_score": 0.5113224387168884,
+              "boxes_ge_04_shifted_frame": [
+                [
+                  -10.130586624145508,
+                  0.5721718072891235,
+                  0.7828264236450195,
+                  0.5819992423057556,
+                  0.8260517716407776,
+                  1.7648736238479614,
+                  6.355288505554199,
+                  1.0,
+                  0.5113224387168884
+                ]
+              ],
+              "boxes_ge_04_original_frame": [
+                [
+                  -10.130586624145508,
+                  0.5721718072891235,
+                  0.7828264236450195,
+                  0.5819992423057556,
+                  0.8260517716407776,
+                  1.7648736238479614,
+                  6.355288505554199,
+                  1.0,
+                  0.5113224387168884
+                ]
+              ]
+            },
+            "shifted": {
+              "id": "000021",
+              "offset_m": 0.0,
+              "rotation_z_degrees": 180,
+              "input_sha256": "5a2a6567621d1ae9dc9604eab0292f481af29fbeb1f3ff05ded37acdfba57d7d",
+              "in_model_range_points": 122984,
+              "below_model_z_points": 334,
+              "repeats_identical": true,
+              "post_nms_count": 35,
+              "count_ge_04": 1,
+              "count_ge_05": 0,
+              "maximum_score": 0.423999160528183,
+              "boxes_ge_04_shifted_frame": [
+                [
+                  -8.059154510498047,
+                  -1.0901463031768799,
+                  0.6646531224250793,
+                  4.350008487701416,
+                  1.9335941076278687,
+                  1.6551686525344849,
+                  3.0831217765808105,
+                  0.0,
+                  0.423999160528183
+                ]
+              ],
+              "boxes_ge_04_original_frame": [
+                [
+                  8.059154510498047,
+                  1.0901463031768799,
+                  0.6646531224250793,
+                  4.350008487701416,
+                  1.9335941076278687,
+                  1.6551686525344849,
+                  -0.058470964431762695,
+                  0.0,
+                  0.423999160528183
+                ]
+              ]
+            }
+          }
+        }
+      ],
+      "scope": "Unlabeled same-scan sensitivity trial; no accuracy or calibration acceptance; live pipeline unchanged",
+      "command": [
+        "/tmp/pp-deterministic/runtime_repeat",
+        "/media/ae/New Volume/MasterThesis/.recovery/verification/z-offset-trial-20261130/deployed.engine",
+        "/media/ae/New Volume/MasterThesis/.recovery/verification/coordinate-coverage-20261130/rotation-180/jobs.tsv",
+        "/media/ae/New Volume/MasterThesis/.recovery/verification/coordinate-coverage-20261130/rotation-180/outputs",
+        "3",
+        "deterministic"
+      ],
+      "engine_sha256_after": "97ece7c15dbccedaf95693950a5a772e37361d74dd9dd366655a0ec7efae8e14"
+    },
+    "marked-rotation-180": {
+      "literal_transform": "Z translation plus optional exact 180-degree XY rotation; intensity unchanged",
+      "offset_m": 0.0,
+      "rotation_z_degrees": 180,
+      "engine_sha256": "97ece7c15dbccedaf95693950a5a772e37361d74dd9dd366655a0ec7efae8e14",
+      "runtime_sha256": "8367665a801c85d9c4316af576e09429dcc5c7823f14a0075e4f62ce04764f7d",
+      "recipes": [
+        {
+          "path": "/media/ae/New Volume/MasterThesis/.recovery/verification/coordinate-coverage-20261130/marked-recipe/recipe.json",
+          "sha256": "ab5ca7cfe57d6b8bc486372dafe951a8bdcebb962bf47d61e3d6b149725b4fe2",
+          "selection": "Four previously user-marked ouster1 scans; biased diagnostics, not uniform accuracy sample"
+        }
+      ],
+      "repeats": 3,
+      "frames": [
+        {
+          "source_index": 1138,
+          "source_sha256": "06e16f3e5599887746afe01c38bc5343a091c8e3c454ef0e20757926a57cad25",
+          "source_points": 123370,
+          "variants": {
+            "baseline": {
+              "id": "000000",
+              "offset_m": 0.0,
+              "rotation_z_degrees": 0,
+              "input_sha256": "06e16f3e5599887746afe01c38bc5343a091c8e3c454ef0e20757926a57cad25",
+              "in_model_range_points": 123128,
+              "below_model_z_points": 242,
+              "repeats_identical": true,
+              "post_nms_count": 34,
+              "count_ge_04": 0,
+              "count_ge_05": 0,
+              "maximum_score": 0.3161831498146057,
+              "boxes_ge_04_shifted_frame": [],
+              "boxes_ge_04_original_frame": []
+            },
+            "shifted": {
+              "id": "000001",
+              "offset_m": 0.0,
+              "rotation_z_degrees": 180,
+              "input_sha256": "bf4967766b04e8208c047fb0b6ef4aeffdeec32745ea0106d8f2f4e542c53465",
+              "in_model_range_points": 123128,
+              "below_model_z_points": 242,
+              "repeats_identical": true,
+              "post_nms_count": 33,
+              "count_ge_04": 1,
+              "count_ge_05": 0,
+              "maximum_score": 0.4300374984741211,
+              "boxes_ge_04_shifted_frame": [
+                [
+                  -8.02440357208252,
+                  -1.097183346748352,
+                  0.6623954772949219,
+                  4.335437774658203,
+                  1.9259140491485596,
+                  1.6691758632659912,
+                  3.076630115509033,
+                  0.0,
+                  0.4300374984741211
+                ]
+              ],
+              "boxes_ge_04_original_frame": [
+                [
+                  8.02440357208252,
+                  1.097183346748352,
+                  0.6623954772949219,
+                  4.335437774658203,
+                  1.9259140491485596,
+                  1.6691758632659912,
+                  -0.06496262550354004,
+                  0.0,
+                  0.4300374984741211
+                ]
+              ]
+            }
+          }
+        },
+        {
+          "source_index": 1286,
+          "source_sha256": "6316164b9b1453eec542c01cc78c32fbb700411533c5d1e31c414dad7d0587d1",
+          "source_points": 123407,
+          "variants": {
+            "baseline": {
+              "id": "000002",
+              "offset_m": 0.0,
+              "rotation_z_degrees": 0,
+              "input_sha256": "6316164b9b1453eec542c01cc78c32fbb700411533c5d1e31c414dad7d0587d1",
+              "in_model_range_points": 123151,
+              "below_model_z_points": 256,
+              "repeats_identical": true,
+              "post_nms_count": 30,
+              "count_ge_04": 0,
+              "count_ge_05": 0,
+              "maximum_score": 0.34681057929992676,
+              "boxes_ge_04_shifted_frame": [],
+              "boxes_ge_04_original_frame": []
+            },
+            "shifted": {
+              "id": "000003",
+              "offset_m": 0.0,
+              "rotation_z_degrees": 180,
+              "input_sha256": "9e9a9d2e3b1c97a3330f0674c8a2d1bc0ad39535195022e2026ea809835f4947",
+              "in_model_range_points": 123151,
+              "below_model_z_points": 256,
+              "repeats_identical": true,
+              "post_nms_count": 33,
+              "count_ge_04": 3,
+              "count_ge_05": 0,
+              "maximum_score": 0.44016388058662415,
+              "boxes_ge_04_shifted_frame": [
+                [
+                  10.230006217956543,
+                  -0.954066812992096,
+                  0.8023962378501892,
+                  1.9902809858322144,
+                  0.6928139925003052,
+                  1.556436538696289,
+                  4.715158939361572,
+                  2.0,
+                  0.44016388058662415
+                ],
+                [
+                  -5.623157978057861,
+                  9.836336135864258,
+                  0.8259400129318237,
+                  4.120813846588135,
+                  1.7761725187301636,
+                  1.6756505966186523,
+                  3.0242156982421875,
+                  0.0,
+                  0.429115355014801
+                ],
+                [
+                  -8.035918235778809,
+                  -1.085144281387329,
+                  0.6721093058586121,
+                  4.361698150634766,
+                  1.9292618036270142,
+                  1.6713899374008179,
+                  3.0902366638183594,
+                  0.0,
+                  0.4142986536026001
+                ]
+              ],
+              "boxes_ge_04_original_frame": [
+                [
+                  -10.230006217956543,
+                  0.954066812992096,
+                  0.8023962378501892,
+                  1.9902809858322144,
+                  0.6928139925003052,
+                  1.556436538696289,
+                  1.573566198348999,
+                  2.0,
+                  0.44016388058662415
+                ],
+                [
+                  5.623157978057861,
+                  -9.836336135864258,
+                  0.8259400129318237,
+                  4.120813846588135,
+                  1.7761725187301636,
+                  1.6756505966186523,
+                  -0.11737704277038574,
+                  0.0,
+                  0.429115355014801
+                ],
+                [
+                  8.035918235778809,
+                  1.085144281387329,
+                  0.6721093058586121,
+                  4.361698150634766,
+                  1.9292618036270142,
+                  1.6713899374008179,
+                  -0.05135607719421387,
+                  0.0,
+                  0.4142986536026001
+                ]
+              ]
+            }
+          }
+        },
+        {
+          "source_index": 1393,
+          "source_sha256": "e432778fdd0164a7be1b610641879cfefc6ea13df09ec636ca6ea05a6f8eafd6",
+          "source_points": 123329,
+          "variants": {
+            "baseline": {
+              "id": "000004",
+              "offset_m": 0.0,
+              "rotation_z_degrees": 0,
+              "input_sha256": "e432778fdd0164a7be1b610641879cfefc6ea13df09ec636ca6ea05a6f8eafd6",
+              "in_model_range_points": 123072,
+              "below_model_z_points": 257,
+              "repeats_identical": true,
+              "post_nms_count": 37,
+              "count_ge_04": 0,
+              "count_ge_05": 0,
+              "maximum_score": 0.3434813320636749,
+              "boxes_ge_04_shifted_frame": [],
+              "boxes_ge_04_original_frame": []
+            },
+            "shifted": {
+              "id": "000005",
+              "offset_m": 0.0,
+              "rotation_z_degrees": 180,
+              "input_sha256": "bddc8425e6367c847c5de1f0208729b661ac127de84059bf7b0b6322e0ddca28",
+              "in_model_range_points": 123072,
+              "below_model_z_points": 257,
+              "repeats_identical": true,
+              "post_nms_count": 36,
+              "count_ge_04": 0,
+              "count_ge_05": 0,
+              "maximum_score": 0.3877229690551758,
+              "boxes_ge_04_shifted_frame": [],
+              "boxes_ge_04_original_frame": []
+            }
+          }
+        },
+        {
+          "source_index": 1403,
+          "source_sha256": "4407fce47d7c7004d00271d2a94ad7f7916248337e00e7e881af3e2a5a4fbfff",
+          "source_points": 123369,
+          "variants": {
+            "baseline": {
+              "id": "000006",
+              "offset_m": 0.0,
+              "rotation_z_degrees": 0,
+              "input_sha256": "4407fce47d7c7004d00271d2a94ad7f7916248337e00e7e881af3e2a5a4fbfff",
+              "in_model_range_points": 123125,
+              "below_model_z_points": 244,
+              "repeats_identical": true,
+              "post_nms_count": 32,
+              "count_ge_04": 1,
+              "count_ge_05": 0,
+              "maximum_score": 0.4181905686855316,
+              "boxes_ge_04_shifted_frame": [
+                [
+                  -10.209582328796387,
+                  0.24950900673866272,
+                  0.8665418028831482,
+                  0.5792112350463867,
+                  0.7369454503059387,
+                  1.6817646026611328,
+                  6.336514472961426,
+                  1.0,
+                  0.4181905686855316
+                ]
+              ],
+              "boxes_ge_04_original_frame": [
+                [
+                  -10.209582328796387,
+                  0.24950900673866272,
+                  0.8665418028831482,
+                  0.5792112350463867,
+                  0.7369454503059387,
+                  1.6817646026611328,
+                  6.336514472961426,
+                  1.0,
+                  0.4181905686855316
+                ]
+              ]
+            },
+            "shifted": {
+              "id": "000007",
+              "offset_m": 0.0,
+              "rotation_z_degrees": 180,
+              "input_sha256": "26e96f2b603eb9bc464b263dedb4831c486480b5fb752cd419aff1a049683c30",
+              "in_model_range_points": 123125,
+              "below_model_z_points": 244,
+              "repeats_identical": true,
+              "post_nms_count": 32,
+              "count_ge_04": 0,
+              "count_ge_05": 0,
+              "maximum_score": 0.3905341625213623,
+              "boxes_ge_04_shifted_frame": [],
+              "boxes_ge_04_original_frame": []
+            }
+          }
+        }
+      ],
+      "scope": "Unlabeled same-scan sensitivity trial; no accuracy or calibration acceptance; live pipeline unchanged",
+      "command": [
+        "/tmp/pp-deterministic/runtime_repeat",
+        "/media/ae/New Volume/MasterThesis/.recovery/verification/z-offset-trial-20261130/deployed.engine",
+        "/media/ae/New Volume/MasterThesis/.recovery/verification/coordinate-coverage-20261130/marked-rotation-180/jobs.tsv",
+        "/media/ae/New Volume/MasterThesis/.recovery/verification/coordinate-coverage-20261130/marked-rotation-180/outputs",
+        "3",
+        "deterministic"
+      ],
+      "engine_sha256_after": "97ece7c15dbccedaf95693950a5a772e37361d74dd9dd366655a0ec7efae8e14"
+    }
+  },
+  "marked_prediction_association": {
+    "frames": [
+      {
+        "source_index": 1138,
+        "reference_xy": [
+          -4.276792526245117,
+          0.92987060546875
+        ],
+        "variants": {
+          "baseline": {
+            "post_nms_pedestrian_candidates": 23,
+            "pedestrian_candidates_within_1m_xy": 0,
+            "max_score_within_1m_xy": null,
+            "published_person_count": 0,
+            "all_published_count": 0
+          },
+          "shifted": {
+            "post_nms_pedestrian_candidates": 21,
+            "pedestrian_candidates_within_1m_xy": 1,
+            "max_score_within_1m_xy": 0.10403682291507721,
+            "published_person_count": 0,
+            "all_published_count": 1
+          }
+        }
+      },
+      {
+        "source_index": 1286,
+        "reference_xy": [
+          -2.6842617988586426,
+          -1.0541019439697266
+        ],
+        "variants": {
+          "baseline": {
+            "post_nms_pedestrian_candidates": 20,
+            "pedestrian_candidates_within_1m_xy": 2,
+            "max_score_within_1m_xy": 0.18226628005504608,
+            "published_person_count": 0,
+            "all_published_count": 0
+          },
+          "shifted": {
+            "post_nms_pedestrian_candidates": 19,
+            "pedestrian_candidates_within_1m_xy": 0,
+            "max_score_within_1m_xy": null,
+            "published_person_count": 0,
+            "all_published_count": 3
+          }
+        }
+      },
+      {
+        "source_index": 1393,
+        "reference_xy": [
+          -4.276792526245117,
+          0.92987060546875
+        ],
+        "variants": {
+          "baseline": {
+            "post_nms_pedestrian_candidates": 25,
+            "pedestrian_candidates_within_1m_xy": 0,
+            "max_score_within_1m_xy": null,
+            "published_person_count": 0,
+            "all_published_count": 0
+          },
+          "shifted": {
+            "post_nms_pedestrian_candidates": 22,
+            "pedestrian_candidates_within_1m_xy": 0,
+            "max_score_within_1m_xy": null,
+            "published_person_count": 0,
+            "all_published_count": 0
+          }
+        }
+      },
+      {
+        "source_index": 1403,
+        "reference_xy": [
+          -2.657764196395874,
+          0.46893662214279175
+        ],
+        "variants": {
+          "baseline": {
+            "post_nms_pedestrian_candidates": 19,
+            "pedestrian_candidates_within_1m_xy": 1,
+            "max_score_within_1m_xy": 0.18826515972614288,
+            "published_person_count": 1,
+            "all_published_count": 1
+          },
+          "shifted": {
+            "post_nms_pedestrian_candidates": 20,
+            "pedestrian_candidates_within_1m_xy": 0,
+            "max_score_within_1m_xy": null,
+            "published_person_count": 0,
+            "all_published_count": 0
+          }
+        }
+      }
+    ],
+    "scope": "Same-frame XY proximity to user-marked partial body/foot points, not object ground truth or IoU"
+  },
+  "intermediate_clicked_patch_fits": {
+    "clicked_ground": [
+      -2.6547884941101074,
+      -1.6163969039916992,
+      -1.1592788696289062
+    ],
+    "rows": [
+      {
+        "source_index": 0,
+        "patch_fits": [
+          {
+            "radius_m": 0.5,
+            "points": 522,
+            "inliers": 131,
+            "normal_up": [
+              -0.16731140957262391,
+              -0.5449709452227021,
+              0.8215920892327874
+            ],
+            "d_m": -0.4937206308125486,
+            "plane_tilt_degrees": 34.755512981556635,
+            "plane_z_at_clicked_xy": -1.0118708952686273,
+            "plane_z_at_origin": 0.6009315781917897,
+            "median_residual_m": 0.012087824059145769,
+            "singular_values": [
+              3.399122267301065,
+              1.650555238334951,
+              0.16420900742910707
+            ],
+            "supported": false
+          },
+          {
+            "radius_m": 1.0,
+            "points": 751,
+            "inliers": 207,
+            "normal_up": [
+              -0.14791047295944196,
+              -0.4061173118489414,
+              0.9017711577808993
+            ],
+            "d_m": -0.11616232701374618,
+            "plane_tilt_degrees": 25.608136445549505,
+            "plane_z_at_clicked_xy": -1.034581170885155,
+            "plane_z_at_origin": 0.12881574888644842,
+            "median_residual_m": 0.011969861049186181,
+            "singular_values": [
+              7.491477322094807,
+              2.0880894381562496,
+              0.19883304273575725
+            ],
+            "supported": false
+          },
+          {
+            "radius_m": 1.5,
+            "points": 993,
+            "inliers": 218,
+            "normal_up": [
+              -0.1095420138694768,
+              -0.14498523971438182,
+              0.9833513245338019
+            ],
+            "d_m": 0.5191401898989527,
+            "plane_tilt_degrees": 10.469642619121146,
+            "plane_z_at_clicked_xy": -1.0619854109976476,
+            "plane_z_at_origin": -0.5279295170981464,
+            "median_residual_m": 0.01240612916606676,
+            "singular_values": [
+              9.685399167676993,
+              6.535051753298737,
+              0.20551581788605203
+            ],
+            "supported": true
+          }
+        ]
+      },
+      {
+        "source_index": 397,
+        "patch_fits": [
+          {
+            "radius_m": 0.5,
+            "points": 532,
+            "inliers": 126,
+            "normal_up": [
+              -0.1764134601353191,
+              -0.5634719242501988,
+              0.8070797244788538
+            ],
+            "d_m": -0.5681654671823863,
+            "plane_tilt_degrees": 36.18841398154741,
+            "plane_z_at_clicked_xy": -1.004819234381009,
+            "plane_z_at_origin": 0.7039768810315005,
+            "median_residual_m": 0.0123616353757246,
+            "singular_values": [
+              3.3197218416390673,
+              1.4720632776184988,
+              0.1522401650090768
+            ],
+            "supported": false
+          },
+          {
+            "radius_m": 1.0,
+            "points": 781,
+            "inliers": 206,
+            "normal_up": [
+              -0.1486662311890525,
+              -0.3991984308434242,
+              0.90473143225832
+            ],
+            "d_m": -0.10453431905113486,
+            "plane_tilt_degrees": 25.21286424158135,
+            "plane_z_at_clicked_xy": -1.033904820053662,
+            "plane_z_at_origin": 0.11554182304709415,
+            "median_residual_m": 0.011438770163130385,
+            "singular_values": [
+              7.5412566323317245,
+              2.064099376093779,
+              0.19208355248955095
+            ],
+            "supported": false
+          },
+          {
+            "radius_m": 1.5,
+            "points": 1023,
+            "inliers": 231,
+            "normal_up": [
+              -0.11433398524668079,
+              -0.158515755157018,
+              0.9807142780568723
+            ],
+            "d_m": 0.47452975674275777,
+            "plane_tilt_degrees": 11.270833529466886,
+            "plane_z_at_clicked_xy": -1.0546259030513798,
+            "plane_z_at_origin": -0.483861372634405,
+            "median_residual_m": 0.01119243852812224,
+            "singular_values": [
+              9.8848648567288,
+              5.67843331586765,
+              0.20118122082369858
+            ],
+            "supported": true
+          }
+        ]
+      },
+      {
+        "source_index": 794,
+        "patch_fits": [
+          {
+            "radius_m": 0.5,
+            "points": 522,
+            "inliers": 140,
+            "normal_up": [
+              -0.16543258109975253,
+              -0.5698616681303679,
+              0.8049159833835753
+            ],
+            "d_m": -0.5463300654469205,
+            "plane_tilt_degrees": 36.3978578403716,
+            "plane_z_at_clicked_xy": -1.0112621693203678,
+            "plane_z_at_origin": 0.6787417279879905,
+            "median_residual_m": 0.011609616494555552,
+            "singular_values": [
+              3.7098552401079523,
+              1.5298545344703898,
+              0.157809911256121
+            ],
+            "supported": false
+          },
+          {
+            "radius_m": 1.0,
+            "points": 747,
+            "inliers": 205,
+            "normal_up": [
+              -0.14779982823021512,
+              -0.42299811406461607,
+              0.8939954173668323
+            ],
+            "d_m": -0.15454710528777515,
+            "plane_tilt_degrees": 26.6203155345593,
+            "plane_z_at_clicked_xy": -1.0308364027323411,
+            "plane_z_at_origin": 0.17287236856647106,
+            "median_residual_m": 0.011420712166322788,
+            "singular_values": [
+              7.351784234925966,
+              2.2910352183556553,
+              0.19478660314161003
+            ],
+            "supported": false
+          },
+          {
+            "radius_m": 1.5,
+            "points": 1012,
+            "inliers": 208,
+            "normal_up": [
+              -0.10499382111582418,
+              -0.13698563047031664,
+              0.9849930124483868
+            ],
+            "d_m": 0.5451602574865241,
+            "plane_tilt_degrees": 9.938686984558592,
+            "plane_z_at_clicked_xy": -1.0612458987122146,
+            "plane_z_at_origin": -0.5534661166087107,
+            "median_residual_m": 0.01341188220624534,
+            "singular_values": [
+              9.10525640554938,
+              4.800555632082068,
+              0.19798585822612272
+            ],
+            "supported": true
+          }
+        ]
+      },
+      {
+        "source_index": 1192,
+        "patch_fits": [
+          {
+            "radius_m": 0.5,
+            "points": 516,
+            "inliers": 127,
+            "normal_up": [
+              -0.1607063200020863,
+              -0.5390957754535988,
+              0.826770357233174
+            ],
+            "d_m": -0.4604199619696576,
+            "plane_tilt_degrees": 34.231609041354005,
+            "plane_z_at_clicked_xy": -1.013115748977714,
+            "plane_z_at_origin": 0.5568897795398406,
+            "median_residual_m": 0.012298969303849328,
+            "singular_values": [
+              3.487053871832078,
+              1.4686456000032593,
+              0.16188775239652234
+            ],
+            "supported": false
+          },
+          {
+            "radius_m": 1.0,
+            "points": 766,
+            "inliers": 194,
+            "normal_up": [
+              -0.1416351166991802,
+              -0.32490498478652674,
+              0.9350808759559124
+            ],
+            "d_m": 0.07316576244897743,
+            "plane_tilt_degrees": 20.75878504756713,
+            "plane_z_at_clicked_xy": -1.0419980529793815,
+            "plane_z_at_origin": -0.07824538425532626,
+            "median_residual_m": 0.011728100915516737,
+            "singular_values": [
+              7.607830259166329,
+              1.890737132965227,
+              0.19317673819626555
+            ],
+            "supported": false
+          },
+          {
+            "radius_m": 1.5,
+            "points": 1018,
+            "inliers": 234,
+            "normal_up": [
+              -0.11750791607201669,
+              -0.16533401442681217,
+              0.9792122105723187
+            ],
+            "d_m": 0.45571259323298485,
+            "plane_tilt_degrees": 11.702994573526677,
+            "plane_z_at_clicked_xy": -1.0568869900294369,
+            "plane_z_at_origin": -0.4653869593462639,
+            "median_residual_m": 0.010526328907890958,
+            "singular_values": [
+              9.55634913041973,
+              7.042068601454088,
+              0.20576587156991233
+            ],
+            "supported": true
+          }
+        ]
+      },
+      {
+        "source_index": 1589,
+        "patch_fits": [
+          {
+            "radius_m": 0.5,
+            "points": 534,
+            "inliers": 148,
+            "normal_up": [
+              -0.17336111476430288,
+              -0.5934622719095412,
+              0.7859697549573033
+            ],
+            "d_m": -0.6271417799544008,
+            "plane_tilt_degrees": 38.18954209889788,
+            "plane_z_at_clicked_xy": -1.0081378918219046,
+            "plane_z_at_origin": 0.7979210090450228,
+            "median_residual_m": 0.011943873529174032,
+            "singular_values": [
+              3.6564287567328178,
+              1.5043371540690988,
+              0.16882816010227578
+            ],
+            "supported": false
+          },
+          {
+            "radius_m": 1.0,
+            "points": 777,
+            "inliers": 193,
+            "normal_up": [
+              -0.13846372988143751,
+              -0.315098437585592,
+              0.9389040260529503
+            ],
+            "d_m": 0.10165095766264376,
+            "plane_tilt_degrees": 20.131690999937717,
+            "plane_z_at_clicked_xy": -1.0422439210141796,
+            "plane_z_at_origin": -0.1082655466820962,
+            "median_residual_m": 0.011681206085829898,
+            "singular_values": [
+              7.554285807785009,
+              1.2850863521364975,
+              0.1944449078392574
+            ],
+            "supported": false
+          },
+          {
+            "radius_m": 1.5,
+            "points": 1016,
+            "inliers": 232,
+            "normal_up": [
+              -0.11557833990232283,
+              -0.15650151671812473,
+              0.9808919015928054
+            ],
+            "d_m": 0.479612733112596,
+            "plane_tilt_degrees": 11.218643447442277,
+            "plane_z_at_clicked_xy": -1.0596655405748288,
+            "plane_z_at_origin": -0.4889557476555619,
+            "median_residual_m": 0.012002002978027615,
+            "singular_values": [
+              9.26351303704327,
+              6.656147948763814,
+              0.21270542509260387
+            ],
+            "supported": true
+          }
+        ]
+      },
+      {
+        "source_index": 1987,
+        "patch_fits": [
+          {
+            "radius_m": 0.5,
+            "points": 526,
+            "inliers": 123,
+            "normal_up": [
+              -0.16755342072120105,
+              -0.558421980515641,
+              0.8124596869270584
+            ],
+            "d_m": -0.530150451189554,
+            "plane_tilt_degrees": 35.66304963679477,
+            "plane_z_at_clicked_xy": -1.0059576073337555,
+            "plane_z_at_origin": 0.6525252387533539,
+            "median_residual_m": 0.012202503160557265,
+            "singular_values": [
+              3.368062232150752,
+              1.3433012835986853,
+              0.15196764728192017
+            ],
+            "supported": false
+          },
+          {
+            "radius_m": 1.0,
+            "points": 773,
+            "inliers": 187,
+            "normal_up": [
+              -0.13756735351777186,
+              -0.29521863064113774,
+              0.9454740521920674
+            ],
+            "d_m": 0.1455456325778559,
+            "plane_tilt_degrees": 19.007833987784693,
+            "plane_z_at_clicked_xy": -1.04492380107151,
+            "plane_z_at_origin": -0.15393931990032994,
+            "median_residual_m": 0.011701625994976261,
+            "singular_values": [
+              7.382158773616965,
+              2.0131589031163224,
+              0.19105503222599518
+            ],
+            "supported": true
+          },
+          {
+            "radius_m": 1.5,
+            "points": 993,
+            "inliers": 235,
+            "normal_up": [
+              -0.11158578221752126,
+              -0.1620497594652348,
+              0.980453205749343
+            ],
+            "d_m": 0.4768448209919407,
+            "plane_tilt_degrees": 11.347112795417054,
+            "plane_z_at_clicked_xy": -1.0556528298874308,
+            "plane_z_at_origin": -0.4863514323740689,
+            "median_residual_m": 0.012267271232405008,
+            "singular_values": [
+              9.66894136397826,
+              6.4437679386752205,
+              0.2142604323361928
+            ],
+            "supported": true
+          }
+        ]
+      },
+      {
+        "source_index": 2384,
+        "patch_fits": [
+          {
+            "radius_m": 0.5,
+            "points": 414,
+            "inliers": 114,
+            "normal_up": [
+              -0.11096602026083434,
+              -0.5971277754629646,
+              0.7944337367698603
+            ],
+            "d_m": -0.4717044987246193,
+            "plane_tilt_degrees": 37.398196665018396,
+            "plane_z_at_clicked_xy": -0.992005080060087,
+            "plane_z_at_origin": 0.5937619173155375,
+            "median_residual_m": 0.013157203061047895,
+            "singular_values": [
+              2.8015239788862454,
+              1.2538807473759226,
+              0.1522316401634697
+            ],
+            "supported": false
+          },
+          {
+            "radius_m": 1.0,
+            "points": 608,
+            "inliers": 155,
+            "normal_up": [
+              -0.13811023552600848,
+              -0.29757236138153165,
+              0.9446566850368285
+            ],
+            "d_m": 0.14048565638102506,
+            "plane_tilt_degrees": 19.151103095784425,
+            "plane_z_at_clicked_xy": -1.0460246350624116,
+            "plane_z_at_origin": -0.14871609824636775,
+            "median_residual_m": 0.012043445873166858,
+            "singular_values": [
+              6.677897578308344,
+              1.9237904190693518,
+              0.16875670835219203
+            ],
+            "supported": true
+          },
+          {
+            "radius_m": 1.5,
+            "points": 877,
+            "inliers": 142,
+            "normal_up": [
+              -0.08193837295703026,
+              -0.13784276760282357,
+              0.987059002520492
+            ],
+            "d_m": 0.616298963053969,
+            "plane_tilt_degrees": 9.227646991785914,
+            "plane_z_at_clicked_xy": -1.070489841943679,
+            "plane_z_at_origin": -0.624379050776323,
+            "median_residual_m": 0.011359247062776079,
+            "singular_values": [
+              7.062549570586841,
+              4.948192570999975,
+              0.16431943912396504
+            ],
+            "supported": true
+          }
+        ]
+      },
+      {
+        "source_index": 2782,
+        "patch_fits": [
+          {
+            "radius_m": 0.5,
+            "points": 517,
+            "inliers": 127,
+            "normal_up": [
+              -0.17201602660348642,
+              -0.5710943590385091,
+              0.8026591553492326
+            ],
+            "d_m": -0.5676612722913669,
+            "plane_tilt_degrees": 36.61521143809876,
+            "plane_z_at_clicked_xy": -1.0117869389052543,
+            "plane_z_at_origin": 0.7072258112403647,
+            "median_residual_m": 0.012745796178193713,
+            "singular_values": [
+              3.518692979781045,
+              1.4145580530684547,
+              0.148255433061182
+            ],
+            "supported": false
+          },
+          {
+            "radius_m": 1.0,
+            "points": 760,
+            "inliers": 192,
+            "normal_up": [
+              -0.14078270039855373,
+              -0.31738874089181157,
+              0.9377870858694961
+            ],
+            "d_m": 0.09170247086283312,
+            "plane_tilt_degrees": 20.316813462131787,
+            "plane_z_at_clicked_xy": -1.0433892265457985,
+            "plane_z_at_origin": -0.09778602440212594,
+            "median_residual_m": 0.011870368331678816,
+            "singular_values": [
+              7.658800063142318,
+              1.9448914501447214,
+              0.1912374861986436
+            ],
+            "supported": false
+          },
+          {
+            "radius_m": 1.5,
+            "points": 999,
+            "inliers": 231,
+            "normal_up": [
+              -0.11199757235725885,
+              -0.15780559565542018,
+              0.9810983323632338
+            ],
+            "d_m": 0.4859685981787082,
+            "plane_tilt_degrees": 11.157686339504114,
+            "plane_z_at_clicked_xy": -1.0583800895775766,
+            "plane_z_at_origin": -0.49533118358087996,
+            "median_residual_m": 0.01260926843686827,
+            "singular_values": [
+              9.96160796594798,
+              6.394972811620137,
+              0.21083216632767857
+            ],
+            "supported": true
+          }
+        ]
+      }
+    ],
+    "scope": "Same XY ground patch selected on live raw01, fitted on eight pinned raw01 scans. Association is spatial, not exact click-time frame matching; local fit is extrapolated to the origin."
+  },
+  "validation": {
+    "coordinate_controls": 4,
+    "ground_controls": 2,
+    "transform_controls": 5,
+    "fresh_gpu_inferences": 90,
+    "repeats_per_variant": 3,
+    "all_repeats_identical": true,
+    "all_paired_range_counts_equal": true,
+    "live_transform_changed": false,
+    "python_compilation": "passed",
+    "git_diff_check": "passed"
+  },
+  "source_sha256": {
+    "tools/audit_coordinate_coverage.py": "0ff295fab6e3b6d2b268abbdfa08f15233c4f266e734c37e584a100ba48e7495",
+    "tools/try_z_offset.py": "590b1e1b7cb5d47acb9f17cce9a2132bd9c7aeb0aa759c1f47305d1be0bd7684",
+    "tools/estimate_ouster_ground.py": "bbabe74292e1cf46bf4fc3e31a5089ae3fa81bf44b09a6f4ec7de73ba8ce7c67",
+    "src/deterministic_voxel.cu": "bea94642385834e1f540c451f5238de3bd766aa0bc7aaf98a5bb1975248c070a",
+    "tools/record_coordinate_landmarks.py": "5239806e68341f5a7085a91093e042110bb2254a53b3143f8fa7baa3edfe552d"
+  }
+}

@@ -48,6 +48,7 @@ def main():
     base=node.create_publisher(MarkerArray,'/z_offset_trial/baseline',qos)
     shifted=node.create_publisher(MarkerArray,'/z_offset_trial/shifted',qos)
     status=node.create_publisher(MarkerArray,'/z_offset_trial/status',qos)
+    transform_label=f"Rz {report.get('rotation_z_degrees',0):g} deg; Z {report['offset_m']:+g} m"
     started=time.monotonic();cached_index=None;cloud=None
     def tick():
         nonlocal cached_index,cloud
@@ -63,10 +64,10 @@ def main():
         cloud.header.frame_id='z_offset_trial_original';cloud.header.stamp=node.get_clock().now().to_msg();pub.publish(cloud)
         a,b=frame['variants']['baseline'],frame['variants']['shifted']
         base.publish(box_markers(a['boxes_ge_04_original_frame'],cloud.header,(.1,1.,.2),'BASELINE'))
-        shifted.publish(box_markers(b['boxes_ge_04_original_frame'],cloud.header,(1.,.15,.85),f"Z {report['offset_m']:+g} m"))
+        shifted.publish(box_markers(b['boxes_ge_04_original_frame'],cloud.header,(1.,.15,.85),transform_label))
         m=Marker();m.header=cloud.header;m.ns='trial_status';m.id=0;m.type=Marker.TEXT_VIEW_FACING;m.action=Marker.ADD
         m.pose.orientation.w=1.;m.pose.position.z=4.;m.scale.z=.3;m.color.r=m.color.g=m.color.b=m.color.a=1.
-        m.text=f"SAVED TRIAL scan {frame['source_index']} ({i+1}/{len(frames)})\nGreen: baseline | Magenta: Z {report['offset_m']:+g} m\nBoxes mapped back; score >= 0.4; not ground truth"
+        m.text=f"SAVED TRIAL scan {frame['source_index']} ({i+1}/{len(frames)})\nGreen: baseline | Magenta: {transform_label}\nBoxes mapped back; score >= 0.4; not ground truth"
         status.publish(MarkerArray(markers=[m]))
     timer=node.create_timer(.5,tick)
     print('Saved trial only: /z_offset_trial/*; source cloud and boxes in original frame',flush=True)

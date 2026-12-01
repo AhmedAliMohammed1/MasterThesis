@@ -9,10 +9,6 @@ import argparse
 import json
 from pathlib import Path
 import numpy as np
-import rosbag2_py
-from rclpy.serialization import deserialize_message
-from sensor_msgs.msg import PointCloud2
-from check_ouster_adapter_bags import channel
 
 
 def estimate(xyz, seed=30, lower_fraction=.15):
@@ -85,6 +81,10 @@ def estimate(xyz, seed=30, lower_fraction=.15):
 
 
 def main():
+    import rosbag2_py
+    from rclpy.serialization import deserialize_message
+    from sensor_msgs.msg import PointCloud2
+    from check_ouster_adapter_bags import channel
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument('bag', type=Path)
     p.add_argument('--samples', type=int, default=10)
