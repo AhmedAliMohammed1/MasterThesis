@@ -642,6 +642,8 @@
     "test_pedestrian_tp": [
       0,
       0
-    ]
+    ],
+    "current_live_override_m": 1.05,
+    "current_override_accuracy_evaluated": false
   }
 }

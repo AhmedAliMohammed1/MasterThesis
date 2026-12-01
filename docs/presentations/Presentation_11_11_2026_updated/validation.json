@@ -1,12 +1,17 @@
 {
-  "slides": 30,
-  "original_preamble_exactly_preserved": true,
-  "built_in_editor_compile": "success",
-  "pdf_export": "Existing installed pdfLaTeX, two passes; no TeX installation",
-  "visual_review": "All30 slides inspected in rendered contact sheets; finalscore-table andalgorithm-diagram inspected full size.",
+  "slides": 37,
+  "preamble_preserved_from_previous_deck": true,
+  "original_supplied_unchanged": true,
+  "pdf_export": "Installed pdfLaTeX, two passes; no TeX installation",
+  "built_in_editor_compile": "Not invoked for this update; source updated on disk and compiled with pdfLaTeX",
+  "visual_review": "Changed/new slides29\u201337 inspected in rendered contact sheet, original slide29 inspected for style comparison. Earlier content/preamble retained.",
   "overfull_boxes": 0,
-  "study_guide_words": 6318,
-  "evidence_cutoff": "2026-11-30",
-  "scope": "Presentation/documentation only; no new model experiment or deployment.",
-  "source_sha256": "012db22760a32f17a2eb8cb6be4ce7f141f0124198e7c216765d60a8baf2cac9"
+  "study_guide_words": 7212,
+  "evidence_cutoff": "2026-12-01",
+  "scope": "Presentation/documentation only. Current live Z1.05 confirmed by parameter query. No fresh model accuracy or performance experiment.",
+  "measured_height_offset_m": 1.0,
+  "current_live_height_offset_m": 1.05,
+  "current_value_accuracy_evaluated": false,
+  "source_sha256": "3b801f6da71646c42b4e878608fa8ed4707a035d99f8479d4ba431a4ddeb4c07",
+  "pdf_sha256": "18febfa8e6466f7f7c6352012f1b60261b1762dfe14c0f6525c9a54a9ba74a75"
 }

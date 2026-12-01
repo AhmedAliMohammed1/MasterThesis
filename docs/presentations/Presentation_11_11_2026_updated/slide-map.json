@@ -1,7 +1,7 @@
 {
   "template_sha256": "ae14da96f41741d2291481e33b4402bf01108834acee424dd46f598539221b08",
   "original_retained_slides": 7,
-  "total_slides": 30,
+  "total_slides": 37,
   "added_slides": [
     {
       "slide": 8,
@@ -110,11 +110,46 @@
     },
     {
       "slide": 29,
+      "title": "Separating RViz freezes from detector speed",
+      "sources": "docs/VIEWER_UDP_LAG_FIX_20261130.md; docs/PLAYBACK_MEMORY_AND_INPUT_AUDIT_20261130.md"
+    },
+    {
+      "slide": 30,
+      "title": "Aligning the horizontal coordinate convention",
+      "sources": "docs/NVIDIA_COMPATIBILITY_CHECKLIST_20261201.md; docs/GPU_PILLAR_AND_FRAME_ROTATION_20261201.md"
+    },
+    {
+      "slide": 31,
+      "title": "Checking which points reach the GPU features",
+      "sources": "config/gpu_pillar_features_20261201.json"
+    },
+    {
+      "slide": 32,
+      "title": "Testing the vertical input reference",
+      "sources": "docs/BOX_HEIGHT_ALIGNMENT_STUDY_20261201.md"
+    },
+    {
+      "slide": 33,
+      "title": "Height alignment improves with an accuracy tradeoff",
+      "sources": "config/box_height_alignment_20261201.json"
+    },
+    {
+      "slide": 34,
+      "title": "The original cloud stays fixed during the trial",
+      "sources": "docs/figures/2026-12-01/input-z-alignment-comparison.png"
+    },
+    {
+      "slide": 35,
+      "title": "The live input Z shift is now +1.05 m",
+      "sources": "config/box_height_alignment_20261201.json; current ROS parameter query"
+    },
+    {
+      "slide": 36,
       "title": "What is verified, and what remains open",
       "sources": "docs/CURRENT_STATUS_AND_RESULTS.md; docs/DETERMINISTIC_VOXELIZATION_FIX_20261130.md"
     },
     {
-      "slide": 30,
+      "slide": 37,
       "title": "How I would explain the contribution",
       "sources": "IMPLEMENTATION_ARCHITECTURE.md; docs/CURRENT_STATUS_AND_RESULTS.md"
     }
@@ -123,6 +158,10 @@
     "rviz-screencast-1.png",
     "rviz-screencast-2.png",
     "rviz-filter-counters-2026-10-23.png",
-    "coda-pilot-first-frame.png"
-  ]
+    "coda-pilot-first-frame.png",
+    "input-z-alignment-comparison.png"
+  ],
+  "evidence_cutoff": "2026-12-01",
+  "current_live_input_z_offset_m": 1.05,
+  "measured_input_z_offset_m": 1.0
 }

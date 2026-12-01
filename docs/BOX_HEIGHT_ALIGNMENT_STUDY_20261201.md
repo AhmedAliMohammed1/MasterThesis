@@ -1,5 +1,13 @@
 # Floating-box diagnosis and input-height trial — 1 December 2026
 
+**Current live setting: +1.05 m.** After the measured +1.0 m trial, the user
+requested +1.1 m and then +1.05 m. ROS accepted both updates, and a subsequent
+parameter query confirmed `Double value is: 1.05`. No new geometry, accuracy or
+performance study was run at 1.05 m. All numerical experiment results below
+remain measurements at +1.0 m. The dynamic override lasts until restart.
+Use `PP_INPUT_Z_OFFSET_M=1.05` explicitly at startup to retain this setting.
+
+
 ## Finding and deployment boundary
 
 The vertical displacement is real and predates the horizontal rotation. An
@@ -103,8 +111,8 @@ transport, read-ahead20, deterministic voxelization and `all_frames` are retaine
 The image's original model/engine and first-32 selection are unchanged.
 
 ```bash
-# Current experimental trial; dynamic change, no rebuild needed now:
-sudo docker exec pointpillars /entrypoint.sh ros2 param set /pointpillars input_z_offset_m 1.0
+# Current manually tuned trial; dynamic change, no rebuild needed now:
+sudo docker exec pointpillars /entrypoint.sh ros2 param set /pointpillars input_z_offset_m 1.05
 # Undo only the height trial:
 sudo docker exec pointpillars /entrypoint.sh ros2 param set /pointpillars input_z_offset_m 0.0
 # Inspect:
@@ -112,7 +120,7 @@ sudo docker exec pointpillars /entrypoint.sh ros2 param get /pointpillars input_
 ```
 
 To reproduce startup, set both `PP_INPUT_FRAME_ROTATION=yaw_180` and
-`PP_INPUT_Z_OFFSET_M=1.0` explicitly. Do not copy this trial to another recording
+`PP_INPUT_Z_OFFSET_M=1.05` explicitly for the current manual setting. Use1.0 to reproduce the measured trial. Do not copy this trial to another recording
 as a measured calibration. Pitch/roll remain uncorrected; rotation-only wrapper
 boxes cannot represent arbitrary inverse roll/pitch without an extended pose.
 

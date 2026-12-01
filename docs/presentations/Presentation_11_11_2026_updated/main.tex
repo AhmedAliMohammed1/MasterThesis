@@ -486,15 +486,101 @@ Explicit float32 arithmetic fixes the cell-index and mean calculation order.
 \note{These90inferences/backend include all repeats, with no warmup exclusions. Native CUDA12.0 and Docker CUDA12.9 are different validation environments. Sources: config/deterministic\_voxelization\_verification\_20261130.json}
 \end{frame}
 
+% Evidence: docs/VIEWER_UDP_LAG_FIX_20261130.md; docs/PLAYBACK_MEMORY_AND_INPUT_AUDIT_20261130.md
+\begin{frame}[t]{Separating RViz freezes from detector speed}
+\vspace{6mm}
+\begin{itemize}\setlength\itemsep{6mm}
+\item Bag prefetch and large-cloud transport needed separate controls. Playback now uses a read-ahead queue of 20.
+\item When the cloud froze again, detections still arrived at about 20 Hz. Host cloud delivery fell to about 16 Hz.
+\item The buffered viewer requests 4 MiB UDP buffers. Containers use the separate large-cloud shared-memory profile.
+\end{itemize}
+\slidenote{A detector-rate measurement alone cannot establish smooth rendering in RViz.}
+\note{The memory repair did not prove host viewer delivery. The dated viewer report distinguishes subscriber cadence from actual rendering FPS. The user reported the buffered window as smooth, then requested colour/camera adjustments. Sources: docs/VIEWER\_UDP\_LAG\_FIX\_20261130.md; docs/PLAYBACK\_MEMORY\_AND\_INPUT\_AUDIT\_20261130.md}
+\end{frame}
+
+% Evidence: docs/NVIDIA_COMPATIBILITY_CHECKLIST_20261201.md; docs/GPU_PILLAR_AND_FRAME_ROTATION_20261201.md
+\begin{frame}[t]{Aligning the horizontal coordinate convention}
+\vspace{6mm}
+\begin{itemize}\setlength\itemsep{6mm}
+\item NVIDIA documents a LiDAR-centred frame with X forward, Y left and Z up.
+\item Physical front and front-left landmarks had negative X and negative X/Y in this recording.
+\item The optional 180-degree trial negates X and Y. It leaves Z unchanged and maps predicted boxes back for RViz.
+\end{itemize}
+\slidenote{Exact mounting yaw, pitch and roll remain unmeasured. The sensor model is still unknown.}
+\note{A half-turn preserves handedness. A literal X/Y swap would not implement this correction. The clicks support approximate signs, not a fully calibrated extrinsic. Sources: docs/GPU\_PILLAR\_AND\_FRAME\_ROTATION\_20261201.md; NVIDIA TAO5.2 PointPillars coordinate-system introduction, https://docs.nvidia.com/tao/tao-toolkit-archive/5.2.0/text/point\_cloud/pointpillars.html}
+\end{frame}
+
+% Evidence: config/gpu_pillar_features_20261201.json
+\begin{frame}[t]{Checking which points reach the GPU features}
+\vspace{6mm}
+\begin{itemize}\setlength\itemsep{6mm}
+\item Six frozen scans, two orientations and two repeats produced 24 GPU captures.
+\item All ten features, pillar coordinates and counts matched the float32 reference exactly.
+\item Marked head points survived first-32 selection. Marked lower/foot points did not, in either orientation.
+\end{itemize}
+\slidenote{The capture engine exposes the production voxel plugin in isolation. Full-network features remain outside this check.}
+\note{The diagnostic verifies actual GPU feature output, including padding. It does not tap every intermediate tensor of the running full detector. Stable selection can still omit informative points. Sources: config/gpu\_pillar\_features\_20261201.json; docs/GPU\_PILLAR\_AND\_FRAME\_ROTATION\_20261201.md}
+\end{frame}
+
+% Evidence: docs/BOX_HEIGHT_ALIGNMENT_STUDY_20261201.md
+\begin{frame}[t]{Testing the vertical input reference}
+\vspace{6mm}
+\begin{itemize}\setlength\itemsep{5mm}
+\item Floating boxes existed before horizontal rotation. The publisher forwards model centre Z without an extra height offset.
+\item We tested input Z offsets of $-0.5$, $0$, $+0.5$ and $+1.0$ m on 15 frozen scans, with two identical repeats per case.
+\item With $+1.0$ m, points enter the model one metre higher. Predicted centres return one metre lower to the original cloud frame.
+\end{itemize}
+\slidenote{This changes model predictions. It does not force old boxes onto a fitted ground plane.}
+\note{Nearby plane estimates were roughly0.84--0.96m below the origin with about5degrees tilt. These are geometric estimates, not measured sensor mounting height. The +1m trial is not a requirement documented by NVIDIA. Sources: docs/BOX\_HEIGHT\_ALIGNMENT\_STUDY\_20261201.md; config/box\_height\_alignment\_20261201.json}
+\end{frame}
+
+% Evidence: config/box_height_alignment_20261201.json
+\begin{frame}[t]{Height alignment improves with an accuracy tradeoff}
+\vspace{3mm}
+\begin{tabularx}{\linewidth}{Yrr}
+\toprule
+Measurement & Baseline & Input Z $+1.0$ m\\
+\midrule
+Median absolute ground gap & 0.479 m & 0.080 m\\
+Supported Vehicle boxes & 16 & 21\\
+Test Vehicle 3D matches / 60 & 0 & 4\\
+Test Vehicle 3D false positives & 39 & 58\\
+Test Pedestrian 3D matches / 6 & 0 & 0\\
+\bottomrule
+\end{tabularx}
+\slidenote{Ground-gap results compare different detection sets. Accuracy counts use 16 previously inspected labeled test frames at gate 0.3.}
+\note{The geometry comparison has a range15m and30near-ground-point support condition. The labeled Dur360 check uses canonical axes, not the raw01 half-turn. It adds128inferences to120unlabeled sensitivity inferences. Vehicle3D precision4/62=6.45percent and recall4/60=6.67percent remain poor. No fresh recording-disjoint acceptance is established. Sources: config/box\_height\_alignment\_20261201.json; docs/BOX\_HEIGHT\_ALIGNMENT\_STUDY\_20261201.md}
+\end{frame}
+
+% Evidence: docs/figures/2026-12-01/input-z-alignment-comparison.png
+\begin{frame}[t]{The original cloud stays fixed during the trial}
+\centering
+\includegraphics[height=120mm,width=\linewidth,keepaspectratio]{input-z-alignment-comparison.png}
+\slidenote{XZ projections at gate 0.3. Predictions change as well as their height. Depth is collapsed and object identity is unverified.}
+\note{Left: zero input shift. Right: +1m input shift with inverse-mapped boxes. The two rows show raw01scan0 and ouster1scan1403. Source figure is a dated scientific diagnostic, retained unchanged. It does not show the current1.05m setting. Sources: docs/BOX\_HEIGHT\_ALIGNMENT\_STUDY\_20261201.md; tools/box\_height\_study\_20261201/05\_plot.py}
+\end{frame}
+
+% Evidence: config/box_height_alignment_20261201.json; current ROS parameter query
+\begin{frame}[t]{The live input Z shift is now +1.05 m}
+\vspace{6mm}
+\begin{itemize}\setlength\itemsep{6mm}
+\item Manual tuning proceeded from $+1.0$ to $+1.1$, then $+1.05$ m. ROS confirms the final value.
+\item All tables, images and timing results in this update describe the measured $+1.0$ m experiment.
+\item At $+1.05$ m, geometry, accuracy and sustained performance still need evaluation. The code default remains zero.
+\end{itemize}
+\slidenote{Dynamic overrides last until restart. Set \code{PP_INPUT_Z_OFFSET_M=1.05} explicitly to retain the trial on startup.}
+\note{Current control: ros2 param set /pointpillars input\_z\_offset\_m 1.05. Undo with0.0. Verification at1.0: native and rebuilt Docker18frame integrations passed, all11packaged tests passed, and independent review confirmed fixes. A12second live1.0sample measured20.02Hz and10.15ms median processing. None of those measurements is relabeled as a1.05m result. Sources: config/box\_height\_alignment\_20261201.json; docs/BOX\_HEIGHT\_ALIGNMENT\_STUDY\_20261201.md}
+\end{frame}
+
 % Evidence: docs/CURRENT_STATUS_AND_RESULTS.md; docs/DETERMINISTIC_VOXELIZATION_FIX_20261130.md
 \begin{frame}[t]{What is verified, and what remains open}
 \vspace{6mm}
 \begin{itemize}\setlength\itemsep{7mm}
 \item Verified natively: complete replay, stable published outputs, repeated sample outputs and targeted memory checks.
-\item The source now defaults to deterministic voxelization. Docker needs rebuilding and restarting.
-\item Calibration, accurate 3D detection, deployment acceptance and V2X integration still require further work.
+\item Docker has been rebuilt and restarted with deterministic voxelization and explicit input-transform controls.
+\item Measured extrinsics, accurate 3D detection and sustained deployment acceptance still require further work.
 \end{itemize}
-\note{The implementation was pushed in commit2f8d560. Do not say that the newest Docker image has been deployed or that labels proved accuracy improvement. Sources: docs/CURRENT\_STATUS\_AND\_RESULTS.md; docs/DETERMINISTIC\_VOXELIZATION\_FIX\_20261130.md}
+\note{Later1December evidence supersedes the earlier rebuild-pending status. Native and Docker18frame integrations passed and a short live sample ran at20Hz. Current1.05m is manual tuning. False positives and missed pedestrians remain. Sources: docs/CURRENT\_STATUS\_AND\_RESULTS.md; docs/DETERMINISTIC\_VOXELIZATION\_FIX\_20261130.md}
 \end{frame}
 
 % Evidence: IMPLEMENTATION_ARCHITECTURE.md; docs/CURRENT_STATUS_AND_RESULTS.md

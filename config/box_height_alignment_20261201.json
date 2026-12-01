@@ -8796,5 +8796,19 @@
     "both_18_frame_reports_reviewed": true,
     "integer_type_and_rollback_findings_fixed": true,
     "accuracy_not_accepted": true
+  },
+  "current_live_override": {
+    "input_z_offset_m": 1.05,
+    "confirmed_ros_query": "Double value is: 1.05",
+    "history_after_measured_trial": [
+      1.0,
+      1.1,
+      1.05
+    ],
+    "date": "2026-12-01",
+    "reason": "User requested manual tuning",
+    "accuracy_evaluated_at_this_value": false,
+    "performance_evaluated_at_this_value": false,
+    "persistence": "Dynamic runtime override; explicitly set PP_INPUT_Z_OFFSET_M=1.05 at next startup. Code default remains0.0."
   }
 }

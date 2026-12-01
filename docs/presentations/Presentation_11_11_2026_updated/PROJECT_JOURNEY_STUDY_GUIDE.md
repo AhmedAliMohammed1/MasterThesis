@@ -1,6 +1,6 @@
-# Presenter study guide: project beginning through 30 November 2026
+# Presenter study guide: project beginning through 1 December 2026
 
-This guide accompanies `main.tex`, which extends your supplied Beamer source. The style, early screenshots and early narrative are retained. The final older future-work slide is replaced with the later project story. The filename refers to your supplied presentation label; it does not establish that the pasted source was originally saved on11November. Current evidence cutoff:30November2026. No new model experiment was performed to create this presentation.
+This guide accompanies `main.tex`, which extends your supplied Beamer source. The style, early screenshots and early narrative are retained. The final older future-work slide is replaced with the later project story. The filename refers to your supplied presentation label; it does not establish that the pasted source was originally saved on11November. Current evidence cutoff:1December2026. Measured height results use+1.0m. The live setting is manually tuned to+1.05m without a new accuracy evaluation. No new model experiment was performed to create this presentation.
 
 ## Read this first
 
@@ -208,7 +208,7 @@ The repository does not contain a verified line-by-line diary of every historica
 
 **What to say:** The independent reviewer also repeated90 production inferences. GPU fixtures test boundaries, crowded pillars, padding and workspace rejection against a separate CPU reference.
 
-**Detailed explanation:** Ten CTest executables,23 launcher tests, five deployment tests, five audit tests and four diagnostic tests form the 47-count regression group. Their internal cases and repeated scenes are not additional independent samples. GPU fixtures verify every feature bit, count, coordinate order and zero padding, repeating with poisoned workspace. They include empty, invalid, ROI/boundary, excess-pillar and random inputs, serialization rejection and unchanged global registration. A tiny-grid/large-input case must reject insufficient legacy workspace before touching fake pointers. The host's2022 sanitizer failed to instrument this driver. A checksum-verified CUDA 12.9 checker extracted under/tmp completed with zero memory errors, as did the independent reviewer's run. No host package installation was needed. CUDACXX and explicit versioned NVCC paths resolved Docker compiler-discovery ambiguity, but actual Docker build/deployment remains unverified here.
+**Detailed explanation:** Ten CTest executables,23 launcher tests, five deployment tests, five audit tests and four diagnostic tests form the 47-count regression group. Their internal cases and repeated scenes are not additional independent samples. GPU fixtures verify every feature bit, count, coordinate order and zero padding, repeating with poisoned workspace. They include empty, invalid, ROI/boundary, excess-pillar and random inputs, serialization rejection and unchanged global registration. A tiny-grid/large-input case must reject insufficient legacy workspace before touching fake pointers. The host's2022 sanitizer failed to instrument this driver. A checksum-verified CUDA 12.9 checker extracted under/tmp completed with zero memory errors, as did the independent reviewer's run. No host package installation was needed. CUDACXX and explicit versioned NVCC paths resolved Docker compiler-discovery ambiguity, but those30November checks preceded the rebuilt Docker integration on1December described in slides29–36.
 
 **Evidence:** `config/deterministic_voxelization_verification_20261130.json`
 
@@ -228,15 +228,74 @@ The repository does not contain a verified line-by-line diary of every historica
 
 **Evidence:** `config/deterministic_voxelization_verification_20261130.json`
 
-## Slide29: What is verified, and what remains open
+## Slides29–35: delivery, coordinates and the height trial
 
-**What to say:** The implementation was pushed in commit2f8d560. Do not say that the newest Docker image has been deployed or that labels proved accuracy improvement.
+### Slide29: Separating RViz freezes from detector speed
+
+**What to say:** We found more than one cause of uneven playback. Fixing inference scheduling did not prove that the host viewer received every large cloud promptly.
+
+**Detailed explanation:** The source cloud and converted XYZI cloud have different payload sizes. The converted 131,072-point cloud alone is 2 MiB. The bag memory repair reduced prefetch to20 and used a large-cloud shared-memory profile between containers. When freezes recurred, bag memory stayed near283MiB and detections still arrived at about20Hz. A separate host subscriber saw about16Hz and long gaps. A UDP viewer profile requesting4MiB buffers improved that delivery path. These are subscriber/transport measurements and user observations, not a renderer FPS benchmark or proof of permanent stability. Preserve the distinction when answering why the issue returned.
+
+**Evidence:** `docs/PLAYBACK_MEMORY_AND_INPUT_AUDIT_20261130.md`, `docs/VIEWER_UDP_LAG_FIX_20261130.md`.
+
+### Slide30: Aligning the horizontal coordinate convention
+
+**What to say:** NVIDIA defines LiDAR-centred X-forward/Y-left/Z-up. The physical landmarks supported a provisional180-degree turn in our recording.
+
+**Detailed explanation:** A point(-3,-1,-0.6) enters the half-turn trial at(3,1,-0.6). Negating both horizontal axes is a proper rotation. Swapping them literally would reverse handedness. The model sees transformed packed rows, while the original published cloud stays unchanged. After inference, the wrapper maps box positions and yaw back to the original frame. This explains why RViz does not show the point cloud itself rotating. The user recalls a downward sensor tilt, but exact yaw/pitch/roll and metadata remain unavailable. A sign check is weaker than a measured extrinsic. The origin is the LiDAR reference, not automatically the car centre or ground.
+
+**Evidence:** `docs/NVIDIA_COMPATIBILITY_CHECKLIST_20261201.md`, `docs/GPU_PILLAR_AND_FRAME_ROTATION_20261201.md`.
+
+### Slide31: Checking which points reach the GPU features
+
+**What to say:** Repeatability and information coverage are different. The stable first32 points can still omit important lower-body points.
+
+**Detailed explanation:** Six scans in two orientations with two repeats generated24actual GPU captures. An isolated diagnostic engine exposes the same production deterministic voxel plugin. All ten feature channels, coordinates, counts and padding match the float32 CPU reference exactly. Head marks survive while marked lower/foot points do not. This confirms a specific selection outcome, not the cause of every missed detection. It does not expose every full-network intermediate tensor. Changing sampling requires its own accuracy study.
+
+**Evidence:** `config/gpu_pillar_features_20261201.json`.
+
+### Slide32: Testing the vertical input reference
+
+**What to say:** Horizontal rotation cannot directly fix Z. We tested the vertical input reference separately.
+
+**Detailed explanation:** The application uses the model's decoded centre Z. Earlier numerical controls passed the tested Vehicle anchor arithmetic. Nearby lower-envelope plane estimates suggested a surface roughly0.84–0.96m below the origin with about5degrees tilt, but these estimates do not establish true mounting height or gravity. We tested offsets-0.5,0,+0.5,+1.0m on15frozen scans with two repeats each. For+1m, input Z increases by1 and predicted centre Z decreases by1 on the way back. This changes network predictions and range/voxel membership. It is not the same as lowering already computed boxes. NVIDIA does not document this trial value as a required offset.
+
+**Evidence:** `docs/BOX_HEIGHT_ALIGNMENT_STUDY_20261201.md`, `config/box_height_alignment_20261201.json`.
+
+### Slide33: Height alignment improves with an accuracy tradeoff
+
+**What to say:** The geometric result is useful, but false positives prevent calling the detection problem solved.
+
+**Detailed explanation:** Supported vehicle median absolute ground gap changes0.479→0.080m. The baseline has16supported boxes and the trial21, so this is not a paired comparison of the same true objects. Nearby ground support and range limits restrict its scope. The labeled cross-check uses32previously frozen Dur360 frames, canonical dataset axes and two repeats per offset, adding128inferences. At gate0.3 on16test frames, Vehicle3D matches rise0→4/60 but false positives rise39→58. Precision is4/62=6.45%, recall4/60=6.67%. Pedestrian matches remain0/6. These test frames were already inspected in earlier studies, so there is no fresh recording-disjoint acceptance. The marked person remains below0.3, with a nearby trial candidate around0.256.
+
+**Evidence:** `config/box_height_alignment_20261201.json`.
+
+### Slide34: The original cloud stays fixed during the trial
+
+**What to say:** The same cloud is shown on both sides. The predicted boxes change when the input reference changes.
+
+**Detailed explanation:** The figure compares raw01scan0 and ouster1scan1403 at offsets0 and+1m. Boxes are already transformed back. XZ projection collapses Y, and the plot limits points/boxes to a neighbourhood aroundY=0. Apparent overlap in this projection is insufficient to identify a true object. The image is evidence of sensitivity and geometry, not an accepted detection image. It has not been rerun at1.05m.
+
+**Evidence:** `docs/figures/2026-12-01/input-z-alignment-comparison.png`.
+
+### Slide35: The live input Z shift is now+1.05m
+
+**What to say:** We manually tuned the live value after the measured experiment. The current setting is1.05m, while the quantitative results belong to1.0m.
+
+**Detailed explanation:** The user requested1.1then1.05m. ROS accepted both updates and a query confirmed1.05. Example at the current setting: original Z=-0.9 becomes+0.15 at model input. A predicted centre+0.8 becomes-0.25 when published. No new accuracy, geometry or sustained performance result has been established at1.05m. The code default remains0.0, and a dynamic ROS override does not persist across restart. Use `PP_INPUT_Z_OFFSET_M=1.05` explicitly at startup. Existing detached startup evidence retains the original1.0trial argument. The runtime snapshots height and rotation together under a mutex and commits only after a successful parameter transaction. Native and rebuilt Docker18frame integrations and11packaged tests passed at the tested values. A separate reviewer caught integer ROS typing and a rollback-test gap, both corrected. A12second live1.0sample produced241successful reports at20.02Hz, median10.15ms. Do not assign those figures to1.05m.
+
+**Evidence:** `docs/BOX_HEIGHT_ALIGNMENT_STUDY_20261201.md`, `config/box_height_alignment_20261201.json`.
+
+
+## Slide36: What is verified, and what remains open
+
+**What to say:** Docker has now been rebuilt and restarted. Integration checks passed, but the latest manual1.05m setting still needs a new accuracy evaluation.
 
 **Detailed explanation:** A Git push publishes source; it does not replace a running container. Rebuild the image, deliberately stop the old player/detector and restart with the selected backend and processing mode. The tested compatible cached engine can be reused, but the source/image/backend fingerprint must accompany its hash. Compare model and input coordinate frames, ground alignment and intensity semantics next. Freeze representative recording-disjoint labels before selecting thresholds or retraining. The exact person case, vehicle false positives and 3D placement remain unresolved. V2X messaging requires a declared frame, timestamp/age policy, supported class mapping and receiver contract; it has not been implemented by the voxelization fix. Sustained latency, system-level race/memory behavior and cross-hardware numerical behavior also remain unaccepted.
 
 **Evidence:** `docs/CURRENT_STATUS_AND_RESULTS.md`; `docs/DETERMINISTIC_VOXELIZATION_FIX_20261130.md`
 
-## Slide30: How I would explain the contribution
+## Slide37: How I would explain the contribution
 
 **What to say:** Close with the research distinction: operational correctness is a necessary foundation for valid accuracy experiments. Avoid saying that91boxevents mean91correct or unique objects.
 
@@ -312,7 +371,7 @@ The table covers the documented changes responsible for the current pipeline. Hi
 
 **How independent was verification?** A separate model reviewed the code, reran tests/GPU fixtures/memory checking, produced its own90sample inferences and replayed all 2,783 scans in a fresh ROS domain/process set. It independently recomputed saved identities and payload comparisons. This is engineering verification, not new independent scene data.
 
-**Is the newest Docker deployment verified?** No. Source/default behavior and nativeRelease validation are established. Rebuild and restart are still required; privileged Docker execution was unavailable in the test environment.
+**Is the newest Docker deployment verified?** The1December image was rebuilt, its11packaged tests passed, and both native/Docker18frame integration reports passed. A12second live1.0m sample measured about20Hz. These checks do not prove sustained rendering, accuracy or the later1.05m setting.
 
 **What remains?** Verify frame/gravity/ground/intensity conventions, independently annotate primary scenes, evaluate recording-disjoint accuracy, compare/fine-tune suitable models, validate export parity and deployed latency. V2X needs its own message/frame/age contract and integration work.
 
@@ -358,4 +417,4 @@ The original three supplied screenshots are preserved. The first two have unveri
 
 ## What this presentation edit changed
 
-The supplied preamble/style is preserved. Original slides1–7 remain the historical opening, with one outdated worker statement in hidden notes corrected. The old final future-work slide is replaced by the documented developments through30November. Original external images are copied beside main.tex for portable compilation. Added slides carry source locators and hidden presenter notes. This companion guide supplies the details deliberately omitted from audience slides. Original pasted source is retained separately as original_supplied.tex. No application source, model, engine or experiment data was changed for this authoring task.
+The supplied preamble/style is preserved. Original slides1–7 remain the historical opening, with one outdated worker statement in hidden notes corrected. The old final future-work slide is replaced by the documented developments through1December. Original external images are copied beside main.tex for portable compilation. Added slides carry source locators and hidden presenter notes. This companion guide supplies the details deliberately omitted from audience slides. Original pasted source is retained separately as original_supplied.tex. No application source, model, engine or experiment data was changed for this authoring task.

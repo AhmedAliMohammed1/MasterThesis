@@ -1,6 +1,6 @@
 # Project status and measured results
 
-**Later 1 December update:** [Input-height trial and floating-box investigation](BOX_HEIGHT_ALIGNMENT_STUDY_20261201.md). Optional `input_z_offset_m` defaults to 0.0. A live +1.0 m trial improves measured ground alignment, but changes detections and increases vehicle false positives on the labeled cross-check; calibration and accuracy remain unresolved.
+**Later 1 December update:** [Input-height trial and floating-box investigation](BOX_HEIGHT_ALIGNMENT_STUDY_20261201.md). Optional `input_z_offset_m` defaults to 0.0. The measured +1.0 m trial improved ground alignment but increased vehicle false positives. The current live setting is **+1.05 m**, selected by manual tuning without a fresh accuracy evaluation. Calibration and accuracy remain unresolved.
 
 **1 December update:** [GPU pillar audit and optional frame rotation](GPU_PILLAR_AND_FRAME_ROTATION_20261201.md). Actual isolated GPU features match the reference; lower/foot point omission remains. `PP_INPUT_FRAME_ROTATION=yaw_180` enables a provisional horizontal half-turn, with boxes mapped back to the original cloud frame. Default: `none`; no Z shift or accepted accuracy gain.
 
