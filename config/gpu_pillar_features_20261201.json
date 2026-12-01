@@ -1,0 +1,522 @@
+{
+  "passed": true,
+  "scope": "Actual GPU output from isolated diagnostic engine using production runtime-local deterministic voxel plugin and its contract. Not live full-engine capture or accuracy evaluation.",
+  "features_checked": "All ten features for every active pillar including padded point slots; exact float32 bits",
+  "repeats": 2,
+  "jobs": [
+    {
+      "id": "000000",
+      "bag": "raw01",
+      "source_index": 0,
+      "variant": "baseline",
+      "input": "/media/ae/New Volume/MasterThesis/.recovery/verification/coordinate-coverage-20261130/rotation-180/inputs/000000.bin",
+      "input_sha256": "f539cde5060b5f7d49948f291809bbef8e2e3b132938c6dff153aae9444a74a8",
+      "rotation_z_degrees": 0,
+      "pillars": 3014,
+      "selected_points": 37671,
+      "feature_bit_mismatches_per_repeat": [
+        0,
+        0
+      ],
+      "coordinate_arrays_equal_per_repeat": [
+        true,
+        true
+      ],
+      "repeat_outputs_identical": true,
+      "captured_sha256": {
+        "0-features": "cb5ca9b7a8d4b3768083f24e7dd97ce6f13c2952f80dcdc43368ff0735f4ed36",
+        "0-coords": "8f8453671801e2c7ffd3124cbf8b6f33fed5d3fa80fc2503126b2ff2153aeb34",
+        "0-pillar_count": "01e2618968c0a5ae89ff21332480ff90a7acf73b39d6f5a09bd32e9833b0b674",
+        "1-features": "cb5ca9b7a8d4b3768083f24e7dd97ce6f13c2952f80dcdc43368ff0735f4ed36",
+        "1-coords": "8f8453671801e2c7ffd3124cbf8b6f33fed5d3fa80fc2503126b2ff2153aeb34",
+        "1-pillar_count": "01e2618968c0a5ae89ff21332480ff90a7acf73b39d6f5a09bd32e9833b0b674"
+      },
+      "marked_points": [],
+      "passed": true
+    },
+    {
+      "id": "000001",
+      "bag": "raw01",
+      "source_index": 0,
+      "variant": "shifted",
+      "input": "/media/ae/New Volume/MasterThesis/.recovery/verification/coordinate-coverage-20261130/rotation-180/inputs/000001.bin",
+      "input_sha256": "d12a169cf9abcdac409ec62a1cd954e0240dc129d97ac1cfe2511898ac53c18b",
+      "rotation_z_degrees": 180,
+      "pillars": 3014,
+      "selected_points": 37671,
+      "feature_bit_mismatches_per_repeat": [
+        0,
+        0
+      ],
+      "coordinate_arrays_equal_per_repeat": [
+        true,
+        true
+      ],
+      "repeat_outputs_identical": true,
+      "captured_sha256": {
+        "0-features": "95c96f293d95fdbdc4a9b7533302bc25d7dcda7ce6c85974472cb694071e6010",
+        "0-coords": "4fbe5333cdcc2c18f511bb2650147ee9471f54ecc8093f828450de82d4103a85",
+        "0-pillar_count": "01e2618968c0a5ae89ff21332480ff90a7acf73b39d6f5a09bd32e9833b0b674",
+        "1-features": "95c96f293d95fdbdc4a9b7533302bc25d7dcda7ce6c85974472cb694071e6010",
+        "1-coords": "4fbe5333cdcc2c18f511bb2650147ee9471f54ecc8093f828450de82d4103a85",
+        "1-pillar_count": "01e2618968c0a5ae89ff21332480ff90a7acf73b39d6f5a09bd32e9833b0b674"
+      },
+      "marked_points": [],
+      "passed": true
+    },
+    {
+      "id": "000002",
+      "bag": "raw01",
+      "source_index": 1987,
+      "variant": "baseline",
+      "input": "/media/ae/New Volume/MasterThesis/.recovery/verification/coordinate-coverage-20261130/rotation-180/inputs/000010.bin",
+      "input_sha256": "c9e76f503a05ab7e580ff2bd56ad39571810e339fcf6df96d89ce7c60dcd6265",
+      "rotation_z_degrees": 0,
+      "pillars": 2892,
+      "selected_points": 35847,
+      "feature_bit_mismatches_per_repeat": [
+        0,
+        0
+      ],
+      "coordinate_arrays_equal_per_repeat": [
+        true,
+        true
+      ],
+      "repeat_outputs_identical": true,
+      "captured_sha256": {
+        "0-features": "0c54acff7075df7abf71c3d181be92202f9d11f10c81ad273e7ace98f825a631",
+        "0-coords": "cc7e6a8302e3ef5a052f1925ba8b42fe123e699650fa5bac2d803e87dc1816d2",
+        "0-pillar_count": "085b68ab7ee0701aab716b0f2b05074cb6d2c4f22020dec649f35bc240960364",
+        "1-features": "0c54acff7075df7abf71c3d181be92202f9d11f10c81ad273e7ace98f825a631",
+        "1-coords": "cc7e6a8302e3ef5a052f1925ba8b42fe123e699650fa5bac2d803e87dc1816d2",
+        "1-pillar_count": "085b68ab7ee0701aab716b0f2b05074cb6d2c4f22020dec649f35bc240960364"
+      },
+      "marked_points": [],
+      "passed": true
+    },
+    {
+      "id": "000003",
+      "bag": "raw01",
+      "source_index": 1987,
+      "variant": "shifted",
+      "input": "/media/ae/New Volume/MasterThesis/.recovery/verification/coordinate-coverage-20261130/rotation-180/inputs/000011.bin",
+      "input_sha256": "69a9d0df4d79fdf30bd845ef2cb64263b3e7a976cf83500834c8b45bb708b137",
+      "rotation_z_degrees": 180,
+      "pillars": 2892,
+      "selected_points": 35847,
+      "feature_bit_mismatches_per_repeat": [
+        0,
+        0
+      ],
+      "coordinate_arrays_equal_per_repeat": [
+        true,
+        true
+      ],
+      "repeat_outputs_identical": true,
+      "captured_sha256": {
+        "0-features": "0ff76fda56f147a0d1f8bd566276edc5861ca4e77af6d4d2ec8b9e72e54f0d8c",
+        "0-coords": "929d598a57f7e2a5767b37deb7210ee514273db5378a2b8ea14a5ac703b44a18",
+        "0-pillar_count": "085b68ab7ee0701aab716b0f2b05074cb6d2c4f22020dec649f35bc240960364",
+        "1-features": "0ff76fda56f147a0d1f8bd566276edc5861ca4e77af6d4d2ec8b9e72e54f0d8c",
+        "1-coords": "929d598a57f7e2a5767b37deb7210ee514273db5378a2b8ea14a5ac703b44a18",
+        "1-pillar_count": "085b68ab7ee0701aab716b0f2b05074cb6d2c4f22020dec649f35bc240960364"
+      },
+      "marked_points": [],
+      "passed": true
+    },
+    {
+      "id": "000004",
+      "bag": "ouster1",
+      "source_index": 1138,
+      "variant": "baseline",
+      "input": "/media/ae/New Volume/MasterThesis/.recovery/verification/coordinate-coverage-20261130/marked-rotation-180/inputs/000000.bin",
+      "input_sha256": "06e16f3e5599887746afe01c38bc5343a091c8e3c454ef0e20757926a57cad25",
+      "rotation_z_degrees": 0,
+      "pillars": 3018,
+      "selected_points": 37545,
+      "feature_bit_mismatches_per_repeat": [
+        0,
+        0
+      ],
+      "coordinate_arrays_equal_per_repeat": [
+        true,
+        true
+      ],
+      "repeat_outputs_identical": true,
+      "captured_sha256": {
+        "0-features": "9e98f7345b9e59a0c3d61b721a9537cc9ba1c03a847bcad91ebec7b88b0536a2",
+        "0-coords": "c2aaf9d7f73fbb00634ca95bb32ee35cdcb216ca8fc7c98cee55627c205ba1ee",
+        "0-pillar_count": "edcb65c0580ebaccc2a8d105cdcf808ca93379431d1131e40ec98f9a5ae001ce",
+        "1-features": "9e98f7345b9e59a0c3d61b721a9537cc9ba1c03a847bcad91ebec7b88b0536a2",
+        "1-coords": "c2aaf9d7f73fbb00634ca95bb32ee35cdcb216ca8fc7c98cee55627c205ba1ee",
+        "1-pillar_count": "edcb65c0580ebaccc2a8d105cdcf808ca93379431d1131e40ec98f9a5ae001ce"
+      },
+      "marked_points": [
+        {
+          "name": "feet_other_position",
+          "original_xyz": [
+            -4.276792526245117,
+            0.92987060546875,
+            -1.1584758758544922
+          ],
+          "transformed_xyz": [
+            -4.276792526245117,
+            0.92987060546875,
+            -1.1584758758544922
+          ],
+          "present_in_actual_gpu_features": false
+        }
+      ],
+      "passed": true
+    },
+    {
+      "id": "000005",
+      "bag": "ouster1",
+      "source_index": 1138,
+      "variant": "shifted",
+      "input": "/media/ae/New Volume/MasterThesis/.recovery/verification/coordinate-coverage-20261130/marked-rotation-180/inputs/000001.bin",
+      "input_sha256": "bf4967766b04e8208c047fb0b6ef4aeffdeec32745ea0106d8f2f4e542c53465",
+      "rotation_z_degrees": 180,
+      "pillars": 3018,
+      "selected_points": 37544,
+      "feature_bit_mismatches_per_repeat": [
+        0,
+        0
+      ],
+      "coordinate_arrays_equal_per_repeat": [
+        true,
+        true
+      ],
+      "repeat_outputs_identical": true,
+      "captured_sha256": {
+        "0-features": "88d401ab3bba149172cc1b6f04fa9ce139c2f16a0ca344266b015e81b30af06d",
+        "0-coords": "e59ce8740db7ce174e4d34eea5d429b10a898a229d1398a2c77c10c734260143",
+        "0-pillar_count": "edcb65c0580ebaccc2a8d105cdcf808ca93379431d1131e40ec98f9a5ae001ce",
+        "1-features": "88d401ab3bba149172cc1b6f04fa9ce139c2f16a0ca344266b015e81b30af06d",
+        "1-coords": "e59ce8740db7ce174e4d34eea5d429b10a898a229d1398a2c77c10c734260143",
+        "1-pillar_count": "edcb65c0580ebaccc2a8d105cdcf808ca93379431d1131e40ec98f9a5ae001ce"
+      },
+      "marked_points": [
+        {
+          "name": "feet_other_position",
+          "original_xyz": [
+            -4.276792526245117,
+            0.92987060546875,
+            -1.1584758758544922
+          ],
+          "transformed_xyz": [
+            4.276792526245117,
+            -0.92987060546875,
+            -1.1584758758544922
+          ],
+          "present_in_actual_gpu_features": false
+        }
+      ],
+      "passed": true
+    },
+    {
+      "id": "000006",
+      "bag": "ouster1",
+      "source_index": 1286,
+      "variant": "baseline",
+      "input": "/media/ae/New Volume/MasterThesis/.recovery/verification/coordinate-coverage-20261130/marked-rotation-180/inputs/000002.bin",
+      "input_sha256": "6316164b9b1453eec542c01cc78c32fbb700411533c5d1e31c414dad7d0587d1",
+      "rotation_z_degrees": 0,
+      "pillars": 2904,
+      "selected_points": 36174,
+      "feature_bit_mismatches_per_repeat": [
+        0,
+        0
+      ],
+      "coordinate_arrays_equal_per_repeat": [
+        true,
+        true
+      ],
+      "repeat_outputs_identical": true,
+      "captured_sha256": {
+        "0-features": "06b5079a4f91ac32486b388301c246a46314dfb3faa996843e16f53d682850b9",
+        "0-coords": "e8a7efa08680f8f0bb1986f5e0d0f80206d3abb175c9bd49f3405cd8680de90a",
+        "0-pillar_count": "955aad28b2eff49805a418fb9e091f758e03344028575fd9bd17853f22a44577",
+        "1-features": "06b5079a4f91ac32486b388301c246a46314dfb3faa996843e16f53d682850b9",
+        "1-coords": "e8a7efa08680f8f0bb1986f5e0d0f80206d3abb175c9bd49f3405cd8680de90a",
+        "1-pillar_count": "955aad28b2eff49805a418fb9e091f758e03344028575fd9bd17853f22a44577"
+      },
+      "marked_points": [
+        {
+          "name": "head_original",
+          "original_xyz": [
+            -2.6842617988586426,
+            -1.0541019439697266,
+            0.4505139887332916
+          ],
+          "transformed_xyz": [
+            -2.6842617988586426,
+            -1.0541019439697266,
+            0.4505139887332916
+          ],
+          "present_in_actual_gpu_features": true
+        }
+      ],
+      "passed": true
+    },
+    {
+      "id": "000007",
+      "bag": "ouster1",
+      "source_index": 1286,
+      "variant": "shifted",
+      "input": "/media/ae/New Volume/MasterThesis/.recovery/verification/coordinate-coverage-20261130/marked-rotation-180/inputs/000003.bin",
+      "input_sha256": "9e9a9d2e3b1c97a3330f0674c8a2d1bc0ad39535195022e2026ea809835f4947",
+      "rotation_z_degrees": 180,
+      "pillars": 2904,
+      "selected_points": 36174,
+      "feature_bit_mismatches_per_repeat": [
+        0,
+        0
+      ],
+      "coordinate_arrays_equal_per_repeat": [
+        true,
+        true
+      ],
+      "repeat_outputs_identical": true,
+      "captured_sha256": {
+        "0-features": "b5dfc5040707ec7fca7d7c79a23a227c151f6df030b36fad50b07a710f20d9f0",
+        "0-coords": "352518add249140a58ae5a16f4d10b336f3655d541c96f9d35a7a51f387eaeac",
+        "0-pillar_count": "955aad28b2eff49805a418fb9e091f758e03344028575fd9bd17853f22a44577",
+        "1-features": "b5dfc5040707ec7fca7d7c79a23a227c151f6df030b36fad50b07a710f20d9f0",
+        "1-coords": "352518add249140a58ae5a16f4d10b336f3655d541c96f9d35a7a51f387eaeac",
+        "1-pillar_count": "955aad28b2eff49805a418fb9e091f758e03344028575fd9bd17853f22a44577"
+      },
+      "marked_points": [
+        {
+          "name": "head_original",
+          "original_xyz": [
+            -2.6842617988586426,
+            -1.0541019439697266,
+            0.4505139887332916
+          ],
+          "transformed_xyz": [
+            2.6842617988586426,
+            1.0541019439697266,
+            0.4505139887332916
+          ],
+          "present_in_actual_gpu_features": true
+        }
+      ],
+      "passed": true
+    },
+    {
+      "id": "000008",
+      "bag": "ouster1",
+      "source_index": 1393,
+      "variant": "baseline",
+      "input": "/media/ae/New Volume/MasterThesis/.recovery/verification/coordinate-coverage-20261130/marked-rotation-180/inputs/000004.bin",
+      "input_sha256": "e432778fdd0164a7be1b610641879cfefc6ea13df09ec636ca6ea05a6f8eafd6",
+      "rotation_z_degrees": 0,
+      "pillars": 2995,
+      "selected_points": 37185,
+      "feature_bit_mismatches_per_repeat": [
+        0,
+        0
+      ],
+      "coordinate_arrays_equal_per_repeat": [
+        true,
+        true
+      ],
+      "repeat_outputs_identical": true,
+      "captured_sha256": {
+        "0-features": "c9afbfa6635c06f1522a836cc86e3077abebf766690b9d3f5f580adfe5c80ac2",
+        "0-coords": "18be2db1261b3802113a3e6f8bdb80d3d527909beab2ba0ff5dcb43253a8739c",
+        "0-pillar_count": "2877a4a837d5f2cfe6b0a759941260710bbdfcbfd68a03417621e1e953da407b",
+        "1-features": "c9afbfa6635c06f1522a836cc86e3077abebf766690b9d3f5f580adfe5c80ac2",
+        "1-coords": "18be2db1261b3802113a3e6f8bdb80d3d527909beab2ba0ff5dcb43253a8739c",
+        "1-pillar_count": "2877a4a837d5f2cfe6b0a759941260710bbdfcbfd68a03417621e1e953da407b"
+      },
+      "marked_points": [
+        {
+          "name": "feet_other_position",
+          "original_xyz": [
+            -4.276792526245117,
+            0.92987060546875,
+            -1.1584758758544922
+          ],
+          "transformed_xyz": [
+            -4.276792526245117,
+            0.92987060546875,
+            -1.1584758758544922
+          ],
+          "present_in_actual_gpu_features": false
+        }
+      ],
+      "passed": true
+    },
+    {
+      "id": "000009",
+      "bag": "ouster1",
+      "source_index": 1393,
+      "variant": "shifted",
+      "input": "/media/ae/New Volume/MasterThesis/.recovery/verification/coordinate-coverage-20261130/marked-rotation-180/inputs/000005.bin",
+      "input_sha256": "bddc8425e6367c847c5de1f0208729b661ac127de84059bf7b0b6322e0ddca28",
+      "rotation_z_degrees": 180,
+      "pillars": 2995,
+      "selected_points": 37185,
+      "feature_bit_mismatches_per_repeat": [
+        0,
+        0
+      ],
+      "coordinate_arrays_equal_per_repeat": [
+        true,
+        true
+      ],
+      "repeat_outputs_identical": true,
+      "captured_sha256": {
+        "0-features": "ed4637f445e4b05bf7af2fd014cfa4975e6a899b840cb0e52076a8a4368e94f9",
+        "0-coords": "1c188e5a20d68eb386cca9b16d9c33e02837bc7c0857cba20e35edc0b87826b3",
+        "0-pillar_count": "2877a4a837d5f2cfe6b0a759941260710bbdfcbfd68a03417621e1e953da407b",
+        "1-features": "ed4637f445e4b05bf7af2fd014cfa4975e6a899b840cb0e52076a8a4368e94f9",
+        "1-coords": "1c188e5a20d68eb386cca9b16d9c33e02837bc7c0857cba20e35edc0b87826b3",
+        "1-pillar_count": "2877a4a837d5f2cfe6b0a759941260710bbdfcbfd68a03417621e1e953da407b"
+      },
+      "marked_points": [
+        {
+          "name": "feet_other_position",
+          "original_xyz": [
+            -4.276792526245117,
+            0.92987060546875,
+            -1.1584758758544922
+          ],
+          "transformed_xyz": [
+            4.276792526245117,
+            -0.92987060546875,
+            -1.1584758758544922
+          ],
+          "present_in_actual_gpu_features": false
+        }
+      ],
+      "passed": true
+    },
+    {
+      "id": "000010",
+      "bag": "ouster1",
+      "source_index": 1403,
+      "variant": "baseline",
+      "input": "/media/ae/New Volume/MasterThesis/.recovery/verification/coordinate-coverage-20261130/marked-rotation-180/inputs/000006.bin",
+      "input_sha256": "4407fce47d7c7004d00271d2a94ad7f7916248337e00e7e881af3e2a5a4fbfff",
+      "rotation_z_degrees": 0,
+      "pillars": 2975,
+      "selected_points": 36890,
+      "feature_bit_mismatches_per_repeat": [
+        0,
+        0
+      ],
+      "coordinate_arrays_equal_per_repeat": [
+        true,
+        true
+      ],
+      "repeat_outputs_identical": true,
+      "captured_sha256": {
+        "0-features": "86bcdf17c087366fcd32c217c8409182d0c80fde7eff83981d659acb751007c0",
+        "0-coords": "f7bcdaa8c78c6017c502cd8c2b64cea17f8a352edf38676cf984c2c888861d43",
+        "0-pillar_count": "cabafadf6863f4a329167a48c153284524d7b5f7761083c3b7bf67effa59f42e",
+        "1-features": "86bcdf17c087366fcd32c217c8409182d0c80fde7eff83981d659acb751007c0",
+        "1-coords": "f7bcdaa8c78c6017c502cd8c2b64cea17f8a352edf38676cf984c2c888861d43",
+        "1-pillar_count": "cabafadf6863f4a329167a48c153284524d7b5f7761083c3b7bf67effa59f42e"
+      },
+      "marked_points": [
+        {
+          "name": "head_partial",
+          "original_xyz": [
+            -2.572887897491455,
+            0.28831589221954346,
+            0.37342631816864014
+          ],
+          "transformed_xyz": [
+            -2.572887897491455,
+            0.28831589221954346,
+            0.37342631816864014
+          ],
+          "present_in_actual_gpu_features": true
+        },
+        {
+          "name": "lower_partial",
+          "original_xyz": [
+            -2.742640495300293,
+            0.64955735206604,
+            -0.8817899227142334
+          ],
+          "transformed_xyz": [
+            -2.742640495300293,
+            0.64955735206604,
+            -0.8817899227142334
+          ],
+          "present_in_actual_gpu_features": false
+        }
+      ],
+      "passed": true
+    },
+    {
+      "id": "000011",
+      "bag": "ouster1",
+      "source_index": 1403,
+      "variant": "shifted",
+      "input": "/media/ae/New Volume/MasterThesis/.recovery/verification/coordinate-coverage-20261130/marked-rotation-180/inputs/000007.bin",
+      "input_sha256": "26e96f2b603eb9bc464b263dedb4831c486480b5fb752cd419aff1a049683c30",
+      "rotation_z_degrees": 180,
+      "pillars": 2975,
+      "selected_points": 36891,
+      "feature_bit_mismatches_per_repeat": [
+        0,
+        0
+      ],
+      "coordinate_arrays_equal_per_repeat": [
+        true,
+        true
+      ],
+      "repeat_outputs_identical": true,
+      "captured_sha256": {
+        "0-features": "c4b728a4876247733474789d9bd61285dd07ffcd3dfd2bfd9d9960106281cfa3",
+        "0-coords": "69e9a62185ac7a54c21231a52d74b0bea0363f5f0d19ee2c77ebbe9d1ac4eb0d",
+        "0-pillar_count": "cabafadf6863f4a329167a48c153284524d7b5f7761083c3b7bf67effa59f42e",
+        "1-features": "c4b728a4876247733474789d9bd61285dd07ffcd3dfd2bfd9d9960106281cfa3",
+        "1-coords": "69e9a62185ac7a54c21231a52d74b0bea0363f5f0d19ee2c77ebbe9d1ac4eb0d",
+        "1-pillar_count": "cabafadf6863f4a329167a48c153284524d7b5f7761083c3b7bf67effa59f42e"
+      },
+      "marked_points": [
+        {
+          "name": "head_partial",
+          "original_xyz": [
+            -2.572887897491455,
+            0.28831589221954346,
+            0.37342631816864014
+          ],
+          "transformed_xyz": [
+            2.572887897491455,
+            -0.28831589221954346,
+            0.37342631816864014
+          ],
+          "present_in_actual_gpu_features": true
+        },
+        {
+          "name": "lower_partial",
+          "original_xyz": [
+            -2.742640495300293,
+            0.64955735206604,
+            -0.8817899227142334
+          ],
+          "transformed_xyz": [
+            2.742640495300293,
+            -0.64955735206604,
+            -0.8817899227142334
+          ],
+          "present_in_actual_gpu_features": false
+        }
+      ],
+      "passed": true
+    }
+  ],
+  "source_sha256": {
+    "/media/ae/New Volume/MasterThesis/src/deterministic_voxel.cpp": "883ad3e5b97a236baebc3638e47449a0ed2b629c792a464284e2755b3bf260d1",
+    "/media/ae/New Volume/MasterThesis/src/deterministic_voxel.cu": "bea94642385834e1f540c451f5238de3bd766aa0bc7aaf98a5bb1975248c070a",
+    "/media/ae/New Volume/MasterThesis/tools/voxel_repeatability_probe.cpp": "e893fcd022c18765232ae14f6211ac8217df9fa4d8ea3d7361fd721ca459bc82",
+    "/media/ae/New Volume/MasterThesis/tools/check_gpu_pillar_features.py": "057596a782de7a8121be8dfa04adf2967ca3fc32b5dfefc31b2720b61723fac9"
+  }
+}

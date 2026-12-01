@@ -57,6 +57,15 @@ elif a[0] not in ('info','run'):sys.exit('Unexpected mutation')
         self.capture.unlink(missing_ok=True)
         return result, calls
 
+    def test_input_frame_rotation(self):
+        for mode in ('none','yaw_180'):
+            result,calls=self.run_deploy(PP_INPUT_FRAME_ROTATION=mode,PP_BUILD_ONLY='0')
+            self.assertEqual(result.returncode,0,result.stderr)
+            self.assertIn('PP_INPUT_FRAME_ROTATION='+mode,next(c for c in calls if c[0]=='run'))
+        result,calls=self.run_deploy(PP_INPUT_FRAME_ROTATION='swap_xy')
+        self.assertEqual(result.returncode,2)
+        self.assertEqual(calls,[])
+
     def test_reuses_image_for_unchanged_code_and_documentation_edits(self):
         result, calls = self.run_deploy()
         self.assertEqual(result.returncode, 0, result.stderr)

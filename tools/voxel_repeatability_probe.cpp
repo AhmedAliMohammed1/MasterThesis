@@ -1,5 +1,6 @@
 // Diagnostic-only network exposing the installed NVIDIA voxel plugin outputs.
 // Matches config/model_contract.json; never replaces the production engine.
+#include "pp_infer/deterministic_voxel.hpp"
 #include <NvInfer.h>
 #include <NvInferPlugin.h>
 #include <cuda_runtime_api.h>
@@ -29,7 +30,9 @@ void write(const fs::path& path, const void* data, std::size_t size) {
   out.close(); require(bool(out), "Output write failed");
 }
 int main(int argc, char** argv) { try {
-  require(argc == 4, "Usage: voxel_probe JOBS_TSV NEW_OUTPUT_DIRECTORY REPEATS");
+  require(argc == 4 || argc == 5, "Usage: voxel_probe JOBS_TSV NEW_OUTPUT_DIRECTORY REPEATS [deterministic|nvidia]");
+  const std::string mode = argc == 5 ? argv[4] : "nvidia";
+  require(mode == "deterministic" || mode == "nvidia", "Invalid voxelization mode");
   const int repeats = std::stoi(argv[3]); require(repeats >= 2 && repeats <= 20, "Invalid repeat count");
   require(!fs::exists(argv[2]), "Output directory must be new");
   fs::create_directories(argv[2]);
@@ -64,9 +67,14 @@ int main(int argc, char** argv) { try {
   std::unique_ptr<IHostMemory> plan(builder->buildSerializedNetwork(*network, *config));
   require(bool(plan), "Diagnostic engine build failed");
   write(fs::path(argv[2]) / "voxel.engine", plan->data(), plan->size());
+  std::unique_ptr<pp_infer::DeterministicVoxelRegistration> registration;
   std::unique_ptr<IRuntime> runtime(createInferRuntime(log));
+  require(bool(runtime), "Runtime creation failed");
+  if (mode == "deterministic") registration = std::make_unique<pp_infer::DeterministicVoxelRegistration>(*runtime);
   std::unique_ptr<ICudaEngine> engine(runtime->deserializeCudaEngine(plan->data(), plan->size()));
   require(bool(engine), "Deserialize failed");
+  if (registration) require(registration->deserializations() == 1, "Require exactly one deterministic replacement");
+  std::cout << "mode=" << mode << " production_runtime_local_replacements=" << (registration ? registration->deserializations() : 0) << std::endl;
   std::unique_ptr<IExecutionContext> context(engine->createExecutionContext()); require(bool(context), "Context failed");
   std::array<const char*, 5> names{"points", "num_points", "features", "coords", "pillar_count"};
   const std::array<std::size_t, 5> sizes{204800 * 16, 4, 10000 * 32 * 10 * 4, 10000 * 4 * 4, 4};

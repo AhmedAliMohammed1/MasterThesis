@@ -393,9 +393,9 @@
       "evidence_level": "framework_convention",
       "reference": "X forward, Y left, Z up; yaw CCW around Z",
       "status": "provisional",
-      "current_value": "Front/front-left clicks support roughly 180-degree XY reversal. User recalls a small downward mounting tilt; exact yaw/pitch/roll remain uncalibrated.",
+      "current_value": "Front/front-left clicks support roughly 180-degree XY reversal. User recalls a small downward mounting tilt; exact yaw/pitch/roll remain uncalibrated. Optional yaw_180 runtime trial implemented and deployed 2026-12-01; boxes mapped back to original frame. This does not close calibration.",
       "source": "tao52",
-      "next_action": "Identify how XYZ was generated: sensor-native frame or an already levelled vehicle/world frame; obtain metadata or measured angle before applying a correction"
+      "next_action": "Obtain upstream driver transform and measured extrinsic; optional half-turn is a provisional trial, not calibration acceptance."
     },
     {
       "id": "S1",
@@ -480,7 +480,7 @@
       "evidence_level": "exact_export",
       "reference": "10000 pillars,32 points/pillar; original training selection parity unknown",
       "status": "needs_evaluation",
-      "current_value": "Deterministic first32 is stable but omits marked lower-body points",
+      "current_value": "Deterministic first32 is stable but omits marked lower-body points; actual isolated production-plugin GPU captures match all ten reference features exactly for six scans in two orientations (24 captures). Lower/foot omissions persist under half-turn.",
       "source": "local-onnx",
       "next_action": "Need labeled, coverage-aware comparison; do not infer retraining policy from shape"
     },

@@ -1,5 +1,7 @@
 # Start the project and replay Ouster data
 
+**1 December update:** [GPU pillar audit and optional frame rotation](GPU_PILLAR_AND_FRAME_ROTATION_20261201.md). Actual isolated GPU features match the reference; lower/foot point omission remains. `PP_INPUT_FRAME_ROTATION=yaw_180` enables a provisional horizontal half-turn, with boxes mapped back to the original cloud frame. Default: `none`; no Z shift or accepted accuracy gain.
+
 Reviewed 30 November 2026. This guide starts with a working host NVIDIA driver, Docker and NVIDIA Container Toolkit. For a live sensor, its ROS driver must already work. Run commands from the project root. The current checkout is `/media/ae/New Volume/MasterThesis`; quote that path because it contains a space.
 
 **Current research choice:** use reflectivity/255 for development. It gave better vehicle localization from above than signal/65,535 on the annotated diagnostic subset, but both had zero qualifying 3D matches. [Results and proposal](OUSTER_CHANNEL_DECISION.md).

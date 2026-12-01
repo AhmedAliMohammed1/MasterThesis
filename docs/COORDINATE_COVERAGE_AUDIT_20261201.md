@@ -1,5 +1,7 @@
 # Coordinate and point-coverage audit — 1 December 2026
 
+**1 December update:** [GPU pillar audit and optional frame rotation](GPU_PILLAR_AND_FRAME_ROTATION_20261201.md). Actual isolated GPU features match the reference; lower/foot point omission remains. `PP_INPUT_FRAME_ROTATION=yaw_180` enables a provisional horizontal half-turn, with boxes mapped back to the original cloud frame. Default: `none`; no Z shift or accepted accuracy gain.
+
 Started 30 November; completed 1 December. This audit checks coordinate conventions and which recorded geometry survives the current preprocessing. It does not claim repaired detection accuracy. No live input transform, voxel policy, confidence threshold, model weight or source recording was changed.
 
 ## Findings

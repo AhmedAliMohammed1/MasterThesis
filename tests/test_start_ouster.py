@@ -35,7 +35,7 @@ if args[0] not in ('info', 'run'):
 ''')
             docker.chmod(0o755)
             env = dict(os.environ)
-            for key in ('PP_LARGE_CLOUD_SHM', 'PP_IMAGE', 'PP_CONTAINER_NAME', 'PP_ENGINE_VOLUME', 'ROS_DOMAIN_ID',
+            for key in ('PP_INPUT_FRAME_ROTATION', 'PP_LARGE_CLOUD_SHM', 'PP_IMAGE', 'PP_CONTAINER_NAME', 'PP_ENGINE_VOLUME', 'ROS_DOMAIN_ID',
                         'RMW_IMPLEMENTATION', 'POINT_CLOUD_TOPIC', 'DETECTIONS_TOPIC',
                         'OUSTER_POINT_CLOUD_TOPIC', 'PP_OUSTER_INTENSITY_SOURCE',
                         'PP_OUSTER_INTENSITY_DIVISOR', 'PP_OUSTER_INTENSITY_CLIP_MAX', 'PP_CONFIDENCE_THRESHOLD',
@@ -118,6 +118,15 @@ if args[0] not in ('info', 'run'):
         result, calls = self.launch(PP_VOXELIZATION_MODE='invalid')
         self.assertEqual(result.returncode, 2)
         self.assertEqual(calls, [])
+
+    def test_input_frame_rotation(self):
+        for mode in ('none','yaw_180'):
+            result,calls=self.launch(('bag',),PP_INPUT_FRAME_ROTATION=mode)
+            self.assertEqual(result.returncode,0,result.stderr)
+            self.assertIn('PP_INPUT_FRAME_ROTATION='+mode,calls[-1])
+        result,calls=self.launch(('bag',),PP_INPUT_FRAME_ROTATION='swap_xy')
+        self.assertEqual(result.returncode,2)
+        self.assertEqual(calls,[])
 
     def test_processing_mode(self):
         result, calls = self.launch(('bag',), PP_PROCESSING_MODE='latest')

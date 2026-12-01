@@ -1,5 +1,7 @@
 # PointPillars for ROS 2 Jazzy
 
+**1 December update:** [GPU pillar audit and optional frame rotation](docs/GPU_PILLAR_AND_FRAME_ROTATION_20261201.md). Actual isolated GPU features match the reference; lower/foot point omission remains. `PP_INPUT_FRAME_ROTATION=yaw_180` enables a provisional horizontal half-turn, with boxes mapped back to the original cloud frame. Default: `none`; no Z shift or accepted accuracy gain.
+
 **24 November continuation:** [Independent candidate comparison](docs/CANDIDATE_MODEL_COMPARISON_20261124.md) recovers 3 of 6 labeled Ouster test pedestrians at gate 0.3, versus zero baseline matches, while vehicle false positives worsen. The exact frame-1403 person remains unresolved; no production model replacement or accuracy acceptance is established.
 
 **23 November continuation:** [A–Z solution protocol](docs/POINTPILLARS_SOLUTION_PROTOCOL_20261123.md) records the 78 unsuccessful height/sampling diagnostics, independent-label/model-adaptation decision gates and the separate failure-output freshness repair. No pedestrian accuracy solution is accepted.
@@ -11,8 +13,8 @@ and canonical candidate ordering before NMS. The native Release implementation
 passed 420 repeated-input checks, and a separate model reproduced 90 repetitions
 and the full 2,783-scan replay. Published detection payloads matched exactly;
 CUDA memory checks reported zero errors. These establish tested repeatability,
-not detection accuracy. Docker rebuild/deployment of this revision remains
-unverified. [Implementation, evidence and limits](docs/DETERMINISTIC_VOXELIZATION_FIX_20261130.md).
+not detection accuracy. The 1 December rotation update was subsequently rebuilt and tested in Docker;
+see the newer report above for deployment evidence. [Implementation, evidence and limits](docs/DETERMINISTIC_VOXELIZATION_FIX_20261130.md).
 
 
 The earlier 8 November channel study found four of 60 test vehicles matched in BEV at gate 0.4 with reflectivity/255 and none with signal/65535; neither had qualifying test 3D matches. Those frozen results remain separate from the new gate-0.3 comparisons.

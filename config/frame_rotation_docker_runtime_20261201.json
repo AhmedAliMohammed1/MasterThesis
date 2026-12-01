@@ -1,0 +1,146 @@
+{
+  "passed": true,
+  "command": [
+    "/workspace/install/pp_infer/lib/pp_infer/pp_infer",
+    "--ros-args",
+    "--params-file",
+    "/media/ae/New Volume/MasterThesis/docker/node.yaml",
+    "-p",
+    "engine_path:=/media/ae/New Volume/MasterThesis/.recovery/verification/z-offset-trial-20261130/deployed.engine",
+    "-p",
+    "processing_mode:=latest",
+    "-p",
+    "confidence_threshold:=0.4",
+    "-r",
+    "__node:=rotation_verification",
+    "-r",
+    "/point_cloud:=/rotation_audit/input",
+    "-r",
+    "bbox:=/rotation_audit/output"
+  ],
+  "scope": "Actual rebuilt pp-infer:jazzy-trt10 container; client and detector inside same container; isolated ROS domain 118. Not accuracy acceptance.",
+  "checks": [
+    {
+      "frame": 1,
+      "source_index": 0,
+      "requested_mode": "none",
+      "reported_mode": "none",
+      "raced_update": false,
+      "matched_reference": true,
+      "published_boxes": 0
+    },
+    {
+      "frame": 2,
+      "source_index": 0,
+      "requested_mode": "yaw_180",
+      "reported_mode": "yaw_180",
+      "raced_update": false,
+      "matched_reference": true,
+      "published_boxes": 1
+    },
+    {
+      "frame": 3,
+      "source_index": 0,
+      "requested_mode": "none",
+      "reported_mode": "none",
+      "raced_update": false,
+      "matched_reference": true,
+      "published_boxes": 0
+    },
+    {
+      "frame": 4,
+      "source_index": 10,
+      "requested_mode": "none",
+      "reported_mode": "none",
+      "raced_update": false,
+      "matched_reference": true,
+      "published_boxes": 1
+    },
+    {
+      "frame": 5,
+      "source_index": 10,
+      "requested_mode": "yaw_180",
+      "reported_mode": "yaw_180",
+      "raced_update": false,
+      "matched_reference": true,
+      "published_boxes": 0
+    },
+    {
+      "frame": 6,
+      "source_index": 10,
+      "requested_mode": "none",
+      "reported_mode": "none",
+      "raced_update": false,
+      "matched_reference": true,
+      "published_boxes": 1
+    },
+    {
+      "frame": 7,
+      "source_index": 0,
+      "requested_mode": "yaw_180",
+      "reported_mode": "yaw_180",
+      "raced_update": false,
+      "matched_reference": true,
+      "published_boxes": 1
+    },
+    {
+      "frame": 8,
+      "source_index": 0,
+      "requested_mode": "none",
+      "reported_mode": "none",
+      "raced_update": true,
+      "matched_reference": true,
+      "published_boxes": 0
+    },
+    {
+      "frame": 9,
+      "source_index": 10,
+      "requested_mode": "yaw_180",
+      "reported_mode": "none",
+      "raced_update": true,
+      "matched_reference": true,
+      "published_boxes": 1
+    },
+    {
+      "frame": 10,
+      "source_index": 0,
+      "requested_mode": "none",
+      "reported_mode": "none",
+      "raced_update": true,
+      "matched_reference": true,
+      "published_boxes": 0
+    },
+    {
+      "frame": 11,
+      "source_index": 10,
+      "requested_mode": "yaw_180",
+      "reported_mode": "none",
+      "raced_update": true,
+      "matched_reference": true,
+      "published_boxes": 1
+    },
+    {
+      "frame": 12,
+      "source_index": 0,
+      "requested_mode": "none",
+      "reported_mode": "none",
+      "raced_update": true,
+      "matched_reference": true,
+      "published_boxes": 0
+    },
+    {
+      "frame": 13,
+      "source_index": 10,
+      "requested_mode": "yaw_180",
+      "reported_mode": "none",
+      "raced_update": true,
+      "matched_reference": true,
+      "published_boxes": 1
+    }
+  ],
+  "invalid_value_rejected": true,
+  "failed_atomic_transaction_preserved_mode": true,
+  "default_none": true,
+  "race_output_snapshot_consistent": true,
+  "child_exit_code": 0
+}

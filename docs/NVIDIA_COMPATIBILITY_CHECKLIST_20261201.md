@@ -1,5 +1,7 @@
 # NVIDIA requirements and working compatibility checklist — 1 December 2026
 
+**GPU/frame follow-up:** [Actual GPU feature audit and optional half-turn](GPU_PILLAR_AND_FRAME_ROTATION_20261201.md) verifies first-32 feature output and provides a live `yaw_180` trial. G2 remains provisional; P2 still requires a labeled selection study.
+
 This is the reference to fill in one item at a time before further calibration changes. Public NVIDIA sources were fetched again; the local model was inspected without executing it. No model inference, runtime setting, transformation, source bag or point-selection policy was changed in this research step. Known fields are already filled. Unknowns stay unknown rather than being replaced with an average car height.
 
 ## Evidence levels
