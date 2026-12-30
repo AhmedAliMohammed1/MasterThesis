@@ -15,7 +15,8 @@ class FreshBagLauncherTests(unittest.TestCase):
             root = Path(folder)
             data = root / 'original'
             for name, filename in (('raw01', 'ouster1_raw_01_0-001.mcap'),
-                                   ('ouster1', 'ouster1_raw_02_0-001.mcap')):
+                                   ('ouster1', 'ouster1_raw_02_0-001.mcap'),
+                                   ('ouster_outside', 'fip_20261126_184112_0.mcap')):
                 bag = data / name
                 bag.mkdir(parents=True)
                 if not missing_bag:
@@ -135,6 +136,31 @@ if args[0] not in ('info','run'):sys.exit('Unexpected mutation')
                       next(v for v in run if ('target=/bag,' in v or 'target=/bag.mcap,' in v)))
         self.assertEqual(run[run.index('--topics') + 1], '/ouster1/points')
         self.assertIn('/ouster1/points:=/experiment/points', run)
+
+    def test_outdoor_sensor_routes(self):
+        for selection, topic in [('outside', '/ouster1/points'), ('outside2', '/ouster2/points')]:
+            with self.subTest(selection=selection):
+                result, calls = self.launch((selection,))
+                self.assertEqual(result.returncode, 0, result.stderr)
+                run = calls[-1]
+                self.assertTrue(any(v.endswith('/ouster_outside/fip_20261126_184112_0.mcap,target=/bag.mcap,readonly')
+                                    for v in run))
+                self.assertEqual(run[run.index('--topics') + 1], topic)
+                self.assertNotIn('--remap', run)
+                self.assertIn('--loop', run)
+                result, calls = self.launch((selection,), missing_bag=True)
+                self.assertNotEqual(result.returncode, 0)
+                self.assertEqual(calls, [])
+
+    def test_outdoor_custom_topic_and_rate(self):
+        result, calls = self.launch(('outside2',), OUSTER_POINT_CLOUD_TOPIC='/experiment/points',
+                                    PP_BAG_RATE='1', PP_BAG_LOOP='0', PP_IMAGE='test:local')
+        self.assertEqual(result.returncode, 0, result.stderr)
+        run = calls[-1]
+        self.assertIn('/ouster2/points:=/experiment/points', run)
+        self.assertEqual(run[run.index('--rate') + 1], '1')
+        self.assertIn('test:local', run)
+        self.assertNotIn('--loop', run)
 
     def test_historical_default_remaps_to_shared_adapter_topic(self):
         result, calls = self.launch(('dry',))

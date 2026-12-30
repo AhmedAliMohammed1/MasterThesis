@@ -96,6 +96,8 @@ recordings have literal `signal` and `reflectivity` fields in sampled clouds.
 Reflectivity/255 remains the default. Historical MOSEP recordings remain available
 through `dry`, `rain30` and `rain100`. [Complete replay instructions](docs/STARTUP_AND_REPLAY.md).
 
+For the [outdoor recording](docs/OUTDOOR_PROFILES.md), pair `PP_OUTDOOR_SENSOR=1` on the detector with `sudo bash tools/start_ouster_bag.sh outside`. For LiDAR 2 use `PP_OUTDOOR_SENSOR=2` and `outside2`.
+
 For the downloaded labeled CODa pilot, use `start_ouster.sh coda`,
 `start_ouster_bag.sh coda`, and `visualize.sh coda` in separate terminals.
 [CODa setup, preprocessing and test results](docs/CODA_INTEGRATION.md).

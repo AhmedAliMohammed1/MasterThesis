@@ -4,14 +4,14 @@ set -euo pipefail
 project_root="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")/.." && pwd)"
 source "$project_root/tools/docker_foreground.sh"
 source "$project_root/tools/ouster_profile.sh"
-pp_ouster_profile bag
 case "${1:-}" in
   -h|--help)
     cat <<'EOF'
-Usage: sudo bash tools/start_ouster_bag.sh [raw01|ouster1|coda|dry|rain30|rain100]
+Usage: sudo bash tools/start_ouster_bag.sh [raw01|ouster1|outside|outside2|coda|dry|rain30|rain100]
 
 Play a primary experiment MCAP unchanged, using a read-only Docker mount.
 raw01 (default) and ouster1 are the primary recordings; MOSEP choices are historical.
+outside and outside2 select outdoor LiDAR 1 and 2. Match PP_OUTDOOR_SENSOR on the detector.
 coda plays the prepared labeled XYZI pilot directly, with ground truth.
 Starts only playback; start the adapter/detector and RViz separately.
 Ctrl+C stops playback and removes its container. No download or build occurs.
@@ -26,7 +26,7 @@ Defaults:
                        (historical MOSEP choices only)
   ROS_DOMAIN_ID         99
   RMW_IMPLEMENTATION    rmw_fastrtps_cpp
-  OUSTER_POINT_CLOUD_TOPIC /ouster1/points (adapter input)
+  OUSTER_POINT_CLOUD_TOPIC /ouster1/points (/ouster2/points for outside2)
   PP_BAG_QOS            reliable (or recorded to preserve recorded publisher QoS)
   PP_LARGE_CLOUD_SHM    1 for Fast DDS Ouster bags; 0 disables large-cloud SHM profile
   PP_BAG_READ_AHEAD     20 messages (bounds rosbag prefetch, not DDS histories)
@@ -37,6 +37,8 @@ Defaults:
 Examples:
   sudo bash tools/start_ouster_bag.sh
   sudo bash tools/start_ouster_bag.sh ouster1
+  sudo bash tools/start_ouster_bag.sh outside
+  sudo bash tools/start_ouster_bag.sh outside2
   sudo bash tools/start_ouster_bag.sh coda
   sudo env PP_BAG_LOOP=0 PP_BAG_RATE=1 bash tools/start_ouster_bag.sh
 
@@ -48,15 +50,22 @@ esac
 [[ $# -le 1 ]] || { echo 'Expected one recording choice at most; use --help.' >&2; exit 2; }
 selection=${1:-raw01}
 source_topic=/ouster1/points
+filename=
 storage_args=()
 case "$selection" in
-  raw01|ouster1)
+  raw01|ouster1|outside|outside2)
     data_root=${PP_ROSBAGS_DIR:-"$(dirname -- "$project_root")/rosbags"}
+    bag="$data_root/$selection"
     case "$selection" in
       raw01) filename=ouster1_raw_01_0-001.mcap ;;
       ouster1) filename=ouster1_raw_02_0-001.mcap ;;
+      outside|outside2)
+        bag="$data_root/ouster_outside"
+        filename=fip_20261126_184112_0.mcap
+        if [[ $selection == outside2 ]]; then source_topic=/ouster2/points; fi
+        export OUSTER_POINT_CLOUD_TOPIC=${OUSTER_POINT_CLOUD_TOPIC:-$source_topic}
+        ;;
     esac
-    bag="$data_root/$selection"
     [[ -f "$bag/$filename" ]] || { echo "Missing primary MCAP: $bag/$filename" >&2; exit 1; }
     storage_args=(--storage mcap)
     ;;
@@ -82,8 +91,9 @@ case "$selection" in
     [[ ${#files[@]} -gt 0 ]] || { echo "No MCAP source file in $bag" >&2; exit 1; }
     source_topic=/sensing/lidar/points
     ;;
-  *) echo 'Choose raw01, ouster1, coda, dry, rain30 or rain100; use --help.' >&2; exit 2 ;;
+  *) echo 'Choose raw01, ouster1, outside, outside2, coda, dry, rain30 or rain100; use --help.' >&2; exit 2 ;;
 esac
+pp_ouster_profile bag
 bag=$(cd -- "$bag" && pwd)
 [[ $bag != *,* ]] || { echo 'The bag path must not contain commas (Docker mount syntax).' >&2; exit 2; }
 bag_qos=${PP_BAG_QOS:-reliable}
@@ -139,7 +149,7 @@ remap_args=()
 play_topics=("$source_topic")
 [[ $selection != coda ]] || play_topics+=(/coda/ground_truth)
 bag_uri=/bag
-if [[ $selection == raw01 || $selection == ouster1 ]]; then
+if [[ -n $filename ]]; then
   bag="$bag/$filename"
   bag_uri=/bag.mcap
 fi

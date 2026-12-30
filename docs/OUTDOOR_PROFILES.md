@@ -14,7 +14,7 @@ sudo env PP_OUTDOOR_SENSOR=1 bash tools/start_ouster.sh bag
 ```
 
 ```bash
-sudo bash tools/play_outdoor.sh 1
+sudo bash tools/start_ouster_bag.sh outside
 ```
 
 Open RViz as your desktop user in another terminal.
@@ -23,7 +23,15 @@ Open RViz as your desktop user in another terminal.
 bash tools/visualize.sh bag -f ouster1_lidar
 ```
 
-For the second sensor, stop the first run, change both sensor numbers to 2 and select `ouster2_lidar` in RViz. The player runs inside Docker with the same Fast DDS profile as the adapter. A host player may discover the topic but fail to deliver large clouds across shared-memory ownership boundaries. Default playback is half speed. Use `sudo env PP_BAG_RATE=1 bash tools/play_outdoor.sh 1 --loop` for repeated real-time playback. On this development host the existing verified detector image can be selected by setting `PP_IMAGE=pp-infer:ec1cda9` after `sudo env` in both launch commands. To return to the general settings, omit PP_OUTDOOR_SENSOR and any explicit overrides. Do not select these profiles for other mounts based on the topic name alone.
+For the second sensor, stop the first run and use these commands in separate terminals.
+
+```bash
+sudo env PP_OUTDOOR_SENSOR=2 bash tools/start_ouster.sh bag
+sudo bash tools/start_ouster_bag.sh outside2
+bash tools/visualize.sh bag -f ouster2_lidar
+```
+
+Both selections read the same outdoor MCAP through Docker with the adapter's Fast DDS profile. Playback loops at half speed by default. For one pass at real time, use `sudo env PP_BAG_LOOP=0 PP_BAG_RATE=1 bash tools/start_ouster_bag.sh outside` (or `outside2`). To return to the general settings, omit PP_OUTDOOR_SENSOR and any explicit overrides. Do not select these profiles for other mounts based on the topic name alone.
 
 The immutable ROS parameter `ground_normal` is a unit vector in the source frame. Its shortest rotation to +Z is applied before the optional half-turn and Z shift. The detector inverts the shift and both rotations on box centers and orientations, including the hypothesis pose. The original sensor frame, cloud and timestamp remain intact. A mismatched `expected_input_frame` produces an invalid-cloud diagnostic and empty array. No TF frame is invented.
 
