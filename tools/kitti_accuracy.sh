@@ -62,6 +62,7 @@ if ! docker container inspect "$container" >/dev/null 2>&1; then
     --label pp_infer.kitti_validation=1 \
     -e "ROS_DOMAIN_ID=$ROS_DOMAIN_ID" -e "FASTDDS_BUILTIN_TRANSPORTS=$FASTDDS_BUILTIN_TRANSPORTS" \
     -e POINT_CLOUD_TOPIC=/kitti/point_cloud -e DETECTIONS_TOPIC=/kitti/predictions \
+    -e PP_INPUT_Z_OFFSET_M=0.0 \
     -e PP_CONFIDENCE_THRESHOLD=0.0 \
     -v "${PP_ENGINE_VOLUME:-pp-engines}:/var/lib/pp_infer" "$image")
   python3 - "$output" "$container_id" <<'PY'

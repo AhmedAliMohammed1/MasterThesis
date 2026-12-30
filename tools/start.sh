@@ -21,8 +21,8 @@ Settings (same defaults as deploy.sh):
   RMW_IMPLEMENTATION       rmw_fastrtps_cpp
   POINT_CLOUD_TOPIC        /point_cloud
   DETECTIONS_TOPIC         /bbox
-  PP_CONFIDENCE_THRESHOLD  0.4
-  PP_INPUT_Z_OFFSET_M  0.0 (default); experimental input Z shift, inverse mapped boxes
+  PP_CONFIDENCE_THRESHOLD  0.5
+  PP_INPUT_Z_OFFSET_M  1.325 (default); experimental input Z shift, inverse mapped boxes
   PP_INPUT_FRAME_ROTATION none (default) or yaw_180; dynamically adjustable via ROS parameter
   PP_VOXELIZATION_MODE  deterministic (default) or nvidia for comparison
   PP_PROCESSING_MODE       all_frames (or latest for live viewing)
@@ -36,7 +36,7 @@ EOF
 esac
 [[ $# -eq 0 ]] || { echo 'Unexpected arguments; use --help. Configure startup through environment variables.' >&2; exit 2; }
 
-z_offset=${PP_INPUT_Z_OFFSET_M:-0.0}
+z_offset=${PP_INPUT_Z_OFFSET_M:-1.325}
 [[ $z_offset =~ ^-?([0-4]([.][0-9]+)?|5([.]0+)?|[.][0-9]+)$ ]] || { echo "PP_INPUT_Z_OFFSET_M must be numeric within [-5,5] metres" >&2; exit 2; }
 [[ $z_offset == *.* ]] || z_offset="$z_offset.0"
 rotation=${PP_INPUT_FRAME_ROTATION:-none}
@@ -68,7 +68,7 @@ pp_run_container --pull=never --rm --init --name "$container" \
   -e "PP_INPUT_Z_OFFSET_M=$z_offset" \
   -e "PP_INPUT_FRAME_ROTATION=$rotation" \
   -e "PP_VOXELIZATION_MODE=${PP_VOXELIZATION_MODE:-deterministic}" \
-  -e "PP_CONFIDENCE_THRESHOLD=${PP_CONFIDENCE_THRESHOLD:-0.4}" \
+  -e "PP_CONFIDENCE_THRESHOLD=${PP_CONFIDENCE_THRESHOLD:-0.5}" \
   -e "PP_GPU_INDEX=${PP_GPU_INDEX:-0}" \
   -e "PP_WORKSPACE_MIB=${PP_WORKSPACE_MIB:-512}" \
   -v "$volume:/var/lib/pp_infer" "$image"

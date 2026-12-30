@@ -98,7 +98,13 @@ std::size_t pack_xyzi(const sensor_msgs::msg::PointCloud2& msg,
 
 vision_msgs::msg::Detection3DArray make_detections(
     const std_msgs::msg::Header& header, const std::vector<Bndbox>& boxes,
-    const std::vector<std::string>& classes, double confidence_threshold) {
+    const std::vector<std::string>& classes, double confidence_threshold,
+    const std::vector<double>& thresholds, const Leveling& leveling) {
+  if (!thresholds.empty() && thresholds.size() != classes.size())
+    throw std::invalid_argument("Expected one threshold per class");
+  for (double value : thresholds)
+    if (!std::isfinite(value) || value < 0 || value > 1)
+      throw std::invalid_argument("Class thresholds must be finite and in [0,1]");
   if (!std::isfinite(confidence_threshold) || confidence_threshold < 0 || confidence_threshold > 1)
     throw std::invalid_argument("confidence_threshold must be finite and in [0,1]");
   vision_msgs::msg::Detection3DArray array;
@@ -110,7 +116,8 @@ vision_msgs::msg::Detection3DArray make_detections(
       throw std::invalid_argument("Detection has invalid geometry/class/score");
     // Validate every candidate before filtering: a low score must not hide a
     // malformed runtime result. Equality passes; kept fields/order are unchanged.
-    if (static_cast<double>(box.score) < confidence_threshold) continue;
+    const double gate = thresholds.empty() ? confidence_threshold : thresholds[box.id];
+    if (static_cast<double>(box.score) < gate) continue;
     vision_msgs::msg::Detection3D detection;
     detection.header = header;
     detection.bbox.center.position.x = box.x;
@@ -121,6 +128,7 @@ vision_msgs::msg::Detection3DArray make_detections(
     detection.bbox.size.z = box.h;
     detection.bbox.center.orientation.z = std::sin(static_cast<double>(box.rt) / 2);
     detection.bbox.center.orientation.w = std::cos(static_cast<double>(box.rt) / 2);
+    leveling.restore(detection.bbox.center);
     vision_msgs::msg::ObjectHypothesisWithPose hypothesis;
     hypothesis.hypothesis.class_id = std::to_string(box.id);
     hypothesis.hypothesis.score = box.score;

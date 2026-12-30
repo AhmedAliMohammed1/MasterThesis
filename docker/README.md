@@ -1,6 +1,8 @@
 # Docker deployment and engine storage
 
-**Later 1 December update:** [Input-height trial and floating-box investigation](../docs/BOX_HEIGHT_ALIGNMENT_STUDY_20261201.md). Optional `input_z_offset_m` defaults to 0.0. The measured +1.0 m trial improved ground alignment but increased vehicle false positives. The current live setting is **+1.05 m**, selected by manual tuning without a fresh accuracy evaluation. Calibration and accuracy remain unresolved.
+[Outdoor leveling and confirmed detections](../docs/OUTDOOR_PROFILES.md) require a rebuilt detector image for the new parameters.
+
+**30 December 2026** — Startup defaults are now +1.325 m input Z offset and 0.5 publication confidence. See the [replay and labeled evaluation](../docs/PERFORMANCE_ACCURACY_20261230.md) for measured results and remaining accuracy limits.
 
 **1 December update:** [GPU pillar audit and optional frame rotation](../docs/GPU_PILLAR_AND_FRAME_ROTATION_20261201.md). Actual isolated GPU features match the reference; lower/foot point omission remains. `PP_INPUT_FRAME_ROTATION=yaw_180` enables a provisional horizontal half-turn, with boxes mapped back to the original cloud frame. Default: `none`; no Z shift or accepted accuracy gain.
 
@@ -88,7 +90,8 @@ See [implementation and independent verification](../docs/DETERMINISTIC_VOXELIZA
 | `DETECTIONS_TOPIC` | `/bbox` |
 | `PP_VOXELIZATION_MODE` | `deterministic`; `nvidia` selects original backend |
 | `PP_PROCESSING_MODE` | `all_frames`; `latest` replaces pending scans |
-| `PP_CONFIDENCE_THRESHOLD` | `0.4` |
+| `PP_CONFIDENCE_THRESHOLD` | `0.5` |
+| `PP_INPUT_Z_OFFSET_M` | `1.325` metres |
 | `PP_GPU_INDEX` | `0` within visible CUDA devices |
 | `PP_WORKSPACE_MIB` | `512` |
 
@@ -109,7 +112,7 @@ sudo docker run --rm --init --name pointpillars \
   -v pp-engines:/var/lib/pp_infer pp-infer:jazzy-trt10
 ```
 
-Without a confidence environment override, direct entrypoint startup uses the YAML default **0.5**, while wrappers supply **0.4**. Prefer the wrappers for the tested single-interrupt shutdown behavior.
+The entrypoint and wrappers default to confidence **0.5**. Prefer the wrappers for the tested single-interrupt shutdown behavior.
 
 ## Check identity and output
 

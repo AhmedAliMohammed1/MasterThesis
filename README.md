@@ -1,8 +1,12 @@
 # PointPillars for ROS 2 Jazzy
 
+[Outdoor sensor profiles, playback commands and before/after results](docs/OUTDOOR_PROFILES.md)
+
 [Everyday commands and runtime-parameter explanation (plain text)](docs/IMPORTANT_COMMANDS.txt).
 
-**Later 1 December update:** [Input-height trial and floating-box investigation](docs/BOX_HEIGHT_ALIGNMENT_STUDY_20261201.md). Optional `input_z_offset_m` defaults to 0.0. The measured +1.0 m trial improved ground alignment but increased vehicle false positives. The current live setting is **+1.05 m**, selected by manual tuning without a fresh accuracy evaluation. Calibration and accuracy remain unresolved.
+[Phase 1 results — both outdoor LiDAR streams, leveling trials and pedestrian failure trace](docs/PHASE1_20261230.md)
+
+**30 December 2026** — Startup defaults are now +1.325 m input Z offset and 0.5 publication confidence. See the [replay and labeled evaluation](docs/PERFORMANCE_ACCURACY_20261230.md) for measured results and remaining accuracy limits.
 
 **1 December update:** [GPU pillar audit and optional frame rotation](docs/GPU_PILLAR_AND_FRAME_ROTATION_20261201.md). Actual isolated GPU features match the reference; lower/foot point omission remains. `PP_INPUT_FRAME_ROTATION=yaw_180` enables a provisional horizontal half-turn, with boxes mapped back to the original cloud frame. Default: `none`; no Z shift or accepted accuracy gain.
 
@@ -130,7 +134,7 @@ The adapter-statistics command applies only when the Ouster adapter is running. 
 | `/bbox/count` — `visualization_msgs/msg/MarkerArray` | RViz count label |
 | `/ouster_adapter/stats` — `diagnostic_msgs/msg/DiagnosticArray` | Input schema, reception, conversion and rejection diagnostics |
 
-Shell launchers default to confidence **0.4**; the C++/YAML default is **0.5**. Query the running parameter rather than assuming. The threshold is adjustable live and does not require rebuilding the engine.
+Shell launchers, C++ and YAML default to confidence **0.5**. Query the running parameter rather than assuming. The threshold is adjustable live and does not require rebuilding the engine.
 
 ## Model, engine and build cache
 

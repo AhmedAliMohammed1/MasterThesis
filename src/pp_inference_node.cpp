@@ -73,6 +73,13 @@ public:
 
     rcl_interfaces::msg::ParameterDescriptor descriptor;
     descriptor.read_only = true;
+    descriptor.description = "Unit ground normal in the input cloud frame";
+    leveling_ = pp_infer::Leveling(declare_parameter<std::vector<double>>(
+      "ground_normal", std::vector<double>{0., 0., 1.}, descriptor));
+    descriptor.description = "Only accept clouds from this frame when configured";
+    expected_frame_ = declare_parameter<std::string>("expected_input_frame", "", descriptor);
+    if (leveling_.active() && expected_frame_.empty())
+      throw std::invalid_argument("Set expected_input_frame when using a nonvertical ground normal");
     descriptor.description = "latest skips superseded scans; all_frames preserves sequential processing.";
     processing_mode = declare_parameter<std::string>("processing_mode", "all_frames", descriptor);
     if (processing_mode != "latest" && processing_mode != "all_frames")
@@ -82,8 +89,8 @@ public:
     rotation_descriptor.description = "none or yaw_180: rotate packed XY before inference and map boxes back; no Z/intensity change.";
     frame_rotation_ = pp_infer::parse_input_frame_rotation(
       declare_parameter<std::string>("input_frame_rotation", "none", rotation_descriptor));
-    rotation_descriptor.description = "Experimental packed-input Z translation in metres; boxes are mapped back. Default zero. Not sensor calibration.";
-    input_z_offset_ = declare_parameter<double>("input_z_offset_m", 0.0, rotation_descriptor);
+    rotation_descriptor.description = "Experimental packed-input Z translation in metres; boxes are mapped back. Default +1.325 m. Not sensor calibration.";
+    input_z_offset_ = declare_parameter<double>("input_z_offset_m", 1.325, rotation_descriptor);
     pp_infer::validate_input_z_offset(input_z_offset_);
     rotation_validator_ = add_on_set_parameters_callback([](const std::vector<rclcpp::Parameter>& parameters) {
       rcl_interfaces::msg::SetParametersResult result; result.successful = true;
@@ -115,7 +122,7 @@ public:
     });
     RCLCPP_INFO(get_logger(), "Input frame rotation: %s", pp_infer::input_frame_rotation_name(frame_rotation_));
 
-    output = std::make_unique<pp_infer::DetectionOutput>(*this, class_names, processing_mode == "latest" ? 1 : 700);
+    output = std::make_unique<pp_infer::DetectionOutput>(*this, class_names, processing_mode == "latest" ? 1 : 700, leveling_);
     descriptor.description = "deterministic fixes voxel selection/reductions; nvidia retains the original backend.";
     voxelization_mode = declare_parameter<std::string>("voxelization_mode", "deterministic", descriptor);
     pointpillar = std::make_unique<PointPillar>(engine_path, voxelization_mode);
@@ -151,6 +158,8 @@ private:
   std::mutex alignment_mutex_;
   pp_infer::InputFrameRotation frame_rotation_{pp_infer::InputFrameRotation::none};
   double input_z_offset_{0.0};
+  pp_infer::Leveling leveling_;
+  std::string expected_frame_;
   rclcpp::Node::OnSetParametersCallbackHandle::SharedPtr rotation_validator_;
   rclcpp::Node::PostSetParametersCallbackHandle::SharedPtr rotation_commit_;
   pp_infer::LatestFrame<sensor_msgs::msg::PointCloud2::ConstSharedPtr> pending_;
@@ -174,6 +183,7 @@ private:
     add("processing_mode", processing_mode);
     add("voxelization_mode", voxelization_mode);
     add("input_frame_rotation", pp_infer::input_frame_rotation_name(rotation));
+    add("leveling_active", leveling_.active() ? "true" : "false");
     add("input_z_offset_m", std::to_string(z_offset));
     add("replaced_pending_frames_total", std::to_string(pending_.replaced()));
     add("queue_wait_ms", std::to_string(std::chrono::duration<double, std::milli>(started - received).count()));
@@ -214,9 +224,12 @@ private:
     double publish_ms = 0;
     std::size_t valid_points;
     try {
+      if (!expected_frame_.empty() && msg->header.frame_id != expected_frame_)
+        throw std::invalid_argument("Cloud frame does not match expected_input_frame: " + msg->header.frame_id);
       valid_points = pp_infer::pack_xyzi(*msg,
         {pointpillar->getPointCapacity(), max_cloud_bytes, intensity_scale},
         cloud_scratch, packed_points);
+      leveling_.apply(packed_points);
       pp_infer::rotate_input_xyzi(packed_points, rotation, static_cast<float>(z_offset));
     } catch (const std::exception& error) {
       RCLCPP_WARN(this->get_logger(), "Dropping invalid point cloud: %s", error.what());

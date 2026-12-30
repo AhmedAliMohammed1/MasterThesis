@@ -9,7 +9,7 @@ case "$mode" in
 Usage: bash tools/monitor_detections.sh [watch|once|threshold|rviz]
   watch      Stream detection statistics (default); Ctrl+C stops monitoring.
   once       Print the latest retained statistics; wait at most 10 seconds.
-  threshold  Read the node's current confidence_threshold; does not change it.
+  threshold  Read the global gate and any overriding class gates.
   rviz       Open points, accepted boxes and the latest-scan count label.
 
 Statistics show post-NMS boxes, removed boxes, published boxes, the threshold,
@@ -100,7 +100,12 @@ if [[ $mode == watch ]]; then exec "${runner[@]}" "${args[@]}"; fi
 command -v timeout >/dev/null || { echo 'The timeout utility is required for bounded reads.' >&2; exit 1; }
 bounded_runner=("${runner[@]}")
 if [[ $backend == host ]]; then bounded_runner=(timeout --foreground "${wait_seconds}s" "${runner[@]}"); fi
+if [[ $mode == threshold ]]; then echo 'Global fallback:'; fi
 if "${bounded_runner[@]}" "${args[@]}"; then
+  if [[ $mode == threshold ]]; then
+    echo 'Class gates in model order (nonempty overrides global):'
+    "${bounded_runner[@]}" param get "$node" class_confidence_thresholds
+  fi
   exit 0
 else
   code=$?

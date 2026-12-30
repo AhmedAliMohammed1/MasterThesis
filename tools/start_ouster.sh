@@ -34,8 +34,11 @@ Defaults:
   PP_CONTAINER_NAME           pointpillars
   PP_ENGINE_VOLUME            pp-engines
   DETECTIONS_TOPIC            /bbox
-  PP_CONFIDENCE_THRESHOLD     0.4
-  PP_INPUT_Z_OFFSET_M  0.0 (default); experimental input Z shift, inverse mapped boxes
+  PP_OUTDOOR_SENSOR           1 or 2 for the Nov 26 outdoor rig only (off by default)
+                              Enables leveling and [0.60,0.50,0.50] class gates.
+  PP_CLASS_THRESHOLDS         Optional ROS double array [vehicle,pedestrian,cyclist]
+  PP_CONFIDENCE_THRESHOLD     0.5
+  PP_INPUT_Z_OFFSET_M  1.325 (default); experimental input Z shift, inverse mapped boxes
   PP_INPUT_FRAME_ROTATION none (default) or yaw_180; dynamically adjustable via ROS parameter
   PP_VOXELIZATION_MODE  deterministic (default) or nvidia for comparison
   PP_PROCESSING_MODE          all_frames (set latest for responsive live viewing)
@@ -43,6 +46,7 @@ Defaults:
   PP_WORKSPACE_MIB            512
 
 Examples:
+  sudo env PP_OUTDOOR_SENSOR=1 bash tools/start_ouster.sh bag
   sudo bash tools/start_ouster.sh
   sudo bash tools/start_ouster.sh signal
   sudo env OUSTER_POINT_CLOUD_TOPIC=/ouster2/points bash tools/start_ouster.sh
@@ -54,7 +58,23 @@ The intensity divisor must be a positive decimal number; conversion is experimen
 EOF
     exit 0 ;;
 esac
+sensor=${PP_OUTDOOR_SENSOR:-}
+gates=${PP_CLASS_THRESHOLDS:-}
+if [[ -n $sensor ]]; then
+  case "$sensor" in
+    1) height=1.6012578146315946 ;;
+    2) height=1.5948856710268857 ;;
+    *) echo 'PP_OUTDOOR_SENSOR must be 1 or 2.' >&2; exit 2 ;;
+  esac
+  export OUSTER_POINT_CLOUD_TOPIC=${OUSTER_POINT_CLOUD_TOPIC:-/ouster$sensor/points}
+  PP_INPUT_Z_OFFSET_M=${PP_INPUT_Z_OFFSET_M:-$height}
+  if [[ -z ${PP_CONFIDENCE_THRESHOLD:-} ]]; then gates=${gates:-'[0.60,0.50,0.50]'}; fi
+fi
+if [[ -n $gates && -n ${PP_CONFIDENCE_THRESHOLD:-} ]]; then
+  echo 'Choose either class thresholds or a global confidence threshold.' >&2; exit 2
+fi
 if [[ ${1:-} == coda ]]; then
+  [[ -z $sensor && -z $gates ]] || { echo 'Ouster settings cannot be used with CODa.' >&2; exit 2; }
   shift
   [[ $# -eq 0 ]] || { echo "CODa takes no channel argument; stored intensity is preserved." >&2; exit 2; }
   pp_ouster_profile bag
@@ -102,7 +122,7 @@ domain=${ROS_DOMAIN_ID:-0}
 [[ $domain =~ ^[0-9]{1,3}$ && $((10#$domain)) -le 232 ]] || {
   echo 'ROS_DOMAIN_ID must be 0..232.' >&2; exit 2;
 }
-z_offset=${PP_INPUT_Z_OFFSET_M:-0.0}
+z_offset=${PP_INPUT_Z_OFFSET_M:-1.325}
 [[ $z_offset =~ ^-?([0-4]([.][0-9]+)?|5([.]0+)?|[.][0-9]+)$ ]] || { echo "PP_INPUT_Z_OFFSET_M must be numeric within [-5,5] metres" >&2; exit 2; }
 [[ $z_offset == *.* ]] || z_offset="$z_offset.0"
 rotation=${PP_INPUT_FRAME_ROTATION:-none}
@@ -135,6 +155,13 @@ if ! docker run --pull=never --rm --network none --entrypoint /usr/bin/test "$im
   echo 'Rebuild the current checkout with tools/deploy.sh (PP_BUILD_ONLY=1 builds without starting).' >&2
   exit 1
 fi
+if [[ -n $sensor || -n $gates ]]; then
+  docker run --pull=never --rm --network none --entrypoint /usr/bin/grep "$image" \
+    -q class_confidence_thresholds /entrypoint.sh || {
+      echo 'Rebuild the detector image before using leveling or class thresholds.' >&2; exit 1;
+    }
+  echo "Outdoor sensor: ${sensor:-off}, Z offset: $z_offset, class gates: ${gates:-global}"
+fi
 printf 'Ouster pipeline: %s -> [%s / %s] -> %s -> %s\n' \
   "$raw_topic" "$source_channel" "$divisor" "$adapted_topic" "${DETECTIONS_TOPIC:-/bbox}"
 printf 'Intensity cap: %s (0 disables clipping).\n' "$clip_max"
@@ -158,10 +185,12 @@ pp_run_container "${transport_args[@]}" --pull=never --rm --init --stop-timeout 
   -e "PP_OUSTER_INTENSITY_DIVISOR=$divisor" \
   -e "PP_OUSTER_INTENSITY_CLIP_MAX=$clip_max" \
   -e "DETECTIONS_TOPIC=${DETECTIONS_TOPIC:-/bbox}" \
+  -e "PP_OUTDOOR_SENSOR=$sensor" \
+  -e "PP_CLASS_THRESHOLDS=$gates" \
   -e "PP_INPUT_Z_OFFSET_M=$z_offset" \
   -e "PP_INPUT_FRAME_ROTATION=$rotation" \
   -e "PP_VOXELIZATION_MODE=${PP_VOXELIZATION_MODE:-deterministic}" \
-  -e "PP_CONFIDENCE_THRESHOLD=${PP_CONFIDENCE_THRESHOLD:-0.4}" \
+  -e "PP_CONFIDENCE_THRESHOLD=${PP_CONFIDENCE_THRESHOLD:-0.5}" \
   -e "PP_PROCESSING_MODE=$mode" \
   -e "PP_GPU_INDEX=${PP_GPU_INDEX:-0}" \
   -e "PP_WORKSPACE_MIB=${PP_WORKSPACE_MIB:-512}" \

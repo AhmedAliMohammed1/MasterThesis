@@ -4,6 +4,11 @@
   durability: volatile
   history: keep_all
   depth: 10
+/ouster2/points:
+  reliability: reliable
+  durability: volatile
+  history: keep_all
+  depth: 10
 /sensing/lidar/points:
   reliability: reliable
   durability: volatile

@@ -35,10 +35,10 @@ if args[0] not in ('info', 'run'):
 ''')
             docker.chmod(0o755)
             env = dict(os.environ)
-            for key in ('PP_INPUT_FRAME_ROTATION', 'PP_LARGE_CLOUD_SHM', 'PP_IMAGE', 'PP_CONTAINER_NAME', 'PP_ENGINE_VOLUME', 'ROS_DOMAIN_ID',
+            for key in ('PP_OUTDOOR_SENSOR', 'PP_CLASS_THRESHOLDS', 'PP_CONFIDENCE_THRESHOLD', 'PP_INPUT_Z_OFFSET_M', 'PP_INPUT_FRAME_ROTATION', 'PP_LARGE_CLOUD_SHM', 'PP_IMAGE', 'PP_CONTAINER_NAME', 'PP_ENGINE_VOLUME', 'ROS_DOMAIN_ID',
                         'RMW_IMPLEMENTATION', 'POINT_CLOUD_TOPIC', 'DETECTIONS_TOPIC',
                         'OUSTER_POINT_CLOUD_TOPIC', 'PP_OUSTER_INTENSITY_SOURCE',
-                        'PP_OUSTER_INTENSITY_DIVISOR', 'PP_OUSTER_INTENSITY_CLIP_MAX', 'PP_CONFIDENCE_THRESHOLD',
+                        'PP_OUSTER_INTENSITY_DIVISOR', 'PP_OUSTER_INTENSITY_CLIP_MAX',
                         'PP_GPU_INDEX', 'PP_WORKSPACE_MIB', 'PP_PROCESSING_MODE', 'PP_VOXELIZATION_MODE', 'PP_OUSTER_OUTPUT_HISTORY', 'PP_OUSTER_INPUT_HISTORY', 'PP_OUSTER_INPUT_RELIABILITY', 'PP_OUSTER_INPUT_QUEUE_DEPTH'):
                 env.pop(key, None)
             env.update(PATH=str(directory) + ':' + env['PATH'], TEST_DOCKER_CALLS=str(capture), **settings)
@@ -118,6 +118,25 @@ if args[0] not in ('info', 'run'):
         result, calls = self.launch(PP_VOXELIZATION_MODE='invalid')
         self.assertEqual(result.returncode, 2)
         self.assertEqual(calls, [])
+
+    def test_outdoor_profiles(self):
+        for sensor, height in [('1', '1.6012578146315946'), ('2', '1.5948856710268857')]:
+            result, calls = self.launch(('bag',), PP_OUTDOOR_SENSOR=sensor)
+            self.assertEqual(result.returncode, 0, result.stderr)
+            self.assertIn('PP_INPUT_Z_OFFSET_M=' + height, calls[-1])
+            self.assertIn('OUSTER_POINT_CLOUD_TOPIC=/ouster' + sensor + '/points', calls[-1])
+            self.assertIn('PP_CLASS_THRESHOLDS=[0.60,0.50,0.50]', calls[-1])
+        for settings in [dict(PP_OUTDOOR_SENSOR='3'),
+                         dict(PP_CLASS_THRESHOLDS='[0.6,0.5,0.5]', PP_CONFIDENCE_THRESHOLD='0.5')]:
+            result, calls = self.launch(('bag',), **settings)
+            self.assertEqual((result.returncode, calls), (2, []))
+
+    def test_detection_defaults(self):
+        result, calls = self.launch(('bag',))
+        self.assertEqual(result.returncode, 0, result.stderr)
+        run = calls[-1]
+        self.assertIn('PP_INPUT_Z_OFFSET_M=1.325', run)
+        self.assertIn('PP_CONFIDENCE_THRESHOLD=0.5', run)
 
     def test_height_offset_forwarding_and_validation(self):
         result,calls=self.launch(('bag',),PP_INPUT_Z_OFFSET_M='1')

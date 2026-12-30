@@ -11,7 +11,14 @@ mode=${PP_PROCESSING_MODE:-all_frames}
 [[ $mode == latest || $mode == all_frames ]] || { echo 'PP_PROCESSING_MODE must be latest or all_frames' >&2; exit 2; }
 voxel_mode=${PP_VOXELIZATION_MODE:-deterministic}
 [[ $voxel_mode == deterministic || $voxel_mode == nvidia ]] || { echo 'PP_VOXELIZATION_MODE must be deterministic or nvidia' >&2; exit 2; }
-z_offset=${PP_INPUT_Z_OFFSET_M:-0.0}
+default_z=1.325
+case "${PP_OUTDOOR_SENSOR:-}" in
+  '') ;;
+  1) default_z=1.6012578146315946; normal='[0.10239126311556163,-0.007637242368427667,0.9947148846612308]' ;;
+  2) default_z=1.5948856710268857; normal='[0.26847801496377655,0.006800146382276771,0.9632618094216596]' ;;
+  *) echo 'Invalid outdoor sensor.' >&2; exit 2 ;;
+esac
+z_offset=${PP_INPUT_Z_OFFSET_M:-$default_z}
 [[ $z_offset =~ ^-?([0-4]([.][0-9]+)?|5([.]0+)?|[.][0-9]+)$ ]] || { echo "PP_INPUT_Z_OFFSET_M must be numeric within [-5,5] metres" >&2; exit 2; }
 [[ $z_offset == *.* ]] || z_offset="$z_offset.0"
 rotation=${PP_INPUT_FRAME_ROTATION:-none}
@@ -59,8 +66,13 @@ fi
 flock -u 9
 exec 9>&-
 threshold_args=()
-if [[ -n ${PP_CONFIDENCE_THRESHOLD:-} ]]; then
-  threshold_args=(-p "confidence_threshold:=$PP_CONFIDENCE_THRESHOLD")
+if [[ -n ${PP_OUTDOOR_SENSOR:-} ]]; then
+  threshold_args+=(-p "ground_normal:=$normal" -p "expected_input_frame:=ouster${PP_OUTDOOR_SENSOR}_lidar")
+fi
+if [[ -n ${PP_CLASS_THRESHOLDS:-} ]]; then
+  threshold_args+=(-p "class_confidence_thresholds:=$PP_CLASS_THRESHOLDS")
+elif [[ -n ${PP_CONFIDENCE_THRESHOLD:-} ]]; then
+  threshold_args+=(-p "confidence_threshold:=$PP_CONFIDENCE_THRESHOLD")
 fi
 exec /workspace/install/pp_infer/lib/pp_infer/pp_infer --ros-args --params-file /opt/pp_infer/node.yaml \
   -p "input_z_offset_m:=$z_offset" -p "input_frame_rotation:=$rotation" -p "processing_mode:=$mode" -p "voxelization_mode:=$voxel_mode" -p "engine_path:=$engine" -r "__node:=pointpillars" \

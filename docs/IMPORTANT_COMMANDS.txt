@@ -1,3 +1,6 @@
+Outdoor sensor profiles and class thresholds: see docs/OUTDOOR_PROFILES.md.
+The commands below assume the general profile with no class overrides.
+
 POINTPILLARS: EVERYDAY COMMANDS AND RUNTIME PARAMETERS
 Updated: 1 December 2026
 
@@ -14,6 +17,9 @@ If already inside the tools directory, the command above still puts you in
 the correct location. Do not write tools/tools/start_ouster.sh.
 
 2. CHANGE THE LIVE DETECTION CONFIDENCE THRESHOLD
+
+# Restore the startup default:
+sudo docker exec pointpillars /entrypoint.sh ros2 param set /pointpillars confidence_threshold 0.5
 
 # Example: show candidates scoring at least0.30.
 sudo docker exec pointpillars /entrypoint.sh ros2 param set /pointpillars confidence_threshold 0.3
@@ -33,8 +39,8 @@ The examples above are choices, not a claim about the current live threshold.
 
 3. CHANGE THE LIVE INPUT Z SHIFT
 
-# Current manually selected trial value:
-sudo docker exec pointpillars /entrypoint.sh ros2 param set /pointpillars input_z_offset_m 1.05
+# Restore the startup default:
+sudo docker exec pointpillars /entrypoint.sh ros2 param set /pointpillars input_z_offset_m 1.325
 
 # Other trial values, if deliberately wanted:
 sudo docker exec pointpillars /entrypoint.sh ros2 param set /pointpillars input_z_offset_m 1.0
@@ -46,13 +52,13 @@ sudo docker exec pointpillars /entrypoint.sh ros2 param set /pointpillars input_
 # Read the actual current setting:
 sudo docker exec pointpillars /entrypoint.sh ros2 param get /pointpillars input_z_offset_m
 
-Units:metres. Finite allowed interval:[-5,5]. The code default is0.0.
-With1.05: z_model=z_original+1.05. Predicted box centre Z maps back by subtracting
-1.05. The original published cloud stays unchanged. The model may change class,
+Units:metres. Finite allowed interval:[-5,5]. The default is +1.325 m.
+With +1.325 m, z_model=z_original+1.325. Predicted box centre Z maps back by subtracting
+1.325. The original published cloud stays unchanged. The model may change class,
 score, XY or dimensions because it receives different input. Some points can
 enter/leave the model's Z range, so this is not just moving displayed boxes.
 
-Current manual tuning history:+1.0 -> +1.1 -> +1.05m. Measurements and labeled
+Earlier manual tuning history:+1.0 -> +1.1 -> +1.05m. Measurements and labeled
 accuracy reported in the study belong to+1.0m, not+1.05m. This is experimental
 input-reference tuning, not measured mounting calibration or accepted accuracy.
 
@@ -258,7 +264,7 @@ Runtime settings are temporary. Editing an env variable in a different terminal
 also does not change an already running process. Restart reads configuration
 again from startup arguments/env/YAML. To retain your trial after restarting,
 use the explicit environment variables in section7, or intentionally update the
-startup configuration. Current code defaults remain rotation none and Z0.0.
+startup configuration. Defaults are rotation none, Z +1.325 m and confidence 0.5.
 
 Source references (paths relative to project root):
   src/pp_inference_node.cpp: transform validation, post-commit update, snapshot

@@ -1,6 +1,7 @@
 #pragma once
 
 #include "pp_infer/model_contract.hpp"
+#include "pp_infer/leveling.hpp"
 #include "pp_infer/postprocess.h"
 #include <pcl/point_cloud.h>
 #include <pcl/point_types.h>
@@ -37,5 +38,6 @@ std::size_t pack_xyzi(const sensor_msgs::msg::PointCloud2& message,
 // Equality passes. Default 0 preserves an unfiltered adapter for reference tools.
 vision_msgs::msg::Detection3DArray make_detections(
     const std_msgs::msg::Header& header, const std::vector<Bndbox>& boxes,
-    const std::vector<std::string>& classes, double confidence_threshold = 0.0);
+    const std::vector<std::string>& classes, double confidence_threshold = 0.0,
+    const std::vector<double>& thresholds = {}, const Leveling& leveling = Leveling());
 }  // namespace pp_infer

@@ -12,13 +12,16 @@ enum class FrameFailure { invalid_cloud, inference_error };
 // committed ROS updates; rejected atomic parameter batches have no side effects.
 class DetectionOutput {
  public:
-  DetectionOutput(rclcpp::Node& node, std::vector<std::string> classes, std::size_t queue_depth = 700);
+  DetectionOutput(rclcpp::Node& node, std::vector<std::string> classes, std::size_t queue_depth = 700,
+                  Leveling leveling = Leveling());
   void publish(const std_msgs::msg::Header& header, const std::vector<Bndbox>& boxes);
   void report_failure(const std_msgs::msg::Header& header, FrameFailure failure);
 
  private:
   void publish_monitor(const std_msgs::msg::Header& header, const char* status,
                        double threshold, std::size_t before, std::size_t after, bool valid);
+  Leveling leveling_;
+  std::vector<double> thresholds_;
   rclcpp::Node& node_;
   std::vector<std::string> classes_;
   rclcpp::Publisher<vision_msgs::msg::Detection3DArray>::SharedPtr detections_;

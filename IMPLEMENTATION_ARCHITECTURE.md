@@ -84,7 +84,7 @@ Topic names follow detection-topic remapping. For a valid scan, `post_nms_count 
 
 The statistics and marker publishers retain their latest messages with Reliable / Transient Local QoS. Retention helps new viewers, but does not establish freshness. Match headers when comparing messages for the same scan. On failure, unavailable counts must not be read as zero.
 
-The node/YAML confidence default is 0.5. Standard launchers supply 0.4 unless explicitly overridden. The live `confidence_threshold` parameter can change without rebuilding the engine. Query it rather than assuming the current value from a file.
+The node, YAML and standard launchers default to 0.5 confidence and +1.325 m input Z offset. When the optional startup array `class_confidence_thresholds` is empty, the live `confidence_threshold` parameter controls all classes. Otherwise the class gates take precedence and global updates are rejected. The [outdoor profiles](docs/OUTDOOR_PROFILES.md) level the cloud before inference and restore full sensor-frame poses. An optional host tracker publishes measured confirmations separately.
 
 ## Build, storage and external inputs
 

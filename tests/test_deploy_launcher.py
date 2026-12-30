@@ -66,6 +66,13 @@ elif a[0] not in ('info','run'):sys.exit('Unexpected mutation')
         self.assertEqual(result.returncode,2)
         self.assertEqual(calls,[])
 
+    def test_detection_defaults(self):
+        result, calls = self.run_deploy(PP_BUILD_ONLY='0')
+        self.assertEqual(result.returncode, 0, result.stderr)
+        run = next(c for c in calls if c[0] == 'run')
+        self.assertIn('PP_INPUT_Z_OFFSET_M=1.325', run)
+        self.assertIn('PP_CONFIDENCE_THRESHOLD=0.5', run)
+
     def test_height_offset_forwarding_and_validation(self):
         for value, normalized in [('1','1.0'),('-1','-1.0'),('0.5','0.5')]:
             result,calls=self.run_deploy(PP_INPUT_Z_OFFSET_M=value,PP_BUILD_ONLY='0')

@@ -64,6 +64,7 @@ else:
         result, calls = self.run_helper('threshold', PP_NODE_NAME='/minimal_publisher')
         self.assertEqual(result.returncode, 0, result.stderr)
         self.assertEqual(calls[1][-4:], ['param', 'get', '/minimal_publisher', 'confidence_threshold'])
+        self.assertEqual(calls[2][-4:], ['param', 'get', '/minimal_publisher', 'class_confidence_thresholds'])
 
     def test_stopped_container_is_not_started_or_read_as_zero(self):
         result, calls = self.run_helper('once', MONITOR_RUNNING='false')

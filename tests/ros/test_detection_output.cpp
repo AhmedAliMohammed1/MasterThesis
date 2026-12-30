@@ -42,6 +42,26 @@ int main(int argc, char** argv) {
   try {
     std_msgs::msg::Header header;
     header.frame_id = "lidar"; header.stamp.sec = 123;
+    rejects([] { pp_infer::Leveling bad({0, 0, 0}); });
+    rejects([] { pp_infer::Leveling bad({0, 0, -1}); });
+    rejects([] { pp_infer::Leveling bad({1, 0}); });
+    rejects([&] { pp_infer::make_detections(header, boxes(), classes, .5, {.6}); });
+    rejects([&] { pp_infer::make_detections(header, {}, classes, .5, {.6, -.1, .5}); });
+    pp_infer::Leveling leveling({.6, 0., .8});
+    std::vector<float> packed{.6F, 0.F, .8F, .75F};
+    leveling.apply(packed);
+    require(std::abs(packed[0]) < 1e-6 && std::abs(packed[2]-1) < 1e-6 && packed[3] == .75F,
+            "Leveling must preserve reflectivity and map the normal to +Z");
+    auto tilted = boxes();
+    tilted[0].x = tilted[0].y = 0;
+    tilted[0].z = 1;
+    const auto restored = pp_infer::make_detections(header, tilted, classes, .5, {.25, .6, .95}, leveling);
+    require(restored.detections.size() == 1, "Class override or equality incorrect");
+    const auto& pose = restored.detections.front().bbox.center;
+    require(std::abs(pose.position.x-.6) < 1e-6 && std::abs(pose.position.z-.8) < 1e-6 &&
+            std::abs(2*pose.orientation.w*pose.orientation.y-.6) < 1e-6 &&
+            pose == restored.detections.front().results.front().pose.pose,
+            "Inverse leveling must preserve the full box pose and hypothesis");
     const auto all = pp_infer::make_detections(header, boxes(), classes, 0.0);
     const auto filtered = pp_infer::make_detections(header, boxes(), classes, 0.5);
     require(filtered.header == all.header && filtered.detections.size() == 2, "Score equality must pass");
