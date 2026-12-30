@@ -14,18 +14,16 @@ sudo env PP_OUTDOOR_SENSOR=1 bash tools/start_ouster.sh bag
 ```
 
 ```bash
-source /opt/ros/jazzy/setup.bash
-export ROS_DOMAIN_ID=99 RMW_IMPLEMENTATION=rmw_fastrtps_cpp
-export FASTRTPS_DEFAULT_PROFILES_FILE="$PWD/docker/fastdds_large_cloud.xml"
-ros2 bag play ../rosbags/ouster_outside/fip_20261126_184112_0.mcap --storage mcap --topics /ouster1/points --rate 0.5 --qos-profile-overrides-path docker/bag_reliable_qos.yaml
+sudo bash tools/play_outdoor.sh 1
 ```
 
-For the second sensor, stop both processes and change the sensor to 2 and the playback topic to /ouster2/points. To return to the general settings, omit PP_OUTDOOR_SENSOR and any explicit overrides. Do not select these profiles for other mounts based on the topic name alone.
+Open RViz as your desktop user in another terminal.
 
-| Profile | Required cloud frame | Z shift after leveling | Default class gates |
-|---|---|---:|---|
-| 1 | ouster1_lidar | 1.6013 m | 0.60 / 0.50 / 0.50 |
-| 2 | ouster2_lidar | 1.5949 m | 0.60 / 0.50 / 0.50 |
+```bash
+bash tools/visualize.sh bag -f ouster1_lidar
+```
+
+For the second sensor, stop the first run, change both sensor numbers to 2 and select `ouster2_lidar` in RViz. The player runs inside Docker with the same Fast DDS profile as the adapter. A host player may discover the topic but fail to deliver large clouds across shared-memory ownership boundaries. Default playback is half speed. Use `sudo env PP_BAG_RATE=1 bash tools/play_outdoor.sh 1 --loop` for repeated real-time playback. On this development host the existing verified detector image can be selected by setting `PP_IMAGE=pp-infer:ec1cda9` after `sudo env` in both launch commands. To return to the general settings, omit PP_OUTDOOR_SENSOR and any explicit overrides. Do not select these profiles for other mounts based on the topic name alone.
 
 The immutable ROS parameter `ground_normal` is a unit vector in the source frame. Its shortest rotation to +Z is applied before the optional half-turn and Z shift. The detector inverts the shift and both rotations on box centers and orientations, including the hypothesis pose. The original sensor frame, cloud and timestamp remain intact. A mismatched `expected_input_frame` produces an invalid-cloud diagnostic and empty array. No TF frame is invented.
 
@@ -37,7 +35,7 @@ On a ROS Jazzy host with NumPy, SciPy, vision_msgs and tf2_ros, match the detect
 
 ```bash
 source /opt/ros/jazzy/setup.bash
-ROS_DOMAIN_ID=99 RMW_IMPLEMENTATION=rmw_fastrtps_cpp python3 tools/confirm_detections.py
+ROS_DOMAIN_ID=99 RMW_IMPLEMENTATION=rmw_fastrtps_cpp FASTDDS_BUILTIN_TRANSPORTS=UDPv4 python3 tools/confirm_detections.py
 ```
 
 The helper leaves /bbox untouched. Select /bbox/confirmed in a Detection3DArray viewer for measured boxes with track IDs. It associates by class in XY with a constant-velocity Kalman filter. Two hits in three frames confirm a track. The tracker remembers tracks through three misses without publishing predicted-only boxes. Frame changes, timestamps going backward, repeated stamps and gaps over 250 ms restart association.
