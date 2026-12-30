@@ -1,5 +1,7 @@
 # Docker deployment and engine storage
 
+[Dual Ouster setup for live drivers and synchronized bag replay](../docs/DUAL_OUSTER.md)
+
 [Outdoor leveling and confirmed detections](../docs/OUTDOOR_PROFILES.md) require a rebuilt detector image for the new parameters.
 
 **30 December 2026** — Startup defaults are now +1.325 m input Z offset and 0.5 publication confidence. See the [replay and labeled evaluation](../docs/PERFORMANCE_ACCURACY_20261230.md) for measured results and remaining accuracy limits.

@@ -1,5 +1,7 @@
 # Start the project and replay Ouster data
 
+[Dual Ouster setup for live drivers and synchronized bag replay](DUAL_OUSTER.md)
+
 See [outdoor sensor profiles](OUTDOOR_PROFILES.md) for per-sensor commands, class thresholds and measured ground gaps.
 
 [Everyday commands and runtime-parameter explanation (plain text)](IMPORTANT_COMMANDS.txt).

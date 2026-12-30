@@ -131,6 +131,31 @@ if args[0] not in ('info', 'run'):
             result, calls = self.launch(('bag',), **settings)
             self.assertEqual((result.returncode, calls), (2, []))
 
+    def test_explicit_sensor_selection(self):
+        for profile in ('bag', 'live'):
+            for n in ('1', '2'):
+                result, calls = self.launch((profile, n, 'signal'))
+                self.assertEqual(result.returncode, 0, result.stderr)
+                self.assertIn(f'OUSTER_POINT_CLOUD_TOPIC=/ouster{n}/points', calls[-1])
+                self.assertIn('PP_OUTDOOR_SENSOR=' + (n if profile == 'bag' else ''), calls[-1])
+                self.assertIn('PP_OUSTER_INTENSITY_SOURCE=signal', calls[-1])
+
+    def test_dual_profiles(self):
+        for profile, mode in [('bag', 'all_frames'), ('live', 'latest')]:
+            result, calls = self.launch((profile, 'both'), PP_OUSTER2_Z_M='1.45', PP_SYNC_MS='3')
+            self.assertEqual(result.returncode, 0, result.stderr)
+            for value in ('PP_DUAL=' + profile, 'PP_SYNC_MS=3', 'PP_OUSTER2_Z_M=1.45',
+                          'PP_PROCESSING_MODE=' + mode, 'PP_OUSTER2_TOPIC=/ouster2/points'):
+                self.assertIn(value, calls[-1])
+            self.assertTrue(any(x.endswith('target=/sync_detections.py,readonly') for x in calls[-1]))
+
+    def test_invalid_dual_settings(self):
+        for settings in [dict(PP_SYNC_MS='-1'), dict(PP_OUSTER1_TOPIC='/ouster2/points'),
+                         dict(PP_OUSTER2_TOPIC='/ouster1/point_cloud'), dict(PP_OUSTER1_Z_M='nan'),
+                         dict(PP_OUTDOOR_SENSOR='1'), dict(DETECTIONS_TOPIC='/shared')]:
+            result, calls = self.launch(('live', 'both'), **settings)
+            self.assertEqual((result.returncode, calls), (2, []))
+
     def test_detection_defaults(self):
         result, calls = self.launch(('bag',))
         self.assertEqual(result.returncode, 0, result.stderr)

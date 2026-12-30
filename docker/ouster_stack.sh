@@ -27,19 +27,35 @@ trap cleanup EXIT
 trap 'exit 130' INT
 trap 'exit 143' TERM
 [[ -x $adapter && -x $entrypoint ]] || { echo 'Missing adapter or inference entrypoint.' >&2; exit 1; }
-setsid "$adapter" --ros-args \
-  -p "input_history:=${PP_OUSTER_INPUT_HISTORY:-keep_last}" \
-  -p "output_history:=${PP_OUSTER_OUTPUT_HISTORY:-keep_last}" \
-  -p "input_reliability:=${PP_OUSTER_INPUT_RELIABILITY:-best_effort}" \
-  -p "input_queue_depth:=${PP_OUSTER_INPUT_QUEUE_DEPTH:-5}" \
-  -p "input_topic:=${OUSTER_POINT_CLOUD_TOPIC:-/ouster1/points}" \
-  -p "output_topic:=${POINT_CLOUD_TOPIC:-/point_cloud}" \
-  -p "intensity_source:=${PP_OUSTER_INTENSITY_SOURCE:-reflectivity}" \
-  -p "intensity_divisor:=${PP_OUSTER_INTENSITY_DIVISOR:-255.0}" \
-  -p "intensity_clip_max:=${PP_OUSTER_INTENSITY_CLIP_MAX:-0.0}" &
-children+=("$!")
-setsid "$entrypoint" run &
-children+=("$!")
+start_sensor() {
+  setsid "$adapter" --ros-args "$@" \
+    -p "input_history:=${PP_OUSTER_INPUT_HISTORY:-keep_last}" \
+    -p "output_history:=${PP_OUSTER_OUTPUT_HISTORY:-keep_last}" \
+    -p "input_reliability:=${PP_OUSTER_INPUT_RELIABILITY:-best_effort}" \
+    -p "input_queue_depth:=${PP_OUSTER_INPUT_QUEUE_DEPTH:-5}" \
+    -p "input_topic:=${OUSTER_POINT_CLOUD_TOPIC:-/ouster1/points}" \
+    -p "output_topic:=${POINT_CLOUD_TOPIC:-/point_cloud}" \
+    -p "intensity_source:=${PP_OUSTER_INTENSITY_SOURCE:-reflectivity}" \
+    -p "intensity_divisor:=${PP_OUSTER_INTENSITY_DIVISOR:-255.0}" \
+    -p "intensity_clip_max:=${PP_OUSTER_INTENSITY_CLIP_MAX:-0.0}" &
+  children+=("$!")
+  setsid "$entrypoint" run "$@" &
+  children+=("$!")
+}
+if [[ -n ${PP_DUAL:-} ]]; then
+  for n in 1 2; do
+    topic_var=PP_OUSTER${n}_TOPIC
+    height_var=PP_OUSTER${n}_Z_M
+    export OUSTER_POINT_CLOUD_TOPIC="${!topic_var}" PP_INPUT_Z_OFFSET_M="${!height_var}"
+    export POINT_CLOUD_TOPIC="/ouster$n/point_cloud" DETECTIONS_TOPIC="/ouster$n/bbox"
+    if [[ $PP_DUAL == bag ]]; then export PP_OUTDOOR_SENSOR=$n; fi
+    start_sensor -r "__ns:=/ouster$n"
+  done
+  setsid python3 -u /sync_detections.py &
+  children+=("$!")
+else
+  start_sensor
+fi
 status=0
 wait -n "${children[@]}" || status=$?
 echo "An Ouster pipeline process exited (status $status); stopping the pipeline." >&2

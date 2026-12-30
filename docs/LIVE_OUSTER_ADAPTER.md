@@ -1,5 +1,7 @@
 # Ouster adapter: convert the cloud before inference
 
+[Dual Ouster setup for live drivers and synchronized bag replay](DUAL_OUSTER.md)
+
 Reviewed 8 November 2026. The adapter is a separate ROS 2 node between an Ouster publisher and PointPillars. It validates the cloud layout and writes a new FLOAT32 XYZI cloud using an explicitly selected channel. The original publisher and recording remain unchanged.
 
 **Use reflectivity/255 as the experimental baseline for this model.** Independent annotated testing supports a vehicle advantage from above over signal/65,535, but both encodings have zero qualifying 3D matches. Neither is accepted as accurate. [Full comparison and proposal](OUSTER_CHANNEL_DECISION.md).

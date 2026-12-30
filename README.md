@@ -1,5 +1,7 @@
 # PointPillars for ROS 2 Jazzy
 
+[Dual Ouster setup for live drivers and synchronized bag replay](docs/DUAL_OUSTER.md)
+
 [Outdoor sensor profiles, playback commands and before/after results](docs/OUTDOOR_PROFILES.md)
 
 [Everyday commands and runtime-parameter explanation (plain text)](docs/IMPORTANT_COMMANDS.txt).

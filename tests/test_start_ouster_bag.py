@@ -152,6 +152,17 @@ if args[0] not in ('info','run'):sys.exit('Unexpected mutation')
                 self.assertNotEqual(result.returncode, 0)
                 self.assertEqual(calls, [])
 
+    def test_both_uses_one_player(self):
+        result, calls = self.launch(('both',))
+        self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertEqual(sum(call[0] == 'run' for call in calls), 1)
+        run = calls[-1]
+        i = run.index('--topics')
+        self.assertEqual(run[i+1:i+3], ['/ouster1/points', '/ouster2/points'])
+        self.assertNotIn('--remap', run)
+        result, calls = self.launch(('both',), OUSTER_POINT_CLOUD_TOPIC='/shared')
+        self.assertEqual((result.returncode, calls), (2, []))
+
     def test_outdoor_custom_topic_and_rate(self):
         result, calls = self.launch(('outside2',), OUSTER_POINT_CLOUD_TOPIC='/experiment/points',
                                     PP_BAG_RATE='1', PP_BAG_LOOP='0', PP_IMAGE='test:local')

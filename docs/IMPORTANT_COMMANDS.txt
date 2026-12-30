@@ -2,7 +2,7 @@ Outdoor sensor profiles and class thresholds: see docs/OUTDOOR_PROFILES.md.
 The commands below assume the general profile with no class overrides.
 
 POINTPILLARS: EVERYDAY COMMANDS AND RUNTIME PARAMETERS
-Updated: 1 December 2026
+Updated: 30 December 2026
 
 Run commands individually. This is a reference file, not a shell script.
 Examples use container pointpillars, node /pointpillars, and the Ouster bag
@@ -15,6 +15,47 @@ cd '/media/ae/New Volume/MasterThesis'
 
 If already inside the tools directory, the command above still puts you in
 the correct location. Do not write tools/tools/start_ouster.sh.
+
+DUAL OUSTER QUICK START  (docs/DUAL_OUSTER.md)
+Run each line in a separate terminal. Choose bag OR live.
+
+# Both sensors from one outdoor MCAP, looping at half speed
+sudo bash tools/start_ouster.sh bag both
+sudo bash tools/start_ouster_bag.sh both
+bash tools/visualize.sh bag both
+
+# Alternative player for one full-speed pass
+sudo env PP_BAG_RATE=1 PP_BAG_LOOP=0 bash tools/start_ouster_bag.sh both
+
+# Live drivers and Zenoh router on domain 0, no player
+sudo bash tools/start_ouster.sh live both
+bash tools/visualize.sh live both
+
+# Live Fast DDS alternative, match driver domain and frame names
+sudo env RMW_IMPLEMENTATION=rmw_fastrtps_cpp ROS_DOMAIN_ID=0 PP_LARGE_CLOUD_SHM=1 bash tools/start_ouster.sh live both
+RMW_IMPLEMENTATION=rmw_fastrtps_cpp ROS_DOMAIN_ID=0 PP_VIEWER_UDP_BUFFER=1 bash tools/visualize.sh live both
+
+# Dual diagnostics and pairing (10 ms default tolerance)
+sudo docker exec pointpillars /entrypoint.sh ros2 topic echo --once /ouster_sync/skew_ns std_msgs/msg/Int64
+sudo docker exec pointpillars /entrypoint.sh ros2 topic hz /ouster1/bbox
+sudo docker exec pointpillars /entrypoint.sh ros2 topic hz /ouster2/bbox/synced
+
+# Outdoor single sensor, select one group
+sudo bash tools/start_ouster.sh bag 1
+sudo bash tools/start_ouster_bag.sh outside
+bash tools/visualize.sh bag 1
+
+sudo bash tools/start_ouster.sh bag 2
+sudo bash tools/start_ouster_bag.sh outside2
+bash tools/visualize.sh bag 2
+
+# Live single sensor, replace 1 with 2 for the second driver
+sudo bash tools/start_ouster.sh live 1
+bash tools/visualize.sh live 1
+
+Dual mode uses /ouster1/pointpillars and /ouster2/pointpillars. The remaining
+examples use single-mode node and topic names. Outdoor bag profiles enable
+per-class gates. Live defaults to the general profile.
 
 2. CHANGE THE LIVE DETECTION CONFIDENCE THRESHOLD
 

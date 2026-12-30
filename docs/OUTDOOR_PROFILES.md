@@ -1,5 +1,7 @@
 # Outdoor leveling and confirmed detections
 
+[Dual Ouster setup for live drivers and synchronized bag replay](DUAL_OUSTER.md)
+
 These opt-in profiles are for the 26 November 2026 outdoor rig. The usual startup path still uses +1.325 m, no leveling and confidence 0.5. The model weights, voxelization and NMS are unchanged.
 
 ![Vehicle box before and after the outdoor profile](figures/2026-12-30/outdoor-before-after.png)

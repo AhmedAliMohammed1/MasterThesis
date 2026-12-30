@@ -7,7 +7,13 @@ source "$project_root/tools/ouster_profile.sh"
 case "${1:-}" in
   -h|--help)
     cat <<'EOF'
-Usage: sudo bash tools/start_ouster.sh [bag|coda] [reflectivity|signal]
+Usage: sudo bash tools/start_ouster.sh [bag|live] [1|2|both] [reflectivity|signal]
+       sudo bash tools/start_ouster.sh coda
+Numbered bag selections use the Nov 26 outdoor calibration. Live uses general settings.
+Dual outputs: /ouster{1,2}/point_cloud, /ouster{1,2}/bbox and /ouster{1,2}/bbox/synced.
+PP_SYNC_MS=10 sets dual pairing tolerance (integer 0..100).
+PP_OUSTER1_TOPIC and PP_OUSTER2_TOPIC override dual inputs.
+PP_OUSTER1_Z_M and PP_OUSTER2_Z_M override dual sensor heights.
 
 Starts the Ouster adapter and detector together using the saved image. The Ouster
 driver must already be running. Ctrl+C stops both; the engine cache is retained.
@@ -46,7 +52,8 @@ Defaults:
   PP_WORKSPACE_MIB            512
 
 Examples:
-  sudo env PP_OUTDOOR_SENSOR=1 bash tools/start_ouster.sh bag
+  sudo bash tools/start_ouster.sh bag both
+  sudo bash tools/start_ouster.sh live both
   sudo bash tools/start_ouster.sh
   sudo bash tools/start_ouster.sh signal
   sudo env OUSTER_POINT_CLOUD_TOPIC=/ouster2/points bash tools/start_ouster.sh
@@ -58,12 +65,58 @@ The intensity divisor must be a positive decimal number; conversion is experimen
 EOF
     exit 0 ;;
 esac
+outdoor_z1=1.6012578146315946
+outdoor_z2=1.5948856710268857
+profile=live
+selection=
+case ${1:-} in
+  live|bag)
+    profile=$1; shift
+    case ${1:-} in 1|2|both) selection=$1; shift ;; esac
+    [[ ${1:-} != coda ]] || { echo "Use coda on its own." >&2; exit 2; }
+    ;;
+esac
 sensor=${PP_OUTDOOR_SENSOR:-}
+dual_args=()
+if [[ $selection == both ]]; then
+  if [[ -n $sensor || -n ${OUSTER_POINT_CLOUD_TOPIC:-} || -n ${POINT_CLOUD_TOPIC:-} || -n ${DETECTIONS_TOPIC:-} ]]; then
+    echo 'Dual mode requires separate inputs. Unset single-sensor topic and outdoor overrides.' >&2; exit 2
+  fi
+  sync_ms=${PP_SYNC_MS:-10}
+  [[ $sync_ms =~ ^(0|[1-9][0-9]?|100)$ ]] || { echo 'PP_SYNC_MS must be 0..100.' >&2; exit 2; }
+  first=${PP_OUSTER1_TOPIC:-/ouster1/points}
+  second=${PP_OUSTER2_TOPIC:-/ouster2/points}
+  [[ $first != "$second" ]] || { echo 'Dual input topics must differ.' >&2; exit 2; }
+  for input in "$first" "$second"; do
+    [[ $input =~ ^/([a-zA-Z_][a-zA-Z0-9_]*)(/[a-zA-Z_][a-zA-Z0-9_]*)*$ && ! $input =~ ^/ouster[12]/(point_cloud|bbox)(/|$) ]] || {
+      echo "Invalid dual input: $input" >&2; exit 2; }
+  done
+  if [[ $profile == bag ]]; then
+    first_z=$outdoor_z1; second_z=$outdoor_z2
+    if [[ -z ${PP_CONFIDENCE_THRESHOLD:-} ]]; then PP_CLASS_THRESHOLDS=${PP_CLASS_THRESHOLDS:-'[0.60,0.50,0.50]'}; fi
+  else
+    first_z=1.325; second_z=1.325
+    PP_PROCESSING_MODE=${PP_PROCESSING_MODE:-latest}
+  fi
+  first_z=${PP_OUSTER1_Z_M:-${PP_INPUT_Z_OFFSET_M:-$first_z}}
+  second_z=${PP_OUSTER2_Z_M:-${PP_INPUT_Z_OFFSET_M:-$second_z}}
+  for z in "$first_z" "$second_z"; do
+    [[ $z =~ ^-?([0-4]([.][0-9]+)?|5([.]0+)?|[.][0-9]+)$ ]] || { echo "Invalid dual height: $z" >&2; exit 2; }
+  done
+  dual_args=(-e "PP_DUAL=$profile" -e "PP_SYNC_MS=$sync_ms"
+    -e "PP_OUSTER1_TOPIC=$first" -e "PP_OUSTER2_TOPIC=$second"
+    -e "PP_OUSTER1_Z_M=$first_z" -e "PP_OUSTER2_Z_M=$second_z"
+    --mount "type=bind,source=$project_root/docker/sync_detections.py,target=/sync_detections.py,readonly")
+elif [[ -n $selection ]]; then
+  [[ -z $sensor || $sensor == "$selection" ]] || { echo 'Conflicting sensor selections.' >&2; exit 2; }
+  export OUSTER_POINT_CLOUD_TOPIC=${OUSTER_POINT_CLOUD_TOPIC:-/ouster$selection/points}
+  if [[ $profile == bag ]]; then sensor=$selection; fi
+fi
 gates=${PP_CLASS_THRESHOLDS:-}
 if [[ -n $sensor ]]; then
   case "$sensor" in
-    1) height=1.6012578146315946 ;;
-    2) height=1.5948856710268857 ;;
+    1) height=$outdoor_z1 ;;
+    2) height=$outdoor_z2 ;;
     *) echo 'PP_OUTDOOR_SENSOR must be 1 or 2.' >&2; exit 2 ;;
   esac
   export OUSTER_POINT_CLOUD_TOPIC=${OUSTER_POINT_CLOUD_TOPIC:-/ouster$sensor/points}
@@ -80,8 +133,6 @@ if [[ ${1:-} == coda ]]; then
   pp_ouster_profile bag
   exec bash "$project_root/tools/start.sh"
 fi
-profile=live
-if [[ ${1:-} == bag ]]; then profile=bag; shift; fi
 pp_ouster_profile "$profile"
 if [[ $profile == bag ]]; then default_reliability=reliable; default_depth=10; default_history=keep_all
 else default_reliability=best_effort; default_depth=5; default_history=keep_last; fi
@@ -155,22 +206,26 @@ if ! docker run --pull=never --rm --network none --entrypoint /usr/bin/test "$im
   echo 'Rebuild the current checkout with tools/deploy.sh (PP_BUILD_ONLY=1 builds without starting).' >&2
   exit 1
 fi
-if [[ -n $sensor || -n $gates ]]; then
+if [[ -n $sensor || -n $gates || ( $profile == bag && $selection == both ) ]]; then
   docker run --pull=never --rm --network none --entrypoint /usr/bin/grep "$image" \
     -q class_confidence_thresholds /entrypoint.sh || {
       echo 'Rebuild the detector image before using leveling or class thresholds.' >&2; exit 1;
     }
-  echo "Outdoor sensor: ${sensor:-off}, Z offset: $z_offset, class gates: ${gates:-global}"
+  if [[ $selection != both ]]; then echo "Outdoor sensor: ${sensor:-off}, Z offset: $z_offset, class gates: ${gates:-global}"; fi
 fi
-printf 'Ouster pipeline: %s -> [%s / %s] -> %s -> %s\n' \
-  "$raw_topic" "$source_channel" "$divisor" "$adapted_topic" "${DETECTIONS_TOPIC:-/bbox}"
+if [[ $selection == both ]]; then
+  echo "Dual inputs: $first and $second. Z offsets: $first_z and $second_z. Detection pairing tolerance: $sync_ms ms."
+else
+  printf 'Ouster pipeline: %s -> [%s / %s] -> %s -> %s\n' \
+    "$raw_topic" "$source_channel" "$divisor" "$adapted_topic" "${DETECTIONS_TOPIC:-/bbox}"
+fi
 printf 'Intensity cap: %s (0 disables clipping).\n' "$clip_max"
 echo 'Starting adapter and detector. Ctrl+C stops both. The Ouster driver must already be running.'
 printf 'Profile: %s; domain: %s; middleware: %s\n' "$profile" "$domain" "$RMW_IMPLEMENTATION"
 if [[ $profile == live ]]; then
   echo 'For the downloaded ROS bag use: sudo bash tools/start_ouster.sh bag'
 fi
-pp_run_container "${transport_args[@]}" --pull=never --rm --init --stop-timeout 10 --name "$container" \
+pp_run_container "${transport_args[@]}" "${dual_args[@]}" --pull=never --rm --init --stop-timeout 10 --name "$container" \
   --gpus all --network host --ipc host \
   --mount "type=bind,source=$supervisor,target=/ouster-stack.sh,readonly" \
   -e "ROS_DOMAIN_ID=$domain" \

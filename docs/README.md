@@ -1,5 +1,7 @@
 # Project documentation
 
+[Dual Ouster setup for live drivers and synchronized bag replay](DUAL_OUSTER.md)
+
 [Scan completeness and recorded-delivery fix — 27 November 2026](SCAN_COMPLETENESS_FIX_20261127.md): source-to-GPU occurrence audit, reliable keep-all delivery, acknowledgement drains and independent verification.
 
 [CODa local replay and model diagnosis](CODA_INTEGRATION.md): downloaded labeled Ouster pilot, direct XYZI replay, full-orientation ground truth and verification.

@@ -7,11 +7,12 @@ source "$project_root/tools/ouster_profile.sh"
 case "${1:-}" in
   -h|--help)
     cat <<'EOF'
-Usage: sudo bash tools/start_ouster_bag.sh [raw01|ouster1|outside|outside2|coda|dry|rain30|rain100]
+Usage: sudo bash tools/start_ouster_bag.sh [raw01|ouster1|outside|outside2|both|coda|dry|rain30|rain100]
 
 Play a primary experiment MCAP unchanged, using a read-only Docker mount.
 raw01 (default) and ouster1 are the primary recordings; MOSEP choices are historical.
 outside and outside2 select outdoor LiDAR 1 and 2. Match PP_OUTDOOR_SENSOR on the detector.
+both plays both outdoor topics from one MCAP on one timeline.
 coda plays the prepared labeled XYZI pilot directly, with ground truth.
 Starts only playback; start the adapter/detector and RViz separately.
 Ctrl+C stops playback and removes its container. No download or build occurs.
@@ -39,6 +40,7 @@ Examples:
   sudo bash tools/start_ouster_bag.sh ouster1
   sudo bash tools/start_ouster_bag.sh outside
   sudo bash tools/start_ouster_bag.sh outside2
+  sudo bash tools/start_ouster_bag.sh both
   sudo bash tools/start_ouster_bag.sh coda
   sudo env PP_BAG_LOOP=0 PP_BAG_RATE=1 bash tools/start_ouster_bag.sh
 
@@ -53,16 +55,19 @@ source_topic=/ouster1/points
 filename=
 storage_args=()
 case "$selection" in
-  raw01|ouster1|outside|outside2)
+  raw01|ouster1|outside|outside2|both)
     data_root=${PP_ROSBAGS_DIR:-"$(dirname -- "$project_root")/rosbags"}
     bag="$data_root/$selection"
     case "$selection" in
       raw01) filename=ouster1_raw_01_0-001.mcap ;;
       ouster1) filename=ouster1_raw_02_0-001.mcap ;;
-      outside|outside2)
+      outside|outside2|both)
         bag="$data_root/ouster_outside"
         filename=fip_20261126_184112_0.mcap
         if [[ $selection == outside2 ]]; then source_topic=/ouster2/points; fi
+        if [[ $selection == both && -n ${OUSTER_POINT_CLOUD_TOPIC:-} ]]; then
+          echo 'Unset OUSTER_POINT_CLOUD_TOPIC for both.' >&2; exit 2
+        fi
         export OUSTER_POINT_CLOUD_TOPIC=${OUSTER_POINT_CLOUD_TOPIC:-$source_topic}
         ;;
     esac
@@ -91,7 +96,7 @@ case "$selection" in
     [[ ${#files[@]} -gt 0 ]] || { echo "No MCAP source file in $bag" >&2; exit 1; }
     source_topic=/sensing/lidar/points
     ;;
-  *) echo 'Choose raw01, ouster1, outside, outside2, coda, dry, rain30 or rain100; use --help.' >&2; exit 2 ;;
+  *) echo 'Choose raw01, ouster1, outside, outside2, both, coda, dry, rain30 or rain100; use --help.' >&2; exit 2 ;;
 esac
 pp_ouster_profile bag
 bag=$(cd -- "$bag" && pwd)
@@ -147,6 +152,10 @@ loop_args=()
 remap_args=()
 [[ $topic == "$source_topic" ]] || remap_args=(--remap "$source_topic:=$topic")
 play_topics=("$source_topic")
+if [[ $selection == both ]]; then
+  play_topics+=(/ouster2/points)
+  topic="${play_topics[*]}"
+fi
 [[ $selection != coda ]] || play_topics+=(/coda/ground_truth)
 bag_uri=/bag
 if [[ -n $filename ]]; then
